@@ -1,0 +1,10 @@
+# Personal / private trading data (repo is public)
+brain/config.local.json
+journal/
+reports/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
