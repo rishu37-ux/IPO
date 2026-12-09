@@ -6,7 +6,7 @@ description: Agents council — 15 specialist agents (market mood, sector rotati
 # /trader-agents — Agents Council (IPO + shares, kitne time ke liye)
 
 ## 🧠 Brain first
-1. Read `brain/rules.md`, `brain/profile.md` and `brain/lessons.md`. Run `python -m tradebrain brain show` for the numbers (capital, risk %, R:R, mode).
+1. Read `brain/rules.md`, `brain/profile.local.md` (else the `brain/profile.md` template) and `brain/lessons.md`. Run `python -m tradebrain brain show` for the numbers (capital, risk %, R:R, mode).
 2. Respect every hard rule. If one is broken, the answer is **NO-TRADE**: say which rule and why.
 3. Reply in the user's language (default Hinglish), short and scannable.
 

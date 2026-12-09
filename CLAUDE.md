@@ -5,7 +5,7 @@ Talk to the user in **Hinglish** (Hindi + English) unless they write in another 
 
 ## 🧠 Brain protocol (every trading task)
 0. **Big picture first:** for any trade idea, know the market regime (`python -m tradebrain market --no-sectors`) and the stock's RS quadrant (`trend SYMBOL`).
-1. **Read first:** `brain/rules.md` (hard rules), `brain/profile.md` (who the trader is), `brain/lessons.md` (past learnings), and `python -m tradebrain brain show` (numbers).
+1. **Read first:** `brain/rules.md` (hard rules), `brain/profile.local.md` (who the trader is; falls back to the `brain/profile.md` template), `brain/lessons.md` (past learnings), and `python -m tradebrain brain show` (numbers).
 2. **Do the work** with the matching skill below. Always run engine commands from the repo root.
 3. **Learn after:** closed trades go to the journal. A clear insight becomes one line via `python -m tradebrain journal lesson --text "…" --tag …`.
 4. **Never** break a hard rule because the user insists. Explain the rule and offer the safe alternative.
@@ -75,7 +75,7 @@ Add `--json` to any command for machine-readable output.
 - News, GMP and global cues need web search. If it isn't available, mark them as "not checked". Never make them up.
 
 ## Privacy (public repo)
-Personal numbers live in `brain/config.local.json` and `journal/`, which are git-ignored. Don't commit capital, P&L, broker details, PAN or keys.
+Personal numbers live in `brain/config.local.json`, the personal profile in `brain/profile.local.md`, and trades in `journal/`: all git-ignored. Don't commit capital, P&L, broker details, PAN, keys or the trader's profile (`brain/profile.md` is only the public template).
 
 ## Dev
 - Tests: `python -m pytest -q` (pure stdlib engine; pytest only for tests).

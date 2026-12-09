@@ -1,5 +1,6 @@
 # Personal / private trading data (repo is public)
 brain/config.local.json
+brain/profile.local.md
 journal/
 reports/
 

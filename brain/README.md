@@ -6,7 +6,8 @@
 |------|---------|--------------|
 | `config.json` | Shared defaults: market, risk %, R:R, watchlist | आप (commit होता है) |
 | `config.local.json` | **आपकी personal settings** (capital वगैरह) — git-ignored, public नहीं होगी | `/trader-brain` या `python -m tradebrain brain set` |
-| `profile.md` | आपका trading style, समय, goals, कमज़ोरियाँ | `/trader-brain` onboarding |
+| `profile.md` | Profile का **template** (खाली, commit होता है) | reference |
+| `profile.local.md` | **आपका profile**: trading style, समय, goals, कमज़ोरियाँ — git-ignored, public नहीं होगा | `/trader-brain` onboarding या `python -m tradebrain brain profile` |
 | `rules.md` | Hard risk rules — कभी नहीं टूटते | आप |
 | `playbook.md` | Setups की definitions: कब entry, कब skip | आप + `/trader-review` |
 | `market-knowledge.md` | NSE/BSE/US market facts, timings, charges, IPO rules | reference |
@@ -22,5 +23,5 @@
 ```
 
 ## Privacy
-Repo public है। इसलिए capital, broker, असली P&L जैसी चीज़ें सिर्फ `config.local.json` और `journal/` में रखें — दोनों `.gitignore` में हैं।
-`lessons.md` और `profile.md` commit होती हैं; इनमें personal पैसे की details न लिखें।
+Repo public है। इसलिए capital, broker, असली P&L जैसी चीज़ें सिर्फ `config.local.json` और `journal/` में, और आपका profile `profile.local.md` में रखें — तीनों `.gitignore` में हैं।
+`profile.md` सिर्फ खाली template है और `lessons.md` commit होती है; इनमें personal details न लिखें।

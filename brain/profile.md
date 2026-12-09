@@ -1,6 +1,6 @@
 # 👤 Trader Profile
 
-> `/trader-brain` चलाएँ — Claude आपसे सवाल पूछकर यह file भर देगा। पैसे की exact details (capital) यहाँ नहीं, `config.local.json` में जाती हैं।
+> यह सिर्फ **template** है — इसमें अपनी details न भरें (repo public है)। `/trader-brain` चलाएँ: Claude इसकी copy `brain/profile.local.md` में बनाकर भर देगा, जो git-ignored है। पैसे की exact details (capital) `config.local.json` में जाती हैं।
 
 - **Market:** NSE/BSE (India) — US stocks optional
 - **Experience:** _beginner / intermediate / advanced_

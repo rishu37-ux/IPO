@@ -84,7 +84,7 @@ Skills `.claude/skills/` folder se apne aap load ho jaati hain. **Pehli baar** y
 ```
 /trader-brain
 ```
-Ye aapse profile, capital, risk aur watchlist ke sawaal poochega. Aapki personal settings `brain/config.local.json` mein save hongi. Ye file git-ignored hai, isliye commit nahi hogi.
+Ye aapse profile, capital, risk aur watchlist ke sawaal poochega. Aapki personal settings `brain/config.local.json` mein aur aapka profile (style, galtiyan, goals) `brain/profile.local.md` mein save hoga. Dono files git-ignored hain, isliye GitHub pe nahi jaayengi.
 
 Uske baad seedha bolo: *"RELIANCE pe trade plan banao"*, *"aaj ke IPO mein apply karun?"*, *"agents se pucho"*.
 

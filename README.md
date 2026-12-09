@@ -158,7 +158,7 @@ Note: GitHub ke servers se Yahoo/NSE kabhi-kabhi block ho sakte hain; tab brief 
 - Data: `docs/data/ipos.json`, `market.json`, `flows.json`। **अभी इनमें demo (काल्पनिक) data है, page पर DEMO label दिखता है।** असली data: `/trader-ipo`, `publish`, `flows fetch`, या daily-brief workflow।
 
 ## Privacy
-Repo public है। Personal settings `brain/config.local.json` में और trades `journal/` में रहते हैं। ये दोनों `.gitignore` में हैं, इसलिए commit नहीं होंगे।
+Repo public है। Personal settings `brain/config.local.json` में, आपका profile `brain/profile.local.md` में और trades `journal/` में रहते हैं। ये तीनों `.gitignore` में हैं, इसलिए commit नहीं होंगे।
 
 ## Project layout
 ```

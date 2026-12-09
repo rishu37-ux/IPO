@@ -269,6 +269,11 @@ def cmd_brain(args, cfg):
         path = config.save_local({args.key: val})
         _out(args, {"saved": str(path), args.key: val}, f"Saved {args.key} = {val!r} → {path}")
         return
+    if args.action == "profile":
+        path, created = config.init_profile()
+        note = ("✓ बनाई (template से)" if created else "✓ पहले से है") + f": {path}\n  यह file git-ignored है — GitHub पर नहीं जाएगी।"
+        _out(args, {"path": str(path), "created": created}, note)
+        return
     if args.action == "check":
         problems = []
         if cfg["risk_per_trade_pct"] > 2:
@@ -279,8 +284,12 @@ def cmd_brain(args, cfg):
             problems.append("mode 'paper' नहीं है — पहले कम से कम 30 paper trades करें")
         if not cfg.get("watchlist"):
             problems.append("watchlist खाली है")
-        _out(args, {"config": cfg, "problems": problems}, json.dumps(cfg, indent=2, ensure_ascii=False) + "\n\n" +
-             ("\n".join("⚠ " + p for p in problems) or "✓ Brain config ठीक है"))
+        profile = config.profile_path()
+        hint = ("" if profile.name == "profile.local.md" else
+                "\nℹ Personal profile नहीं मिला — /trader-brain चलाएँ (यह brain/profile.local.md बनाएगा, git-ignored)।")
+        _out(args, {"config": cfg, "problems": problems, "profile": str(profile)},
+             json.dumps(cfg, indent=2, ensure_ascii=False) + "\n\n" +
+             ("\n".join("⚠ " + p for p in problems) or "✓ Brain config ठीक है") + hint)
         return
     _out(args, cfg, json.dumps(cfg, indent=2, ensure_ascii=False))
 
@@ -572,7 +581,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(fn=cmd_ipo)
 
     p = sub.add_parser("brain", help="show / check / set brain config")
-    p.add_argument("action", choices=["show", "check", "set"], nargs="?", default="show")
+    p.add_argument("action", choices=["show", "check", "set", "profile"], nargs="?", default="show")
     p.add_argument("key", nargs="?")
     p.add_argument("value", nargs="?")
     p.add_argument("--json", action="store_true")
