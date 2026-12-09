@@ -224,3 +224,64 @@ def test_broker_missing_credentials(monkeypatch):
 
 def test_broker_status_cli(tmp_path):
     assert "Kite" in _cli(tmp_path, "broker", "status")
+
+
+# ---------- 4. option chain ----------
+
+from tradebrain import optionchain as oc  # noqa: E402
+
+
+def _row(k, ce_oi, pe_oi, ce_ltp=10, pe_ltp=10):
+    return {"strike": k, "ce": oc._leg(ce_oi, 0, ce_ltp, 0, 12), "pe": oc._leg(pe_oi, 0, pe_ltp, 0, 14)}
+
+
+def test_max_pain_and_walls():
+    rows = [_row(100, 10, 500), _row(110, 50, 300), _row(120, 400, 40), _row(130, 600, 5)]
+    assert oc.max_pain(rows) == 110
+    a = oc.analyze({"spot": 115, "rows": rows})
+    assert a["resistance"] == 130 and a["support"] == 100
+    assert a["pcr_oi"] == pytest.approx(845 / 1060, abs=0.01)
+
+
+def test_buildup_quadrants():
+    assert oc.buildup(+1, +1) == "Long buildup"
+    assert oc.buildup(-1, +1) == "Short buildup"
+    assert oc.buildup(+1, -1) == "Short covering"
+    assert oc.buildup(-1, -1) == "Long unwinding"
+
+
+def test_parse_nse_payload():
+    payload = {"records": {"expiryDates": ["30-Dec-2026", "06-Jan-2027"], "underlyingValue": 24010.5, "data": [
+        {"strikePrice": 24000, "expiryDate": "30-Dec-2026",
+         "CE": {"openInterest": 1000, "changeinOpenInterest": 200, "lastPrice": 150, "change": 12, "impliedVolatility": 12.5, "totalTradedVolume": 5000},
+         "PE": {"openInterest": 1500, "changeinOpenInterest": -100, "lastPrice": 140, "change": -8, "impliedVolatility": 13.1, "totalTradedVolume": 4000}},
+        {"strikePrice": 24000, "expiryDate": "06-Jan-2027", "CE": {"openInterest": 9}, "PE": {"openInterest": 9}}]}}
+    ch = oc.parse_nse(payload)
+    assert ch["expiry"] == "2026-12-30" and len(ch["rows"]) == 1 and ch["spot"] == 24010.5
+    assert ch["rows"][0]["pe"]["chg_oi"] == -100
+    assert len(oc.parse_nse(payload, "2027-01-06")["rows"]) == 1
+
+
+def test_parse_upstox_payload():
+    payload = {"status": "success", "data": [{"expiry": "2026-12-30", "strike_price": 24000, "underlying_spot_price": 23990,
+        "call_options": {"market_data": {"ltp": 150, "close_price": 140, "oi": 1200, "prev_oi": 1000, "volume": 10}, "option_greeks": {"iv": 12.1}},
+        "put_options": {"market_data": {"ltp": 130, "close_price": 150, "oi": 800, "prev_oi": 900, "volume": 8}, "option_greeks": {"iv": 13.0}}}]}
+    ch = oc.parse_upstox(payload)
+    r = ch["rows"][0]
+    assert ch["spot"] == 23990 and r["ce"]["chg_oi"] == 200 and r["ce"]["chg"] == 10 and r["pe"]["chg"] == -20
+    assert oc.buildup(r["ce"]["chg"], r["ce"]["chg_oi"]) == "Long buildup"
+
+
+def test_chain_csv_and_demo(tmp_path):
+    p = tmp_path / "c.csv"
+    p.write_text("strike,ce_oi,ce_ltp,pe_oi,pe_ltp\n100,10,12,90,1\n110,50,5,40,5\n120,80,1,5,11\n")
+    ch = oc.load_csv(str(p))
+    assert ch["spot"] == 110  # CE ≈ PE premium
+    a = oc.analyze(oc.demo_chain("NIFTY", 24000))
+    assert a["expected_range"][0] < 24000 < a["expected_range"][1] and a["demo"]
+    assert a["support"] <= 24000 <= a["resistance"]
+
+
+def test_chain_cli(tmp_path):
+    out = _cli(tmp_path, "chain", "BANKNIFTY", "--demo", "--spot", "52000")
+    assert "Max pain" in out and "STRIKE" in out

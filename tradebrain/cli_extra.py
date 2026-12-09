@@ -132,7 +132,46 @@ def cmd_broker(args, cfg):
     cli._out(args, res, text)
 
 
+# ---------------- option chain ----------------
+
+def cmd_chain(args, cfg):
+    from . import optionchain as oc
+
+    source = "demo" if args.demo else f"csv:{args.csv}" if args.csv else args.source
+    try:
+        chain = oc.get_chain(args.symbol, source, args.expiry, args.spot)
+    except (data.DataError, OSError, KeyError, ValueError) as exc:
+        sys.exit(f"✕ {exc}")
+    a = oc.analyze(chain, args.strikes)
+    f = lambda x: f"{x / 1000:,.0f}k" if abs(x) >= 1000 else f"{x:,.0f}"
+    lines = [("⚠ DEMO option chain\n" if a["demo"] else "") +
+             f"⛓ {a['underlying']} spot {a['spot']:,.2f} · expiry {a['expiry'] or '—'} · source {a['source']}",
+             f"PCR {a['pcr_oi']} (Δ-OI PCR {a['pcr_chg_oi']}) · Max pain {a['max_pain']:,.0f} · ATM IV {a['atm_iv']} · skew {a['iv_skew']}",
+             f"OI walls: resistance {a['resistance']:,.0f} (CE) · support {a['support']:,.0f} (PE)",
+             f"ATM straddle {a['atm_straddle']} → expected range {a['expected_range'][0]:,.0f} – {a['expected_range'][1]:,.0f}",
+             f"Fresh OI adds: CE {', '.join(f'{x:,.0f}' for x in a['top_call_oi_adds'])} · PE {', '.join(f'{x:,.0f}' for x in a['top_put_oi_adds'])}",
+             "",
+             f"{'CE buildup':<16}{'CE ΔOI':>8}{'CE OI':>8}{'CE LTP':>9} | {'STRIKE':^9} | {'PE LTP':<9}{'PE OI':>8}{'PE ΔOI':>8}  PE buildup"]
+    for r in a["table"]:
+        mark = "◀" if r["atm"] else " "
+        lines.append(f"{r['ce_buildup']:<16}{f(r['ce_chg_oi']):>8}{f(r['ce_oi']):>8}{r['ce_ltp']:>9.2f} | {r['strike']:>8,.0f}{mark}| "
+                     f"{r['pe_ltp']:<9.2f}{f(r['pe_oi']):>8}{f(r['pe_chg_oi']):>8}  {r['pe_buildup']}")
+    lines += ["", f"BIAS: {a['bias']}"] + [f"  • {x}" for x in a["reads"]]
+    _cli()._out(args, a, "\n".join(lines))
+
+
 def register(sub, data_args):
+    p = sub.add_parser("chain", help="option chain: PCR, max pain, OI walls, build-up, expected move")
+    p.add_argument("symbol", nargs="?", default="NIFTY")
+    p.add_argument("--source", choices=["nse", "upstox"], default="nse")
+    p.add_argument("--expiry", help="YYYY-MM-DD (default nearest)")
+    p.add_argument("--spot", type=float, help="spot for CSV/demo chains")
+    p.add_argument("--strikes", type=int, default=6, help="strikes each side of ATM in the table")
+    p.add_argument("--csv", help="chain CSV: strike, ce_oi, ce_chg_oi, ce_ltp, ce_chg, ce_iv, pe_…")
+    p.add_argument("--demo", action="store_true")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_chain)
+
     p = sub.add_parser("broker", help="Zerodha Kite / Upstox market data: status, LTP, login, token")
     p.add_argument("action", choices=["status", "ltp", "login-url", "token"])
     p.add_argument("symbols", nargs="*")

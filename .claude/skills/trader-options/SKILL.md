@@ -1,6 +1,6 @@
 ---
 name: trader-options
-description: Options desk: Black-Scholes price and Greeks, implied volatility from a premium, and strategy payoff at expiry (breakevens, max profit/loss) for spreads, straddles and hedges. Use for 'option greeks', 'IV kya hai', 'bull call spread payoff', 'Nifty options strategy'.
+description: Options desk with option-chain analysis (PCR, max pain, OI support/resistance walls, OI build-up such as long buildup or short covering, ATM straddle expected move, IV skew from NSE, Upstox, CSV or demo), Black-Scholes price and Greeks, implied volatility, and strategy payoff at expiry. Use for 'option chain', 'PCR', 'max pain', 'OI data', 'option greeks', 'IV kya hai', 'bull call spread payoff', 'Nifty options strategy'.
 ---
 
 # /trader-options — Options Calculator
@@ -9,6 +9,22 @@ description: Options desk: Black-Scholes price and Greeks, implied volatility fr
 1. Read `brain/rules.md`, `brain/profile.md` and `brain/lessons.md`. Run `python -m tradebrain brain show` for the numbers (capital, risk %, R:R, mode).
 2. Respect every hard rule. If one is broken, the answer is **NO-TRADE**: say which rule and why.
 3. Reply in the user's language (default Hinglish), short and scannable.
+
+## Option chain (start here for index options)
+```bash
+python -m tradebrain chain NIFTY                       # NSE website (often blocks bots)
+python -m tradebrain chain BANKNIFTY --source upstox    # needs UPSTOX_ACCESS_TOKEN (see /trader-broker)
+python -m tradebrain chain NIFTY --csv chain.csv --spot 24010   # your own export
+python -m tradebrain chain NIFTY --demo                 # practice
+```
+How to read it:
+- **OI walls**: the biggest CE OI above spot is resistance; the biggest PE OI below spot is support.
+- **PCR (OI)**: above 1 means puts are being written (support below, bullish tilt); below 0.7 means call writing (bearish tilt); above 1.5 means crowded bullish (contrarian).
+- **Build-up** (price change + OI change): Long buildup, Short buildup (writing), Short covering, Long unwinding.
+- **Max pain** pulls price on expiry week. It's a tendency, not a target.
+- **ATM straddle** = the market's expected move to expiry. Selling outside that range or buying inside it is the core trade-off.
+- **IV skew** > 2 points means puts are pricier (hedging demand).
+Combine with `/trader-trends` (regime) and `/trader-levels` (CPR). OI is a positioning snapshot. It changes intraday, so re-check.
 
 ## Commands
 - Price + Greeks: `python -m tradebrain options price --spot 24000 --strike 24200 --days 7 --iv 13 --kind call`
