@@ -620,6 +620,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None):
+    # Windows consoles default to cp1252, which cannot print Hindi text or symbols like ✓.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except (ValueError, OSError):
+                pass
     args = build_parser().parse_args(argv)
     cfg = config.load()
     if args.cmd == "paper" and args.action in ("open", "close") and not args.symbol:
