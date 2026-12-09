@@ -306,6 +306,9 @@ def tick(cfg: dict, state: dict, now: datetime, deps: Deps) -> list[dict]:
     broker = deps.broker
     if broker is None:
         return events
+    # the book this broker owns: a live broker manages live positions even while the gates are closed
+    # (kill/flatten must still reach them) but must never be used for paper entries
+    book = "live" if broker.live else "paper"
     syms = sorted({p["symbol"] for p in state["positions"]} |
                   {p["symbol"] for p in (state["plan"] or {}).get("picks", []) if p["kind"] == "stock" and p["action"] == "BUY"})
     try:
@@ -315,7 +318,7 @@ def tick(cfg: dict, state: dict, now: datetime, deps: Deps) -> list[dict]:
         return events
 
     # 2) orders and positions
-    for pos in [p for p in state["positions"] if p["mode"] == mode]:
+    for pos in [p for p in state["positions"] if p["mode"] == book]:
         try:
             _manage(pos, cfg, state, now, broker, prices.get(pos["symbol"]), deps, ev)
         except Exception as exc:
@@ -329,6 +332,8 @@ def tick(cfg: dict, state: dict, now: datetime, deps: Deps) -> list[dict]:
         _cancel_pending_entries(state, broker, ev, "daily loss limit")
         deps.notify_fn("🛑 Daily loss limit hit", f"Aaj ka loss {_money(-state['realized_today'])} — aaj nayi entry nahi (rule 5).")
         ev("halt", "daily loss limit")
+    if mode != book:  # live wanted but gates closed: no paper orders on a real account
+        return events
     if state["killed"] or state["halted"] or not state["plan"] or state["plan"].get("demo") and mode == "live":
         return events
     if state["cooldown_until"] and t < state["cooldown_until"]:
@@ -343,7 +348,7 @@ def tick(cfg: dict, state: dict, now: datetime, deps: Deps) -> list[dict]:
         ev("error", f"funds failed: {exc}")
         return events
     for p in sorted(state["plan"]["picks"], key=lambda x: -(x.get("conviction") or 0)):
-        if p["kind"] != "stock" or p["action"] != "BUY" or p.get("vetoed") or not p.get("stop"):
+        if p["kind"] != "stock" or p["action"] != "BUY" or p.get("vetoed") or not (p.get("stop") and p.get("entry") and p.get("target")):
             continue
         active = [q for q in state["positions"] if q["status"] in ("pending", "open", "exiting")]
         if len(active) >= int(cfg["max_open_positions"]):
@@ -370,7 +375,12 @@ def tick(cfg: dict, state: dict, now: datetime, deps: Deps) -> list[dict]:
             continue
         limit = ex.round_tick(px * (1 + s["entry_slippage_pct"] / 100))
         product = product_for(p.get("horizon"))
-        oid = broker.place(sym, "BUY", qty, "LIMIT", limit, product=product, tag="tb-entry")
+        try:
+            oid = broker.place(sym, "BUY", qty, "LIMIT", limit, product=product, tag="tb-entry")
+        except Exception as exc:
+            state["attempted_today"].append(sym)
+            ev("error", f"{sym} entry order failed: {exc}")
+            continue
         state["orders_today"] += 1
         state["entries_today"] += 1
         state["attempted_today"].append(sym)
@@ -400,10 +410,10 @@ def _entry_check(cfg: dict, p: dict, px: float) -> str:
     return ""
 
 
-def _close(pos, state, now, price, reason, ev, deps):
+def _close(pos, state, now, price, reason, ev, deps, cfg=None):
     gross = (price - pos["entry_price"]) * pos["qty"]
     ch = risk.charges(pos["entry_price"] * pos["qty"], price * pos["qty"],
-                      "india_intraday" if pos["product"] == "MIS" else "india_delivery")["total"]
+                      "india_intraday" if pos["product"] == "MIS" else "india_delivery", (cfg or {}).get("charge_rates"))["total"]
     pnl = round(gross - ch, 2)
     r = gross / ((pos["entry_price"] - pos["initial_stop"]) * pos["qty"]) if pos["entry_price"] != pos["initial_stop"] else 0
     pos.update(status="closed")
@@ -438,20 +448,20 @@ def _start_exit(pos, cfg, state, now, broker, px, reason, ev, deps):
     if pos.get("stop_order"):
         st = broker.order(pos["stop_order"])
         if st["status"] == ex.DONE:
-            return _close(pos, state, now, float(st["avg_price"] or pos["stop"]), "stop", ev, deps)
+            return _close(pos, state, now, float(st["avg_price"] or pos["stop"]), "stop", ev, deps, cfg)
         if st["status"] in ex.OPEN_STATES:
             broker.cancel(pos["stop_order"])
             st = broker.order(pos["stop_order"])
             if st["status"] == ex.DONE:
-                return _close(pos, state, now, float(st["avg_price"] or pos["stop"]), "stop", ev, deps)
+                return _close(pos, state, now, float(st["avg_price"] or pos["stop"]), "stop", ev, deps, cfg)
     limit = ex.round_tick(px * (1 - s["entry_slippage_pct"] / 100))
     pos["exit_order"] = broker.place(pos["symbol"], "SELL", pos["qty"], "LIMIT", limit, product=pos["product"], tag="tb-exit")
-    pos.update(status="exiting", exit_reason=reason, exit_placed_at=now.isoformat(timespec="seconds"))
+    pos.update(status="exiting", exit_limit=limit, exit_reason=reason, exit_placed_at=now.isoformat(timespec="seconds"))
     state["orders_today"] += 1
     ev("exit-order", f"{pos['symbol']} SELL {pos['qty']} @ {limit} ({reason})")
     st = broker.order(pos["exit_order"])
     if st["status"] == ex.DONE:
-        _close(pos, state, now, float(st["avg_price"] or limit), reason, ev, deps)
+        _close(pos, state, now, float(st["avg_price"] or limit), reason, ev, deps, cfg)
 
 
 def _manage(pos, cfg, state, now, broker, px, deps, ev):
@@ -465,6 +475,13 @@ def _manage(pos, cfg, state, now, broker, px, deps, ev):
             _place_stop(pos, cfg, state, broker, pos["stop"])
             deps.notify_fn(f"📥 Filled {pos['symbol']}", f"{pos['qty']} @ {pos['entry_price']} · stop order broker pe laga: {pos['stop']}")
             ev("filled", f"{pos['symbol']} filled @ {pos['entry_price']}; stop placed")
+        elif st["status"] in ex.DEAD_STATES and int(st.get("filled") or 0) > 0:
+            # partly filled, rest cancelled/rejected: the filled shares are real and need a stop
+            pos.update(qty=int(st["filled"]), status="open", entry_price=float(st["avg_price"] or pos["limit"]),
+                       initial_stop=pos["stop"], opened=now.strftime("%Y-%m-%d"), opened_at=now.isoformat(timespec="seconds"))
+            _place_stop(pos, cfg, state, broker, pos["stop"])
+            deps.notify_fn(f"📥 Partly filled {pos['symbol']}", f"{pos['qty']} @ {pos['entry_price']} · stop order broker pe laga: {pos['stop']}")
+            ev("filled", f"{pos['symbol']} partly filled {pos['qty']} @ {pos['entry_price']}; stop placed")
         elif st["status"] in ex.DEAD_STATES:
             pos["status"] = "closed"
             deps.notify_fn(f"⚠ {pos['symbol']} entry {st['status']}", str(st.get("message") or ""))
@@ -474,8 +491,8 @@ def _manage(pos, cfg, state, now, broker, px, deps, ev):
             if age >= s["entry_timeout_min"] or t >= s["squareoff"]:
                 broker.cancel(pos["entry_order"])
                 st = broker.order(pos["entry_order"])
-                if st["status"] == ex.DONE:  # filled while cancelling
-                    return _manage(pos, cfg, state, now, broker, px, deps, ev)
+                if st["status"] == ex.DONE or (st["status"] in ex.DEAD_STATES and int(st.get("filled") or 0) > 0):
+                    return _manage(pos, cfg, state, now, broker, px, deps, ev)  # filled (fully or partly) while cancelling
                 pos["status"] = "closed"
                 ev("entry-timeout", f"{pos['symbol']} entry {age:.0f} min me fill nahi — cancel")
         return
@@ -483,17 +500,22 @@ def _manage(pos, cfg, state, now, broker, px, deps, ev):
     if pos["status"] == "exiting":
         st = broker.order(pos["exit_order"])
         if st["status"] == ex.DONE:
-            return _close(pos, state, now, float(st["avg_price"]), pos.get("exit_reason", "exit"), ev, deps)
+            return _close(pos, state, now, float(st["avg_price"] or pos.get("exit_limit") or pos["stop"]), pos.get("exit_reason", "exit"), ev, deps, cfg)
         age = (now - datetime.fromisoformat(pos["exit_placed_at"])).total_seconds() / 60
         if px is not None and (st["status"] in ex.DEAD_STATES or age >= s["exit_retry_min"]):
             if st["status"] in ex.OPEN_STATES:
                 broker.cancel(pos["exit_order"])
                 st = broker.order(pos["exit_order"])
                 if st["status"] == ex.DONE:
-                    return _close(pos, state, now, float(st["avg_price"]), pos.get("exit_reason", "exit"), ev, deps)
+                    return _close(pos, state, now, float(st["avg_price"] or pos.get("exit_limit") or pos["stop"]), pos.get("exit_reason", "exit"), ev, deps, cfg)
+            sold = int(st.get("filled") or 0)
+            if 0 < sold < pos["qty"]:  # partly sold: book that part, re-sell only what is still held (never oversell)
+                _close(dict(pos, qty=sold), state, now, float(st["avg_price"] or pos.get("exit_limit") or pos["stop"]),
+                       pos.get("exit_reason", "exit") + " (part)", ev, deps, cfg)
+                pos["qty"] -= sold
             limit = ex.round_tick(px * (1 - 3 * s["entry_slippage_pct"] / 100))
             pos["exit_order"] = broker.place(pos["symbol"], "SELL", pos["qty"], "LIMIT", limit, product=pos["product"], tag="tb-exit")
-            pos["exit_placed_at"] = now.isoformat(timespec="seconds")
+            pos.update(exit_placed_at=now.isoformat(timespec="seconds"), exit_limit=limit)
             state["orders_today"] += 1
             ev("exit-retry", f"{pos['symbol']} exit re-placed @ {limit}")
         return
@@ -501,7 +523,7 @@ def _manage(pos, cfg, state, now, broker, px, deps, ev):
     # open
     st = broker.order(pos["stop_order"]) if pos.get("stop_order") else {"status": "NONE"}
     if st["status"] == ex.DONE:
-        return _close(pos, state, now, float(st["avg_price"] or pos["stop"]), "stop", ev, deps)
+        return _close(pos, state, now, float(st["avg_price"] or pos["stop"]), "stop", ev, deps, cfg)
     if st["status"] not in ex.OPEN_STATES:  # day order expired overnight or rejected: protect again
         _place_stop(pos, cfg, state, broker, pos["stop"])
         ev("stop-replaced", f"{pos['symbol']} stop order dobara lagaya @ {pos['stop']} (was {st['status']})")
@@ -526,7 +548,7 @@ def _manage(pos, cfg, state, now, broker, px, deps, ev):
         broker.cancel(pos["stop_order"])
         st = broker.order(pos["stop_order"])
         if st["status"] == ex.DONE:
-            return _close(pos, state, now, float(st["avg_price"] or pos["stop"]), "stop", ev, deps)
+            return _close(pos, state, now, float(st["avg_price"] or pos["stop"]), "stop", ev, deps, cfg)
         _place_stop(pos, cfg, state, broker, max(pos["stop"], pos["entry_price"]))
         pos["be_moved"] = True
         deps.notify_fn(f"🔒 {pos['symbol']} T1 hit", f"Stop breakeven pe shift: {pos['stop']} (ab ye trade loss nahi dega, gap ko chhodkar)")
@@ -549,7 +571,8 @@ def _suggest_watch(cfg, state, now, deps, ev):
     plan = state["plan"]
     if not plan or not (settings(cfg)["entry_window"][0] <= _hm(now) <= settings(cfg)["entry_window"][1]):
         return
-    buys = [p for p in plan["picks"] if p["kind"] == "stock" and p["action"] == "BUY" and not p.get("vetoed") and p.get("stop")]
+    buys = [p for p in plan["picks"] if p["kind"] == "stock" and p["action"] == "BUY" and not p.get("vetoed")
+            and p.get("stop") and p.get("entry") and p.get("target")]
     if not buys:
         return
     try:
@@ -726,7 +749,11 @@ def run_loop(cfg: dict, interval: int = 60, once: bool = False, source: str | No
         if settings(cfg)["mode"] == "live" and last_live_check != now.strftime("%H"):
             last_live_check = now.strftime("%H")
             deps = build_deps(cfg, state, source, dry_notify)
-        tick(cfg, state, now, deps)
+        try:
+            tick(cfg, state, now, deps)
+        except Exception as exc:  # keep the loop (and the broker-side stops' supervision) alive; state is saved below
+            _log(state, now, "error", f"tick failed: {exc}")
+            _notify_once(state, deps, f"tick-error-{_hm(now)}", "⚠ Autopilot tick error", str(exc)[:300])
         if isinstance(deps.broker, ex.PaperBroker):
             state["paper_cash"] = deps.broker.cash
         save_state(state)
