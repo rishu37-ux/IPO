@@ -52,6 +52,8 @@ TRADE PLAN   ✓ SETUP   ✓ NEWS   ✓ ENTRY   ✓ TARGET   ✓ STOP   ✓ SIZE
 
 Python 3.10+ चाहिए। Engine में कोई extra package नहीं लगता (tests के लिए `pytest`)।
 
+📦 Step-by-step guide (keys, website, auto-brief, server): [`INSTALL.md`](INSTALL.md)
+
 ## Engine directly (बिना Claude के)
 
 ```bash
