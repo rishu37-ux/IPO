@@ -127,7 +127,10 @@ def build(cfg: dict, get_series, sectors: bool = True, today: str | None = None)
         if not hist:
             return ["FII/DII data नहीं (python -m tradebrain flows fetch)"], None
         a = fl.analyze_flows(hist)
-        return [a["summary"]], a
+        lines = [a["summary"]]
+        if fl._file_meta().get("demo"):
+            lines.append("⚠ FII/DII data demo है")
+        return lines, a
 
     section("🌐 Market", market)
     section("📐 Index levels", index_levels)

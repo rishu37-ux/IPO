@@ -285,3 +285,54 @@ def test_chain_csv_and_demo(tmp_path):
 def test_chain_cli(tmp_path):
     out = _cli(tmp_path, "chain", "BANKNIFTY", "--demo", "--spot", "52000")
     assert "Max pain" in out and "STRIKE" in out
+
+
+# ---------- 5. flows & delivery ----------
+
+from tradebrain import flows as fl  # noqa: E402
+
+BHAV = """SYMBOL, SERIES, DATE1, PREV_CLOSE, OPEN_PRICE, HIGH_PRICE, LOW_PRICE, LAST_PRICE, CLOSE_PRICE, AVG_PRICE, TTL_TRD_QNTY, TURNOVER_LACS, NO_OF_TRADES, DELIV_QTY, DELIV_PER
+INFY, EQ, {d}, {pc}, 1, 1, 1, 1, {c}, 1, 100000, 1500, 10, {dq}, {dp}
+ABCGOLD, GB, {d}, 10, 1, 1, 1, 1, 10, 1, 10, 1, 1, 1, 10
+"""
+
+
+def test_parse_fii_dii():
+    payload = [{"category": "DII **", "date": "08-Dec-2026", "buyValue": "12,000.50", "sellValue": "10,000.00", "netValue": "2000.50"},
+               {"category": "FII/FPI *", "date": "08-Dec-2026", "buyValue": "9000", "sellValue": "11500", "netValue": "-2500"}]
+    rec = fl.parse_fii_dii(payload)
+    assert rec == {"date": "2026-12-08", "dii_buy": 12000.5, "dii_sell": 10000.0, "dii_net": 2000.5,
+                   "fii_buy": 9000.0, "fii_sell": 11500.0, "fii_net": -2500.0}
+
+
+def test_flows_analysis_and_upsert(tmp_path):
+    path = tmp_path / "flows.json"
+    fl.save_flows(fl.demo_flows(10), demo=True, path=path)
+    rows = fl.upsert({"date": "2026-12-09", "fii_net": -100, "dii_net": 50}, path=path)
+    assert len(rows) == 1  # real data replaced the demo history
+    rows = fl.upsert({"date": "2026-12-10", "fii_net": -200, "dii_net": 300}, path=path)
+    a = fl.analyze_flows(rows)
+    assert a["fii_streak"] == [2, "selling"] and a["fii_5d"] == -300 and "absorb" in a["mood"]
+
+
+def test_bhavcopy_and_delivery_reads():
+    hist = []
+    for i, d in enumerate(["01-Dec-2026", "02-Dec-2026", "03-Dec-2026", "04-Dec-2026"]):
+        last = i == 3
+        parsed = fl.parse_bhavcopy(BHAV.format(d=d, pc=100, c=105 if last else 100, dq=90000 if last else 30000, dp=90 if last else 30))
+        assert "ABCGOLD" not in parsed["rows"]  # only EQ/BE series
+        hist.append((parsed["date"], parsed["rows"]))
+    r = fl.analyze_delivery(hist, "INFY")
+    assert r["date"] == "2026-12-04" and r["deliv_qty_ratio"] == 3.0 and r["read"].startswith("ACCUMULATION")
+    assert fl.top_delivery(hist, min_turnover_lacs=100)[0]["symbol"] == "INFY"
+    assert "error" in fl.analyze_delivery(hist[:1], "INFY")
+
+
+def test_flows_cli(tmp_path):
+    env = {"TRADEBRAIN_FLOWS": str(tmp_path / "f.json"), "TRADEBRAIN_CACHE": str(tmp_path / "c")}
+    assert "DEMO" in _cli(tmp_path, "flows", "demo", env_extra=env)
+    out = _cli(tmp_path, "flows", "add", "--date", "2026-12-09", "--fii", "-500", "--dii", "800", env_extra=env)
+    assert "DEMO" not in out and "FII -500" in out
+    bhav = tmp_path / "b.csv"
+    bhav.write_text(BHAV.format(d="04-Dec-2026", pc=100, c=101, dq=1, dp=10))
+    assert "2026-12-04.json" in _cli(tmp_path, "delivery", "import", str(bhav), env_extra=env)

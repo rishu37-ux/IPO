@@ -160,7 +160,85 @@ def cmd_chain(args, cfg):
     _cli()._out(args, a, "\n".join(lines))
 
 
+# ---------------- flows / delivery ----------------
+
+def cmd_flows(args, cfg):
+    from . import flows as fl
+
+    cli = _cli()
+    if args.action == "fetch":
+        try:
+            rec = fl.fetch_fii_dii()
+        except data.DataError as exc:
+            sys.exit(f"✕ {exc}\n  हाथ से जोड़ें: python -m tradebrain flows add --date YYYY-MM-DD --fii -1234.5 --dii 987.6")
+        fl.upsert(rec)
+    elif args.action == "add":
+        if args.fii is None or args.dii is None:
+            sys.exit("--fii और --dii (₹ crore, net) दें")
+        fl.upsert({"date": args.date or __import__("datetime").date.today().isoformat(), "fii_net": args.fii, "dii_net": args.dii})
+    elif args.action == "demo":
+        fl.save_flows(fl.demo_flows(), demo=True)
+    rows = fl.load_flows()
+    a = fl.analyze_flows(rows)
+    demo = fl._file_meta().get("demo")
+    lines = [("⚠ DEMO flows (synthetic)\n" if demo else "") + "💰 FII / DII (cash, ₹ crore)", a["summary"], ""]
+    lines += [f"  {r['date']}  FII {r['fii_net']:>+10,.0f}   DII {r['dii_net']:>+10,.0f}" for r in rows[-args.days:]]
+    a["demo"] = bool(demo)
+    cli._out(args, a, "\n".join(lines))
+
+
+def cmd_delivery(args, cfg):
+    from . import flows as fl
+
+    cli = _cli()
+    if args.action == "fetch":
+        try:
+            got = fl.fetch_days(args.days)
+        except data.DataError as exc:
+            sys.exit(f"✕ {exc}\n  NSE archive न खुले तो bhavcopy CSV download करके: delivery import FILE")
+        cli._out(args, {"days": got}, f"✓ {len(got)} दिन cached: {', '.join(got[-5:])}{' …' if len(got) > 5 else ''}")
+        return
+    if args.action == "import":
+        if not args.symbols:
+            sys.exit("delivery import sec_bhavdata_full_DDMMYYYY.csv")
+        for f in args.symbols:
+            p = fl.save_bhav(fl.parse_bhavcopy(open(f, encoding="utf-8-sig").read()))
+            print(f"✓ {p.name}")
+        return
+    hist = fl.load_history(args.days)
+    if not hist:
+        sys.exit("Delivery data नहीं — पहले: python -m tradebrain delivery fetch --days 20")
+    if args.action == "top":
+        rows = fl.top_delivery(hist, args.symbols or None, args.n)
+    else:
+        rows = [fl.analyze_delivery(hist, s) for s in (args.symbols or cfg.get("watchlist") or [])]
+    lines = [f"📦 Delivery ({hist[-1][0]}, {len(hist)} days)", f"{'SYMBOL':<14}{'CHG%':>7}{'DELIV%':>8}{'AVG%':>7}{'×QTY':>7}  READ"]
+    for r in rows:
+        if "error" in r:
+            lines.append(f"{r['symbol']:<14} {r['error']}")
+        else:
+            lines.append(f"{r['symbol']:<14}{r['change_pct']:>7.2f}{r['deliv_pct']:>8.1f}{r['avg_deliv_pct']:>7.1f}{(r['deliv_qty_ratio'] or 0):>7.2f}  {r['read']}")
+    cli._out(args, rows, "\n".join(lines))
+
+
 def register(sub, data_args):
+    p = sub.add_parser("flows", help="FII/DII cash-market flows: fetch, add, show")
+    p.add_argument("action", choices=["show", "fetch", "add", "demo"], nargs="?", default="show")
+    p.add_argument("--date")
+    p.add_argument("--fii", type=float, help="FII net ₹ crore")
+    p.add_argument("--dii", type=float, help="DII net ₹ crore")
+    p.add_argument("--days", type=int, default=10)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_flows)
+
+    p = sub.add_parser("delivery", help="delivery % from NSE bhavcopy: fetch, show, top, import")
+    p.add_argument("action", choices=["show", "top", "fetch", "import"])
+    p.add_argument("symbols", nargs="*")
+    p.add_argument("--days", type=int, default=20)
+    p.add_argument("--n", type=int, default=15)
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_delivery)
+
     p = sub.add_parser("chain", help="option chain: PCR, max pain, OI walls, build-up, expected move")
     p.add_argument("symbol", nargs="?", default="NIFTY")
     p.add_argument("--source", choices=["nse", "upstox"], default="nse")
