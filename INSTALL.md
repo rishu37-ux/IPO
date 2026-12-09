@@ -33,6 +33,46 @@ python3 -m tradebrain scan --demo
 ```
 Output mein `✓ Brain config ठीक है` aur `⚠ DEMO data (synthetic)` dikhe to install sahi hua hai.
 
+### 🪟 Windows (PowerShell) users
+
+Windows pe commands thodi alag hain. Upar ke steps ke saath ye dhyan rakho:
+
+**1. Python install karo** (agar `python3 --version` pe *"Python was not found … Microsoft Store"* aaye, to Python install nahi hai):
+```powershell
+winget install -e --id Python.Python.3.12
+```
+Ya https://www.python.org/downloads/ se installer lo. Installer ki **pehli screen pe "Add python.exe to PATH" ka checkbox zaroor tick karna**.
+
+**2. PowerShell band karke naya kholo**, phir repo folder mein jao:
+```powershell
+cd $HOME\IPO
+```
+
+**3. `python3` ki jagah `py` likho.** Is guide mein jahan bhi `python3 -m tradebrain …` likha hai, Windows pe `py -m tradebrain …` chalao:
+```powershell
+py --version
+```
+```powershell
+py -m tradebrain brain check
+```
+```powershell
+py -m tradebrain scan --demo
+```
+
+**4. Environment variables** ke liye `export` nahi chalta, PowerShell mein aise likho:
+```powershell
+$env:TELEGRAM_BOT_TOKEN = "..."
+```
+Ye sirf us PowerShell window tak rehta hai. Hamesha ke liye: Start → *"Edit environment variables for your account"*.
+
+**Windows problems:**
+| Problem | Fix |
+|---|---|
+| `py --version` ke baad bhi *"Python was not found"* | Settings → Apps → Advanced app settings → **App execution aliases** → `python.exe` aur `python3.exe` **Off** karo, phir PowerShell naya kholo |
+| `ValueError: badly formed help string` (Python 3.15) | Purana code hai. `git pull` karke latest code lo |
+| Hindi text ki jagah □□ boxes | Sirf font ki dikkat hai. **Windows Terminal** use karo, ya `chcp 65001` chalao |
+| `git` command nahi mila | `winget install -e --id Git.Git`, phir PowerShell naya kholo |
+
 ---
 
 ## 2️⃣ Claude Code ke saath use karo
@@ -147,7 +187,7 @@ python3 -m pytest -q
 ## 🛠 Common problems
 | Problem | Fix |
 |---|---|
-| `python3` command nahi mila | Windows pe `python` ya `py` likho |
+| `python3` command nahi mila | Windows pe `py` likho (upar Windows section dekho) |
 | `No module named tradebrain` | command repo ke root folder (`IPO/`) se chalao |
 | Yahoo data nahi aa raha | `--demo` use karo, ya thodi der baad try karo |
 | Telegram message nahi aaya | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` check karo, aur bot ko pehle ek message bhejo |
