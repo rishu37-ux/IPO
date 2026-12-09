@@ -64,6 +64,8 @@ python -m tradebrain odds SBIN --entry 800 --stop 792 --target 816
 python -m tradebrain size --entry 1500 --stop 1485
 python -m tradebrain charges --buy 1500 --sell 1530 --qty 60
 python -m tradebrain paper open INFY --qty 50 --entry 1500 --stop 1480 --target 1540 --setup breakout
+python -m tradebrain paper order HDFCBANK --trigger 875 --entry 877 --qty 7 --stop 843 --target 945 --setup breakout  # close > 875 pe agle din limit
+python -m tradebrain paper check --live                   # shaam ko: orders fill/skip + stop/target (din ka high/low)
 python -m tradebrain backtest HDFCBANK --interval 1d --range 2y
 python -m tradebrain options payoff --spot 24000 --legs "+1 call 24000 @120, -1 call 24200 @50" --lot 75
 python -m tradebrain ipo --active

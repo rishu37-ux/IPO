@@ -22,6 +22,8 @@ This skill runs all the others in order. Use it whenever the user names a stock 
 6. **Lessons**: quote any lesson from `brain/lessons.md` that applies.
 7. **Decision**: GO (paper) / WAIT / NO-TRADE with one line of reasoning. If GO, offer the exact paper order:
    `python -m tradebrain paper open SYMBOL --side long --qty Q --entry E --stop S --target T --setup <playbook-name>`
+   If WAIT for a trigger (e.g. daily close above resistance), offer the pending order instead, checked each evening with `paper check --live`:
+   `python -m tradebrain paper order SYMBOL --trigger X --entry E --qty Q --stop S --target T --setup <playbook-name>`
 8. Send the user the HTML report (`reports/SYMBOL-plan.html`).
 
 ## Output template

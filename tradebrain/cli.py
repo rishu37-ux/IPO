@@ -180,12 +180,65 @@ def _live_prices(args, cfg, symbols) -> dict:
     return out
 
 
+def _daily_bars(args, cfg, symbols) -> dict:
+    """Completed-or-not daily candles as (date, o, h, l, c) per symbol, for paper.process_bars."""
+    out = {}
+    for sym in symbols:
+        try:
+            s = data.get_series(sym, "1d", "3mo", _source(args, cfg), cfg["market"])
+        except data.DataError as exc:
+            print(f"⚠ {sym}: daily data नहीं मिला ({exc}) — इसका order/stop check नहीं हुआ", file=sys.stderr)
+            continue
+        out[sym] = [(s.day(c), c.o, c.h, c.l, c.c) for c in s.candles]
+    return out
+
+
+def _paper_events_text(events) -> str:
+    icon = {"triggered": "🔔", "filled": "✅", "skipped": "⏭", "expired": "⌛", "rejected": "⛔", "exit": "🏁"}
+    lines = []
+    for e in events:
+        k = e["event"]
+        if k == "triggered":
+            lines.append(f"{icon[k]} {e['symbol']}: {e['day']} को close {e['close']} — trigger हुआ, अगले दिन limit order")
+        elif k == "filled":
+            lines.append(f"{icon[k]} {e['symbol']}: {e['day']} को {e['price']} पर fill — position खुली")
+        elif k == "skipped":
+            lines.append(f"{icon[k]} {e['symbol']}: skip — {e['why']}")
+        elif k == "expired":
+            lines.append(f"{icon[k]} {e['symbol']}: {e['day']} तक trigger नहीं हुआ — order expire")
+        elif k == "rejected":
+            lines.append(f"{icon[k]} {e['symbol']}: fill reject — {'; '.join(e['problems'])}")
+        else:
+            lines.append(f"{icon[k]} {e['symbol']}: exit {e['exit']} ({e['reason']}) · P&L {e['pnl']} · {e['r']}R")
+    return "\n".join(lines) or "कोई नया event नहीं (pending orders इंतज़ार में, positions stop/target से दूर)।"
+
+
 def cmd_paper(args, cfg):
     prices = dict(_kv_prices(args.prices))
-    if args.live and args.action in ("status", "check"):
+    if args.action == "check" and (args.live or args.demo):
+        ledger = paper.load(cfg)
+        syms = sorted({o["symbol"] for o in ledger["pending"]} | {p["symbol"] for p in ledger["positions"]})
+        events = paper.process_bars(cfg, _daily_bars(args, cfg, syms))
+        remaining = [p["symbol"] for p in paper.load(cfg)["positions"]]
+        live = _live_prices(args, cfg, remaining) if remaining else {}
+        events += [{"event": "exit", "symbol": r["trade"]["symbol"], **{k: r["trade"][k] for k in ("exit", "reason", "pnl", "r")}}
+                   for r in paper.check_exits(cfg, {**live, **prices}) if r.get("ok")]
+        text = _paper_events_text(events)
+        if args.demo:
+            text += "\n\n⚠ DEMO data (synthetic) — ये fills/exits असली नहीं हैं"
+        _out(args, events, text)
+        return
+    if args.live and args.action == "status":
         open_syms = [p["symbol"] for p in paper.load(cfg)["positions"]]
         prices = {**_live_prices(args, cfg, open_syms), **prices}
-    if args.action == "open":
+    if args.action == "order":
+        if args.trigger is None or args.entry is None or args.stop is None:
+            sys.exit("paper order SYMBOL --trigger CLOSE --entry LIMIT --stop S --target T --qty Q")
+        res = paper.place_order(cfg, args.symbol, args.side, args.qty, args.trigger, args.entry, args.stop, args.target,
+                                args.valid, args.setup or "", args.note or "")
+    elif args.action == "cancel":
+        res = paper.cancel_order(cfg, args.symbol)
+    elif args.action == "open":
         res = paper.open_trade(cfg, args.symbol, args.side, args.qty, args.entry, args.stop, args.target, args.setup or "", args.note or "")
     elif args.action == "close":
         res = paper.close_trade(cfg, args.symbol, args.price, args.reason or "manual")
@@ -517,7 +570,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(fn=cmd_charges)
 
     p = sub.add_parser("paper", help="paper trading ledger")
-    p.add_argument("action", choices=["status", "open", "close", "check", "reset"])
+    p.add_argument("action", choices=["status", "open", "order", "cancel", "close", "check", "reset"])
     p.add_argument("symbol", nargs="?")
     p.add_argument("--side", choices=["long", "short"], default="long")
     p.add_argument("--qty", type=int, default=0)
@@ -525,11 +578,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--stop", type=float)
     p.add_argument("--target", type=float)
     p.add_argument("--price", type=float, help="exit price for close")
+    p.add_argument("--trigger", type=float, help="order: daily CLOSE above (long) / below (short) this arms the order")
+    p.add_argument("--valid", type=int, default=10, help="order: trading days to wait for the trigger (default 10)")
     p.add_argument("--reason")
     p.add_argument("--setup")
     p.add_argument("--note")
     p.add_argument("--prices", nargs="*", help="SYMBOL=price pairs for status/check")
-    p.add_argument("--live", action="store_true", help="mark open positions at live prices (broker LTP or last candle)")
+    p.add_argument("--live", action="store_true",
+                   help="check: replay daily candles (orders + stop/target on high/low) then live price; status: mark at live price")
     p.add_argument("--source", choices=["yahoo", "kite", "upstox"])
     p.add_argument("--demo", action="store_true")
     p.add_argument("--json", action="store_true")
@@ -629,7 +685,7 @@ def main(argv=None):
                 pass
     args = build_parser().parse_args(argv)
     cfg = config.load()
-    if args.cmd == "paper" and args.action in ("open", "close") and not args.symbol:
+    if args.cmd == "paper" and args.action in ("open", "order", "cancel", "close") and not args.symbol:
         sys.exit("symbol (या position id) दें")
     if args.cmd == "paper" and args.action == "open" and (args.entry is None or args.stop is None):
         sys.exit("paper open के लिए --entry और --stop ज़रूरी हैं")
