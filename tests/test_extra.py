@@ -336,3 +336,23 @@ def test_flows_cli(tmp_path):
     bhav = tmp_path / "b.csv"
     bhav.write_text(BHAV.format(d="04-Dec-2026", pc=100, c=101, dq=1, dp=10))
     assert "2026-12-04.json" in _cli(tmp_path, "delivery", "import", str(bhav), env_extra=env)
+
+
+# ---------- 6. publish (website data) ----------
+
+from tradebrain import publish  # noqa: E402
+
+
+def test_publish_snapshot(tmp_path):
+    cfg = dict(config.load(), watchlist=["AAA", "BBB", "NIFTY"])
+    snap = publish.snapshot(cfg, lambda s, iv: data.get_series(s, iv, source="demo"))
+    assert snap["demo"] and snap["regime"]["verdict"] in ("RISK-ON", "RISK-OFF", "MIXED / CHOPPY")
+    assert {x["symbol"] for x in snap["leaders"]} == {"AAA", "BBB"}  # indices excluded
+    assert len(snap["sectors"]) >= 10 and all("tail" in s for s in snap["sectors"])
+    p = publish.write(snap, tmp_path / "m.json")
+    assert json.loads(p.read_text())["benchmark"]["symbol"] == "^NSEI"
+
+
+def test_site_files_present():
+    for f in ("docs/index.html", "docs/market.html", "docs/js/market.js", "docs/data/market.json", "docs/data/flows.json", "docs/brief/index.html"):
+        assert (ROOT / f).exists(), f

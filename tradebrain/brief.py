@@ -180,5 +180,5 @@ def to_html(b: dict) -> str:
     demo = '<div class="banner">⚠ DEMO data (synthetic)</div>' if b["demo"] else ""
     return f"""<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pre-market brief {e(b['date'])}</title><style>{CSS}</style></head><body><div class="wrap">{demo}
-<div class="card"><h1>☀️ Pre-market brief — {e(b['date'])}</h1><div class="muted">TradeBrain daily brief</div></div>{cards}
+<div class="card"><h1>☀️ Pre-market brief — {e(b['date'])}</h1><div class="muted">TradeBrain daily brief · <a style="color:var(--blue)" href="../index.html">IPO GMP</a> · <a style="color:var(--blue)" href="../market.html">Market</a></div></div>{cards}
 <p class="foot">Not financial advice. Paper trade first.</p></div></body></html>"""

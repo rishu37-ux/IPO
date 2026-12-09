@@ -221,7 +221,29 @@ def cmd_delivery(args, cfg):
     cli._out(args, rows, "\n".join(lines))
 
 
+# ---------------- publish (website data) ----------------
+
+def cmd_publish(args, cfg):
+    from . import publish
+
+    try:
+        snap = publish.snapshot(cfg, _get_series_fn(args, cfg), sectors=not args.no_sectors)
+    except data.DataError as exc:
+        sys.exit(f"✕ {exc}")
+    path = publish.write(snap, args.out)
+    text = (f"✓ {path} — regime {snap['regime']['verdict']} · {len(snap['sectors'])} sectors · {len(snap['leaders'])} stocks"
+            + (" · ⚠ DEMO" if snap["demo"] else "") + (f" · {len(snap['errors'])} errors" if snap["errors"] else ""))
+    _cli()._out(args, {"path": str(path), "errors": snap["errors"]}, text)
+
+
 def register(sub, data_args):
+    p = sub.add_parser("publish", help="write docs/data/market.json for the website market dashboard")
+    p.add_argument("--out")
+    p.add_argument("--no-sectors", action="store_true")
+    p.add_argument("--demo", action="store_true")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_publish)
+
     p = sub.add_parser("flows", help="FII/DII cash-market flows: fetch, add, show")
     p.add_argument("action", choices=["show", "fetch", "add", "demo"], nargs="?", default="show")
     p.add_argument("--date")

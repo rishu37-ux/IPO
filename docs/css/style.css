@@ -187,3 +187,24 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accen
 }
 
 a { color: var(--accent); }
+
+/* ---- navigation + market dashboard ---- */
+.nav { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.nav a { text-decoration: none; color: var(--muted); padding: 6px 10px; border-radius: 8px; font-size: 0.9rem; }
+.nav a:hover { background: var(--surface-2); color: var(--text); }
+.nav a.active { background: var(--accent); color: #fff; }
+.regime-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.regime-card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+.verdict { font-size: 1.6rem; font-weight: 800; margin: 2px 0 4px; }
+.verdict.up { color: var(--up); } .verdict.down { color: var(--down); } .verdict.warn { color: var(--warn); }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow); min-width: 0; }
+.panel h2 { font-size: 1rem; margin: 0 0 10px; }
+.panel h2 .muted { font-weight: 400; font-size: 0.8rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
+.grid-2 > .panel { margin-bottom: 0; } .grid-2 { margin-bottom: 14px; }
+.table-wrap.flat { box-shadow: none; margin-top: 10px; }
+.hbar { display: grid; grid-template-columns: 110px 1fr 48px; gap: 10px; align-items: center; margin: 8px 0; font-size: 0.9rem; }
+.hbar .track { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
+.hbar .track div { height: 100%; }
+.txt { color: var(--text); }
+svg.rrg, svg.flows { width: 100%; height: auto; display: block; }
