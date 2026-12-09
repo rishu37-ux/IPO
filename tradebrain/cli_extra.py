@@ -269,7 +269,70 @@ def cmd_optimize(args, cfg):
     _cli()._out(args, rows, "\n".join(lines))
 
 
+def cmd_agents(args, cfg):
+    from . import agents
+
+    if args.action == "note":
+        if not (args.target and args.sentiment and args.text):
+            sys.exit("agents note TARGET --sentiment bullish|bearish|neutral --text \"…\" [--url URL] [--tag fundamentals]")
+        n = agents.add_note(args.target, args.sentiment, args.text, args.note_url, args.tag)
+        return _cli()._out(args, n, f"✓ note saved: {n['target']} [{n['sentiment']}] {n['text']}")
+    if args.action == "notes":
+        rows = agents.load_notes()
+        return _cli()._out(args, rows, "\n".join(f"{n['date']} {n['target']:<24} [{n['sentiment']}] {n['text']}" for n in rows) or "koi note nahi")
+
+    cli = _cli()
+    source = cli._source(args, cfg)
+
+    def get(sym, interval):
+        return data.get_series(sym, interval, args.range or "2y", source, cfg["market"])
+
+    try:
+        res = agents.run(cfg, get, symbols=args.symbols or None, today=args.today, use_sectors=not args.no_sectors,
+                         use_quant=not args.no_quant, learn=not args.no_learn, record=args.action == "run")
+    except RuntimeError as exc:
+        sys.exit(f"✕ {exc}\n  Live data nahi mila — --demo (practice), --csv ya --source kite|upstox try karein.")
+    if args.action == "publish" or args.publish:
+        path = agents.write(res, args.out)
+        if args.action == "publish":
+            return cli._out(args, {"path": str(path), "errors": res["errors"]},
+                            f"✓ {path} — {len(res['decisions'])} calls · {len(res['messages'])} messages" + (" · ⚠ DEMO" if res["demo"] else ""))
+    if args.action == "graph":
+        return cli._out(args, {"agents": res["agents"], "relations": res["relations"]}, agents.graph_text(res))
+    if args.action == "explain":
+        if not args.target:
+            sys.exit("agents explain SYMBOL|IPO-naam")
+        return cli._out(args, [m for m in res["messages"]], agents.explain(res, args.target))
+    if args.action == "scorecard":
+        sc = res.get("scorecard")
+        text = "Abhi scorecard nahi — live data pe `agents run` kuch hafte chalao, phir agents ki hit-rate dikhegi." if not sc else \
+            "\n".join(f"{a:<10} hit {v['hit_rate']}% ({v['samples']} calls) → trust ×{v['trust']}" for a, v in sc["agents"].items())
+        return cli._out(args, sc, text)
+    cli._out(args, res, agents.to_text(res, cfg, verbose=args.verbose))
+
+
 def register(sub, data_args):
+    p = sub.add_parser("agents", help="15-agent council: IPO + share calls with holding period, debate log, relations")
+    p.add_argument("action", nargs="?", default="run", choices=["run", "publish", "graph", "explain", "note", "notes", "scorecard"])
+    p.add_argument("target", nargs="?", help="explain/note: symbol ya IPO id/naam")
+    p.add_argument("--symbols", nargs="*", help="watchlist ki jagah ye symbols")
+    p.add_argument("--sentiment", help="note: bullish | bearish | neutral")
+    p.add_argument("--text", help="note text")
+    p.add_argument("--url", dest="note_url", help="note: source URL")
+    p.add_argument("--tag", help="note: news | results | fundamentals | governance | gmp")
+    p.add_argument("--today", help="YYYY-MM-DD (testing)")
+    p.add_argument("--range", help="daily history (default 2y)")
+    p.add_argument("--no-sectors", action="store_true")
+    p.add_argument("--no-quant", action="store_true", help="backtest agent skip (fast)")
+    p.add_argument("--no-learn", action="store_true", help="scorecard/trust use mat karo")
+    p.add_argument("--publish", action="store_true", help="run ke saath docs/data/agents.json bhi likho")
+    p.add_argument("--out")
+    p.add_argument("--verbose", action="store_true", help="har stock pe har agent ka vote")
+    p.add_argument("--demo", action="store_true")
+    p.add_argument("--source", choices=["yahoo", "kite", "upstox"], help="price data provider")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_agents)
+
     p = sub.add_parser("optimize", help="walk-forward strategy optimizer (stop ATR × target R × max bars)")
     p.add_argument("symbol")
     p.add_argument("--strategy", default="all", choices=["all", "ema_cross", "breakout", "rsi_reversion", "supertrend"])

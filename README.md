@@ -1,6 +1,6 @@
 # 📈 TradeBrain: Claude Day-Trader Skills + IPO GMP Tracker
 
-**20 Claude skills + a Python engine + a 🧠 brain (memory) + website + daily auto-brief** for day trading and IPOs in the Indian market (NSE/BSE), with US stocks supported too.
+**21 Claude skills + 15-agent AI council + a Python engine + a 🧠 brain (memory) + website + daily auto-brief** for day trading and IPOs in the Indian market (NSE/BSE), with US stocks supported too.
 Paper trading by default. Free, no signup; API keys (broker, Telegram) optional.
 
 > ⚠️ **Not financial advice.** यह tool सिर्फ सीखने और analysis के लिए है। Trading में पैसा डूब सकता है।
@@ -33,6 +33,7 @@ TRADE PLAN   ✓ SETUP   ✓ NEWS   ✓ ENTRY   ✓ TARGET   ✓ STOP   ✓ SIZE
 | 18 | `/trader-alerts` | **Alerts**: price, % move, RSI, breakout, RVOL, IPO GMP → **Telegram / email** |
 | 19 | `/trader-broker` | **Zerodha Kite / Upstox** data: accurate NSE candles + live LTP (read-only, no orders) |
 | 20 | `/trader-flows` | **FII/DII flows** (streaks, mood) + **delivery %** from NSE bhavcopy (accumulation/distribution) |
+| 21 | `/trader-agents` | **🤖 Agents council**: 15 agents peer-to-peer bahas karke batate hain kaunsa IPO / share, **kitne time ke liye** (listing-day / swing / positional / long-term), kitne lots/shares, exit plan, review calendar |
 
 ### 🧠 Brain kya hai?
 `brain/` folder Claude की memory है: आपके **hard rules**, **profile**, **playbook (setups)**, **market knowledge** और **lessons**।
@@ -79,6 +80,36 @@ python -m tradebrain broker status                       # Kite/Upstox connectio
 python -m tradebrain publish                             # website market dashboard data
 ```
 
+### 🤖 Agents council
+15 specialist agents, har agent baaki sab se **seedha (peer-to-peer) juda** hai. Kuch rishte typed hain: *feeds* (data deta hai), *confirms* (cross-check), *challenges* (counter-view), *vetoes* (rule toote to rok), *advises* (final faisle ko salah).
+
+| Agent | Kaam |
+|---|---|
+| 🌡️ Market Mood | Nifty trend + breadth → RISK-ON / OFF / CHOPPY |
+| 🧭 Sector Rotation | Sector RRG; stock/IPO ka sector hot hai ya thanda |
+| 🏦 Smart Money | FII/DII flows, delivery % |
+| 📈 Chart Reader | Trend + scanner signals |
+| 🚀 Momentum / RS | Momentum rank, Nifty ke mukable strength |
+| 🔊 Crowd Watcher | Unusual volume (RVOL) |
+| 🧪 Backtester | Walk-forward: is stock pe kis strategy ka edge, trade kitne din chalta tha |
+| 🎲 Time Machine | Entry/stop/target + odds |
+| 🆕 IPO Analyst | GMP, GMP trend, subscription, SME risk, GMP accuracy |
+| ⏳ Listing Strategist | IPO me kitne lots, listing-day exit ya partial hold |
+| 📰 News & Research | Claude ki web research ke notes (`agents note`) |
+| 🧠 Coach | Aapke journal se galtiyan → size |
+| 😈 Devil's Advocate | Har pick pe counter-argument, seedha agent se sawal |
+| 🛡️ Risk Officer | Brain ke hard rules, veto, position size |
+| 👔 Chief Advisor | Votes × weight × trust → final call + brief summary + allocation |
+
+Bahas 4 rounds me hoti hai (observe → react/ask peers → verify + challenge → risk + decide). Har message `docs/agents.html` pe dikhta hai. Live data pe roz chalne se **scorecard** banta hai: jo agent zyada sahi, uska vote weight badhta hai (learning).
+
+```bash
+python -m tradebrain agents run            # summary + IPO + shares calls
+python -m tradebrain agents explain HDFCBANK  # ek stock/IPO ki poori bahas
+python -m tradebrain agents graph          # agents + relations
+python -m tradebrain agents publish        # website ke liye (qty/₹ risk publish nahi hota)
+```
+
 ### 🔐 Keys & alerts setup (optional, sirf environment variables)
 Keys kabhi bhi file me commit **na** karein. Terminal me `export` karein ya GitHub → Settings → Secrets and variables → Actions me daalein.
 
@@ -105,6 +136,7 @@ Note: GitHub ke servers se Yahoo/NSE kabhi-kabhi block ho sakte hain; tab brief 
 
 ## 🌐 Website (`docs/`)
 - **IPO GMP Tracker** (`index.html`): open, upcoming, closed और listed IPOs: GMP, est. listing gain, subscription, GMP trend chart, profit calculator, dark mode, browser में IPO data add/edit/export।
+- **Agents council** (`agents.html`): Chief Advisor summary, IPO/share calls with holding period, agent network graph, poori bahas ka log, review calendar, scorecard. Data: `python -m tradebrain agents publish`।
 - **Market dashboard** (`market.html`): regime, index trends, breadth, sector rotation, momentum leaders, FII/DII. Data: `python -m tradebrain publish`।
 - **Daily brief** (`brief/`): roz ka pre-market brief।
 
@@ -117,13 +149,15 @@ Repo public है। Personal settings `brain/config.local.json` में औ�
 
 ## Project layout
 ```
-.claude/skills/     20 trader skills (SKILL.md)
+.claude/skills/     21 trader skills (SKILL.md)
+.claude/agents/     Claude subagents: research-scout, ipo-gmp-updater
 brain/              rules, profile, playbook, market knowledge, lessons, config
 tradebrain/         Python engine (stdlib only): data, indicators, levels, scanner, plan,
                     timemachine, risk, paper, journal, backtest (+optimizer), options, ipo, report,
-                    trends, searchtrends, alerts, notify, brief, broker, optionchain, flows, publish, cli
+                    trends, searchtrends, alerts, notify, brief, broker, optionchain, flows, publish, cli,
+                    agents/ (core, roster, council)
 .github/workflows/  tests + daily-brief automation
-docs/               website: IPO GMP tracker, market dashboard, daily brief (GitHub Pages)
+docs/               website: IPO GMP tracker, market dashboard, agents council, daily brief (GitHub Pages)
 tests/              pytest suite
 CLAUDE.md           Claude के लिए routing + brain protocol
 ```

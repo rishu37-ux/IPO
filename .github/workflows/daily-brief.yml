@@ -30,6 +30,7 @@ jobs:
           python -m tradebrain flows fetch || echo "FII/DII fetch failed, continuing"
           python -m tradebrain brief --html docs/brief/index.html --md docs/brief/latest.md --send
           python -m tradebrain publish || echo "publish failed, continuing"
+          python -m tradebrain agents publish || echo "agents council failed, continuing"
       - name: Commit updated site data
         run: |
           git config user.name "github-actions[bot]"

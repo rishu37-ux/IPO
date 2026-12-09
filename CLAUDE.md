@@ -13,6 +13,7 @@ Talk to the user in **Hinglish** (Hindi + English) unless they write in another 
 ## Which skill for what
 | User says (examples) | Skill |
 |---|---|
+| "kisme invest karun", "kaunsa IPO lun", "kitne time ke liye", "agents se pucho", "best picks" | `/trader-agents` (15-agent council) |
 | "RELIANCE pe trade plan", "should I buy X" | `/trader` (full pipeline) |
 | "aaj kya trade karein", "scan watchlist" | `/trader-scanner` |
 | "X ki news", "market news" | `/trader-news` |
@@ -59,8 +60,10 @@ python -m tradebrain chain [NIFTY] [--source nse|upstox] [--csv F] [--demo]  # P
 python -m tradebrain flows show|fetch|add|demo [--fii X --dii Y]         # FII/DII cash flows
 python -m tradebrain delivery show|top|fetch|import [SYMBOLS]            # delivery % from NSE bhavcopy
 python -m tradebrain publish [--demo]                                    # docs/data/market.json for the website
+python -m tradebrain agents run|publish|graph|explain T|note T|scorecard [--demo] [--verbose]   # 15-agent council
 python -m tradebrain brain show|check|set KEY VALUE
 ```
+Claude subagents in `.claude/agents/` (`research-scout`, `ipo-gmp-updater`) feed web research into the council via `agents note` / `docs/data/ipos.json`.
 Data source per command: `--source yahoo|kite|upstox` (default `data_source` in brain config). Broker/Telegram/SMTP credentials come **only** from environment variables (see README).
 Add `--json` to any command for machine-readable output.
 
@@ -73,5 +76,6 @@ Personal numbers live in `brain/config.local.json` and `journal/`, which are git
 
 ## Dev
 - Tests: `python -m pytest -q` (pure stdlib engine; pytest only for tests).
-- Website: `docs/` (GitHub Pages): IPO GMP tracker (`index.html`, data `docs/data/ipos.json`, also read by `tradebrain/ipo.py`), market dashboard (`market.html`, data `docs/data/market.json` from `publish`) and daily brief (`docs/brief/`).
-- Automation: `.github/workflows/daily-brief.yml` (weekdays 08:45 IST: flows fetch → brief --send → publish → commit) and `tests.yml`.
+- Website: `docs/` (GitHub Pages): IPO GMP tracker (`index.html`, data `docs/data/ipos.json`, also read by `tradebrain/ipo.py`), market dashboard (`market.html`, data `docs/data/market.json` from `publish`), agents council (`agents.html`, data `docs/data/agents.json` from `agents publish`, sanitized: no qty/₹ risk) and daily brief (`docs/brief/`).
+- Agents: `tradebrain/agents/` — `core.py` (bus, base class, relations, full mesh), `roster.py` (15 agents), `council.py` (rounds, decisions, summary, scorecard → `journal/agents_history.json`, research notes → `docs/data/research.json`).
+- Automation: `.github/workflows/daily-brief.yml` (weekdays 08:45 IST: flows fetch → brief --send → publish → agents publish → commit) and `tests.yml`.

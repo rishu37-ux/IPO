@@ -211,3 +211,55 @@ a { color: var(--accent); }
 .hbar .track div { height: 100%; }
 .txt { color: var(--text); }
 svg.rrg, svg.flows { width: 100%; height: auto; display: block; }
+
+/* ---- agents council ---- */
+.small { font-size: 0.85rem; }
+.wrap { white-space: normal !important; }
+.chief-head { display: flex; gap: 12px; align-items: center; }
+.big-emoji { font-size: 2.4rem; }
+.summary { margin: 10px 0; padding-left: 20px; line-height: 1.6; }
+.alloc { display: flex; height: 14px; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0 6px; }
+.alloc span { display: block; height: 100%; }
+.alloc-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+.alloc-legend i, .rel i, .rels i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.stats.mini { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); margin: 12px 0 0; }
+.stats.mini .value { font-size: 1.2rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.card-call { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; background: var(--surface); }
+.card-call:hover, .card-call:focus { border-color: var(--accent); outline: none; }
+.card-call .kv { margin: 2px 0; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.card-call .kv div { padding: 5px 8px; }
+.card-call p { margin: 0; }
+.card-call .btn { align-self: flex-start; }
+.cc-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.cc-row { display: flex; gap: 10px; align-items: center; }
+.horizon { font-weight: 600; color: var(--accent); }
+.meter { position: relative; display: inline-block; width: 110px; height: 8px; border-radius: 999px; background: var(--surface-2); vertical-align: middle; }
+.meter .mid { position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); }
+.meter .fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+.meter .fill.pos { background: var(--up); } .meter .fill.neg { background: var(--down); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-size: 0.72rem; padding: 1px 6px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chip.up { background: var(--up-soft); color: var(--up); } .chip.down { background: var(--down-soft); color: var(--down); }
+.pc div { margin: 1px 0; }
+#stockTable tr[data-target] { cursor: pointer; }
+#stockTable tr[data-target]:hover td { background: var(--accent-soft); }
+.grid-2.wide-left { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .grid-2.wide-left { grid-template-columns: 1fr; } }
+.agent-graph { width: 100%; height: auto; display: block; }
+.agent-graph .node { cursor: pointer; }
+.agent-graph .node:hover circle { stroke: var(--accent); }
+.rel-filters { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+.rel { display: inline-flex; align-items: center; gap: 2px; cursor: pointer; }
+.rels { list-style: none; padding: 0; margin: 6px 0; }
+.rels li { padding: 3px 0; border-bottom: 1px dashed var(--border); }
+#agentPanel h3 { font-size: 0.95rem; margin: 14px 0 4px; }
+#agentPanel ul:not(.rels) { padding-left: 18px; margin: 4px 0; }
+.log { list-style: none; padding: 0; margin: 10px 0 0; max-height: 520px; overflow: auto; }
+.log .msg { padding: 7px 4px; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
+.log .msg div { margin-top: 2px; }
+.pill.kind { background: var(--accent-soft); color: var(--accent); margin-left: 4px; }
+.msg.k-challenge .pill.kind, .msg.k-veto .pill.kind { background: var(--warn-soft); color: var(--warn); }
+.msg.k-decision .pill.kind, .msg.k-concede .pill.kind { background: var(--up-soft); color: var(--up); }
+.log-filters { margin-top: 4px; }
+.cmd { display: block; font-size: 0.8rem; background: var(--surface-2); padding: 5px 8px; border-radius: 8px; margin: 4px 0; overflow-x: auto; white-space: nowrap; }

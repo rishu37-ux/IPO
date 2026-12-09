@@ -142,6 +142,15 @@ def build(cfg: dict, get_series, sectors: bool = True, today: str | None = None)
     except ImportError:
         pass
     section("🆕 IPOs", ipos)
+
+    def council():
+        from . import agents
+
+        res = agents.run(cfg, lambda sym, iv: get(sym, iv), today=today, use_sectors=sectors, record=False)
+        lines = res["summary"]["lines"][:-1] if res["summary"]["lines"][-1].startswith("⚠") else res["summary"]["lines"]
+        return lines, {"decisions": [{k: d.get(k) for k in ("target", "name", "action", "horizon", "conviction")} for d in res["decisions"]]}
+
+    section("🤖 Agents council (Chief Advisor)", council)
     lesson = _lesson_of_day(today)
     if lesson:
         sections.append({"title": "🧠 Lesson of the day", "lines": [lesson], "data": None})
@@ -180,5 +189,5 @@ def to_html(b: dict) -> str:
     demo = '<div class="banner">⚠ DEMO data (synthetic)</div>' if b["demo"] else ""
     return f"""<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pre-market brief {e(b['date'])}</title><style>{CSS}</style></head><body><div class="wrap">{demo}
-<div class="card"><h1>☀️ Pre-market brief — {e(b['date'])}</h1><div class="muted">TradeBrain daily brief · <a style="color:var(--blue)" href="../index.html">IPO GMP</a> · <a style="color:var(--blue)" href="../market.html">Market</a></div></div>{cards}
+<div class="card"><h1>☀️ Pre-market brief — {e(b['date'])}</h1><div class="muted">TradeBrain daily brief · <a style="color:var(--blue)" href="../index.html">IPO GMP</a> · <a style="color:var(--blue)" href="../market.html">Market</a> · <a style="color:var(--blue)" href="../agents.html">Agents</a></div></div>{cards}
 <p class="foot">Not financial advice. Paper trade first.</p></div></body></html>"""
