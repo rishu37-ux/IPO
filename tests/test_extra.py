@@ -356,3 +356,61 @@ def test_publish_snapshot(tmp_path):
 def test_site_files_present():
     for f in ("docs/index.html", "docs/market.html", "docs/js/market.js", "docs/data/market.json", "docs/data/flows.json", "docs/brief/index.html"):
         assert (ROOT / f).exists(), f
+
+
+# ---------------------------------------------------------------- optimizer
+def test_optimize_walk_forward_shape():
+    from tradebrain import backtest
+
+    s = data.get_series("RELIANCE", "1d", source="demo", demo_bars=750)
+    rows = backtest.optimize(s, folds=3)
+    assert {r["strategy"] for r in rows} == set(backtest.STRATEGIES)
+    start = int(len(s.candles) * 0.5)
+    for r in rows:
+        assert r["verdict"] in {"ROBUST", "FRAGILE", "UNPROVEN", "TOO FEW TRADES", "OVERFIT", "NO EDGE"}
+        assert len(r["folds"]) == 3
+        assert r["oos"]["trades"] == sum(f["oos_trades"] for f in r["folds"])
+        assert r["grid_size"] == 48
+        assert r["demo"] is True
+        assert r["folds"][0]["test_from"] == s.stamp(s.candles[start])
+
+
+def test_optimize_has_no_lookahead():
+    """Fold-1 parameters must not change when the bars it tests on are replaced."""
+    from tradebrain import backtest
+
+    s = data.get_series("TCS", "1d", source="demo", demo_bars=600)
+    lo = int(len(s.candles) * 0.5)
+    before = {r["strategy"]: r["folds"][0]["params"] for r in backtest.optimize(s, min_trades=3)}
+    scrambled = list(s.candles[:lo]) + [Candle(c.t, c.o * 0.7, c.h * 0.7, c.l * 0.7, c.c * 0.7, c.v) for c in reversed(s.candles[lo:])]
+    s2 = Series(s.symbol, s.interval, scrambled, s.source)
+    after = {r["strategy"]: r["folds"][0]["params"] for r in backtest.optimize(s2, min_trades=3)}
+    assert before == after
+
+
+def test_optimize_verdicts():
+    from tradebrain.backtest import _verdict
+
+    assert _verdict(0.4, {"trades": 20, "expectancy_r": 0.3}, 10, 60) == "ROBUST"
+    assert _verdict(0.4, {"trades": 20, "expectancy_r": 0.1}, 10, 60) == "FRAGILE"
+    assert _verdict(0.4, {"trades": 20, "expectancy_r": 0.3}, 10, 10) == "FRAGILE"
+    assert _verdict(-0.1, {"trades": 20, "expectancy_r": 0.3}, 10, 60) == "UNPROVEN"
+    assert _verdict(0.4, {"trades": 20, "expectancy_r": -0.2}, 10, 60) == "OVERFIT"
+    assert _verdict(-0.1, {"trades": 20, "expectancy_r": -0.2}, 10, 60) == "NO EDGE"
+    assert _verdict(0.4, {"trades": 2, "expectancy_r": 1.0}, 10, 60) == "TOO FEW TRADES"
+
+
+def test_optimize_too_short_and_run_unchanged():
+    from tradebrain import backtest
+
+    with pytest.raises(ValueError):
+        backtest.optimize(_series([100 + i for i in range(12)]), folds=3)
+    s = data.get_series("INFY", "1d", source="demo")
+    r = backtest.run(s, "breakout")
+    assert set(r) >= {"trades", "win_rate", "expectancy_r", "equity_curve_r", "last_trades", "params", "demo"}
+
+
+def test_cli_optimize(tmp_path):
+    rows = json.loads(_cli(tmp_path, "optimize", "SBIN", "--demo", "--strategy", "ema_cross", "--folds", "2", "--json"))
+    assert rows[0]["strategy"] == "ema_cross" and len(rows[0]["folds"]) == 2
+    assert "walk-forward" in _cli(tmp_path, "optimize", "SBIN", "--demo", "--long-only")

@@ -1,7 +1,7 @@
 # 📈 TradeBrain: Claude Day-Trader Skills + IPO GMP Tracker
 
-**17 Claude skills + a Python engine + a 🧠 brain (memory)** for day trading and IPOs in the Indian market (NSE/BSE), with US stocks supported too.
-Paper trading by default. Free, no signup, no API key.
+**20 Claude skills + a Python engine + a 🧠 brain (memory) + website + daily auto-brief** for day trading and IPOs in the Indian market (NSE/BSE), with US stocks supported too.
+Paper trading by default. Free, no signup; API keys (broker, Telegram) optional.
 
 > ⚠️ **Not financial advice.** यह tool सिर्फ सीखने और analysis के लिए है। Trading में पैसा डूब सकता है।
 
@@ -22,14 +22,17 @@ TRADE PLAN   ✓ SETUP   ✓ NEWS   ✓ ENTRY   ✓ TARGET   ✓ STOP   ✓ SIZE
 | 7 | `/trader-risk` | Position size, max loss, **Indian charges** (STT, GST, stamp…), daily loss limit |
 | 8 | `/trader-paper` | Paper trading ledger: rules enforced, auto stop/target exits |
 | 9 | `/trader-journal` | Journal, stats (win rate, PF, R, drawdown, best/worst setup), lessons |
-| 10 | `/trader-backtest` | 4 strategies backtest: expectancy, profit factor, drawdown |
-| 11 | `/trader-options` | Black-Scholes Greeks, IV, spread/straddle payoff |
+| 10 | `/trader-backtest` | 4 strategies backtest + **walk-forward optimizer** (best stop/target/holding, overfit verdict) |
+| 11 | `/trader-options` | **Option chain** (PCR, max pain, OI walls, build-up, expected move) + Black-Scholes Greeks, IV, payoff |
 | 12 | `/trader-ipo` | **IPO GMP analyst**: score, allotment chance, listing-gain estimate |
-| 13 | `/trader-premarket` | Morning brief: global cues, Nifty/BankNifty CPR, VIX, game plan |
+| 13 | `/trader-premarket` | Morning brief + **auto daily brief** (Telegram/email, GitHub Actions) |
 | 14 | `/trader-review` | EOD/weekly review, which updates the brain |
 | 15 | `/trader-brain` | Onboarding, profile, capital/risk settings, health check |
 | 16 | `/trader-trends` | **Market trends**: index trend + regime (risk-on/off), breadth, **sector rotation (RRG)**, relative strength, momentum ranking |
 | 17 | `/trader-buzz` | **Search trends**: Google Trends spikes & hype phase, rising/breakout queries, unusual-volume attention, buzz-vs-price read |
+| 18 | `/trader-alerts` | **Alerts**: price, % move, RSI, breakout, RVOL, IPO GMP → **Telegram / email** |
+| 19 | `/trader-broker` | **Zerodha Kite / Upstox** data: accurate NSE candles + live LTP (read-only, no orders) |
+| 20 | `/trader-flows` | **FII/DII flows** (streaks, mood) + **delivery %** from NSE bhavcopy (accumulation/distribution) |
 
 ### 🧠 Brain kya hai?
 `brain/` folder Claude की memory है: आपके **hard rules**, **profile**, **playbook (setups)**, **market knowledge** और **lessons**।
@@ -65,7 +68,33 @@ python -m tradebrain market --html reports/market.html   # market regime + secto
 python -m tradebrain trend RELIANCE TCS INFY             # trend, RS quadrant, momentum rank
 python -m tradebrain buzz                                # unusual volume leaders
 python -m tradebrain search --csv multiTimeline.csv --related relatedQueries.csv --symbol IRFC
+python -m tradebrain optimize HDFCBANK                    # walk-forward strategy optimizer
+python -m tradebrain alert add RELIANCE --above 3000 --note "breakout"
+python -m tradebrain alert check --notify --loop 300     # market hours me har 5 min
+python -m tradebrain brief --html reports/brief.html --send
+python -m tradebrain chain NIFTY                         # option chain (NSE) · --demo offline
+python -m tradebrain flows fetch && python -m tradebrain flows
+python -m tradebrain delivery fetch --days 20 && python -m tradebrain delivery top
+python -m tradebrain broker status                       # Kite/Upstox connection check
+python -m tradebrain publish                             # website market dashboard data
 ```
+
+### 🔐 Keys & alerts setup (optional, sirf environment variables)
+Keys kabhi bhi file me commit **na** karein. Terminal me `export` karein ya GitHub → Settings → Secrets and variables → Actions me daalein.
+
+| Kaam | Variables |
+|---|---|
+| Telegram | `TELEGRAM_BOT_TOKEN` (@BotFather se), `TELEGRAM_CHAT_ID` |
+| Email | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` (Gmail app password), `ALERT_EMAIL_TO`, optional `ALERT_EMAIL_FROM` |
+| Zerodha Kite | `KITE_API_KEY`, `KITE_API_SECRET`, `KITE_ACCESS_TOKEN` (roz subah: `broker login-url` → login → `broker token --code …`) |
+| Upstox | `UPSTOX_API_KEY`, `UPSTOX_API_SECRET`, `UPSTOX_REDIRECT_URI`, `UPSTOX_ACCESS_TOKEN` |
+
+Broker connect hone ke baad `python -m tradebrain brain set data_source kite` (ya `upstox`)।
+
+### ⏰ Daily auto-brief (GitHub Actions)
+`.github/workflows/daily-brief.yml` har weekday 08:45 IST pe FII/DII fetch, brief bana ke Telegram/email pe bhejta hai, aur website ka data (`docs/brief/`, `docs/data/market.json`) update karke commit karta hai।
+Enable: repo → Actions → workflows enable karein → upar wale Telegram/SMTP secrets daalein → "Run workflow" se test karein।
+Note: GitHub ke servers se Yahoo/NSE kabhi-kabhi block ho sakte hain; tab brief us section ko "not available" dikhata hai, fake data nahi।
 
 ### 🔎 Search trends कैसे लाएँ
 [trends.google.com](https://trends.google.com) → Explore → terms डालें (जैसे `ipo gmp`, stock या IPO का नाम, `solar stocks`) → Region: India → हर chart के ऊपर **⬇ download**।
@@ -74,23 +103,27 @@ python -m tradebrain search --csv multiTimeline.csv --related relatedQueries.csv
 - **Live data:** Yahoo Finance (`RELIANCE` → `RELIANCE.NS`, `NIFTY` → `^NSEI`, `BANKNIFTY` → `^NSEBANK`). US stocks के लिए `python -m tradebrain brain set market US`।
 - **Offline:** `--demo` (synthetic data, हमेशा "DEMO" label के साथ) या `--csv yourfile.csv` (Date, Open, High, Low, Close, Volume)।
 
-## 🌐 IPO GMP Tracker website (`docs/`)
-Open, upcoming, closed और listed IPOs की list: GMP, est. listing gain, subscription, GMP trend chart, profit calculator, dark mode, और browser में ही IPO data add/edit/export करने की सुविधा।
+## 🌐 Website (`docs/`)
+- **IPO GMP Tracker** (`index.html`): open, upcoming, closed और listed IPOs: GMP, est. listing gain, subscription, GMP trend chart, profit calculator, dark mode, browser में IPO data add/edit/export।
+- **Market dashboard** (`market.html`): regime, index trends, breadth, sector rotation, momentum leaders, FII/DII. Data: `python -m tradebrain publish`।
+- **Daily brief** (`brief/`): roz ka pre-market brief।
 
 - Local: `cd docs && python -m http.server 8000` → http://localhost:8000
 - GitHub Pages: Settings → Pages → *Deploy from branch* → `main` / `docs`
-- Data: `docs/data/ipos.json`। **अभी इसमें demo (काल्पनिक) IPOs हैं।** असली data डालें, या `/trader-ipo` से update करवाएँ।
+- Data: `docs/data/ipos.json`, `market.json`, `flows.json`। **अभी इनमें demo (काल्पनिक) data है, page पर DEMO label दिखता है।** असली data: `/trader-ipo`, `publish`, `flows fetch`, या daily-brief workflow।
 
 ## Privacy
 Repo public है। Personal settings `brain/config.local.json` में और trades `journal/` में रहते हैं। ये दोनों `.gitignore` में हैं, इसलिए commit नहीं होंगे।
 
 ## Project layout
 ```
-.claude/skills/     15 trader skills (SKILL.md)
+.claude/skills/     20 trader skills (SKILL.md)
 brain/              rules, profile, playbook, market knowledge, lessons, config
 tradebrain/         Python engine (stdlib only): data, indicators, levels, scanner, plan,
-                    timemachine, risk, paper, journal, backtest, options, ipo, report, cli
-docs/               IPO GMP tracker website (GitHub Pages)
+                    timemachine, risk, paper, journal, backtest (+optimizer), options, ipo, report,
+                    trends, searchtrends, alerts, notify, brief, broker, optionchain, flows, publish, cli
+.github/workflows/  tests + daily-brief automation
+docs/               website: IPO GMP tracker, market dashboard, daily brief (GitHub Pages)
 tests/              pytest suite
 CLAUDE.md           Claude के लिए routing + brain protocol
 ```

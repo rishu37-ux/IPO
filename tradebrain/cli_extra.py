@@ -236,7 +236,50 @@ def cmd_publish(args, cfg):
     _cli()._out(args, {"path": str(path), "errors": snap["errors"]}, text)
 
 
+def cmd_optimize(args, cfg):
+    from . import backtest, data
+
+    cli = _cli()
+    interval = args.interval or "1d"
+    range_ = args.range or ("5y" if interval in ("1d", "1wk") else "60d")
+    source = cli._source(args, cfg)
+    try:
+        s = data.get_series(args.symbol, interval, range_, source, cfg["market"], demo_bars=750)
+    except data.DataError as exc:
+        sys.exit(f"✕ {exc}\n  Live data नहीं मिला। --demo, --csv PATH या --source kite|upstox आज़माएँ।")
+    strategies = backtest.STRATEGIES if args.strategy == "all" else (args.strategy,)
+    try:
+        rows = backtest.optimize(s, strategies, folds=args.folds, train_frac=args.train, min_trades=args.min_trades,
+                                 allow_short=not args.long_only)
+    except ValueError as exc:
+        sys.exit(f"✕ {exc}")
+    lines = [f"{s.symbol} · {s.interval} · {len(s.candles)} bars · walk-forward {args.folds} folds"
+             f"{'  ⚠ DEMO' if s.is_demo else ''}",
+             f"{'STRATEGY':<14}{'VERDICT':<16}{'IS EXP':>7}{'OOS EXP':>8}{'OOS N':>6}{'OOS PF':>7}{'DEFAULT':>8}{'GRID+%':>7}  PARAMS (stop×ATR / R / bars)"]
+    for r in rows:
+        o, p = r["oos"], r["recommended"]
+        grid = "-" if r["grid_profitable_pct"] is None else r["grid_profitable_pct"]
+        lines.append(f"{r['strategy']:<14}{r['verdict']:<16}{r['in_sample_expectancy_r']:>7}{o['expectancy_r']:>8}{o['trades']:>6}"
+                     f"{str(o['profit_factor']):>7}{r['default_oos']['expectancy_r']:>8}{grid:>7}  "
+                     f"{p['stop_atr']} / {p['target_r']} / {p['max_bars']}{'' if r['params_stable'] else '  (params changed across folds)'}")
+    lines += ["", "IS = in-sample (fit), OOS = out-of-sample (unseen data) — sirf OOS pe bharosa karein.",
+              "GRID+% = grid ke kitne % combos profitable the (high = stable edge, low = lucky spike).",
+              "ROBUST: IS+OOS dono profitable, stable grid · FRAGILE: edge chhota/unstable · UNPROVEN: OOS profit par IS edge nahi (luck?)",
+              "OVERFIT: IS accha, OOS fail · NO EDGE: dono fail · Backtest = past; future ki guarantee nahi."]
+    _cli()._out(args, rows, "\n".join(lines))
+
+
 def register(sub, data_args):
+    p = sub.add_parser("optimize", help="walk-forward strategy optimizer (stop ATR × target R × max bars)")
+    p.add_argument("symbol")
+    p.add_argument("--strategy", default="all", choices=["all", "ema_cross", "breakout", "rsi_reversion", "supertrend"])
+    p.add_argument("--folds", type=int, default=3)
+    p.add_argument("--train", type=float, default=0.5, help="fraction of bars used as the first training window")
+    p.add_argument("--min-trades", type=int, default=10)
+    p.add_argument("--long-only", action="store_true")
+    data_args(p)
+    p.set_defaults(fn=cmd_optimize)
+
     p = sub.add_parser("publish", help="write docs/data/market.json for the website market dashboard")
     p.add_argument("--out")
     p.add_argument("--no-sectors", action="store_true")

@@ -22,12 +22,15 @@ Talk to the user in **Hinglish** (Hindi + English) unless they write in another 
 | "quantity kitni", "risk", "charges" | `/trader-risk` |
 | "paper trade lo", "positions", "P&L" | `/trader-paper` |
 | "journal", "meri stats", "galtiyan" | `/trader-journal` |
-| "backtest", "strategy kaam karti hai?" | `/trader-backtest` |
-| "option greeks", "spread payoff", "IV" | `/trader-options` |
+| "backtest", "strategy kaam karti hai?", "best settings", "optimize" | `/trader-backtest` |
+| "option greeks", "spread payoff", "IV", "option chain", "PCR", "max pain", "OI" | `/trader-options` |
 | "IPO", "GMP", "apply karein?" | `/trader-ipo` |
-| "pre-market", "aaj market kaisa" | `/trader-premarket` |
+| "pre-market", "aaj market kaisa", "morning brief" | `/trader-premarket` |
 | "market trend", "kaunsa sector chal raha", "sector rotation", "strong stocks" | `/trader-trends` |
 | "search trends", "trending stocks", "hype", "Google Trends", "buzz" | `/trader-buzz` |
+| "alert lagao", "jab X cross kare batana", "Telegram pe bhejo" | `/trader-alerts` |
+| "Zerodha/Kite connect", "Upstox", "live data", "access token" | `/trader-broker` |
+| "FII DII", "institutional flows", "delivery %", "smart money" | `/trader-flows` |
 | "review", "aaj kaisa gaya" | `/trader-review` |
 | "setup", "profile", "capital change" | `/trader-brain` |
 
@@ -48,8 +51,17 @@ python -m tradebrain market [--no-sectors] [--html reports/market.html]   # regi
 python -m tradebrain trend [SYMBOLS]                                     # trend + RS quadrant + momentum rank
 python -m tradebrain buzz [SYMBOLS]                                      # unusual volume (RVOL) attention
 python -m tradebrain search --csv multiTimeline.csv [--related relatedQueries.csv] [--symbol X --term "x"]
+python -m tradebrain optimize SYMBOL [--strategy all|…] [--folds 3] [--min-trades 10] [--long-only]   # walk-forward tuning
+python -m tradebrain alert add|list|remove|check|test … [--notify] [--loop SECONDS]
+python -m tradebrain brief [--html F] [--md F] [--send] [--dry-run]     # daily pre-market brief
+python -m tradebrain broker status|ltp|login-url|token [--broker kite|upstox]
+python -m tradebrain chain [NIFTY] [--source nse|upstox] [--csv F] [--demo]  # PCR, max pain, OI walls, build-up
+python -m tradebrain flows show|fetch|add|demo [--fii X --dii Y]         # FII/DII cash flows
+python -m tradebrain delivery show|top|fetch|import [SYMBOLS]            # delivery % from NSE bhavcopy
+python -m tradebrain publish [--demo]                                    # docs/data/market.json for the website
 python -m tradebrain brain show|check|set KEY VALUE
 ```
+Data source per command: `--source yahoo|kite|upstox` (default `data_source` in brain config). Broker/Telegram/SMTP credentials come **only** from environment variables (see README).
 Add `--json` to any command for machine-readable output.
 
 ## Data honesty
@@ -61,4 +73,5 @@ Personal numbers live in `brain/config.local.json` and `journal/`, which are git
 
 ## Dev
 - Tests: `python -m pytest -q` (pure stdlib engine; pytest only for tests).
-- Website: `docs/` (GitHub Pages) with the IPO GMP tracker. Its data, `docs/data/ipos.json`, is also read by `tradebrain/ipo.py`.
+- Website: `docs/` (GitHub Pages): IPO GMP tracker (`index.html`, data `docs/data/ipos.json`, also read by `tradebrain/ipo.py`), market dashboard (`market.html`, data `docs/data/market.json` from `publish`) and daily brief (`docs/brief/`).
+- Automation: `.github/workflows/daily-brief.yml` (weekdays 08:45 IST: flows fetch → brief --send → publish → commit) and `tests.yml`.
