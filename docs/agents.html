@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Agents Council</title>
+  <meta name="description" content="15 AI agents jo aapas me baat karke IPO aur shares pe call dete hain — kitne time ke liye, kyun, aur kis risk ke saath." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🤖</span>
+      <div>
+        <h1>Agents Council</h1>
+        <p class="sub">15 agents · peer-to-peer bahas · IPO + shares · kitne time ke liye</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">IPO GMP</a>
+      <a href="market.html">Market</a>
+      <a href="agents.html" class="active">Agents</a>
+      <a href="brief/index.html">Daily brief</a>
+      <button id="themeBtn" class="btn ghost" type="button" aria-label="Theme बदलें">◐</button>
+    </nav>
+  </header>
+
+  <div id="demoBanner" class="banner" hidden>⚠️ यह <b>demo data</b> पर चली बहस है (synthetic prices + काल्पनिक IPOs)। असली calls के लिए <code>python -m tradebrain agents publish</code> चलाएँ।</div>
+
+  <main>
+    <section class="panel chief" id="chief"></section>
+
+    <section class="panel">
+      <h2>🆕 IPO calls <span class="muted">— apply karein? kitne lots? kab tak hold?</span></h2>
+      <div class="cards" id="ipoCards"></div>
+    </section>
+
+    <section class="panel">
+      <h2>📈 Share calls <span class="muted">— BUY / WATCH / WAIT / AVOID · holding period · levels (paper first)</span></h2>
+      <div class="table-wrap plain"><table class="ipo-table" id="stockTable"></table></div>
+    </section>
+
+    <div class="grid-2 wide-left">
+      <section class="panel">
+        <h2>🕸️ Agent network <span class="muted">— har agent baaki sab se seedha juda hai · agent pe click karo</span></h2>
+        <div id="relFilters" class="rel-filters"></div>
+        <div id="graph"></div>
+      </section>
+      <section class="panel" id="agentPanel"></section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>📅 Review calendar</h2>
+        <div id="reviews"></div>
+        <h2 style="margin-top:16px">🔔 Suggested alerts</h2>
+        <div id="alerts"></div>
+      </section>
+      <section class="panel">
+        <h2>🎯 Agent scorecard <span class="muted">— kaun sahi nikla (learning)</span></h2>
+        <div id="scorecard"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>💬 Debate log <span class="muted">— kisne kisse kya kaha</span></h2>
+      <div class="filters log-filters">
+        <select id="fAgent" aria-label="Agent"></select>
+        <select id="fTarget" aria-label="Target"></select>
+        <select id="fKind" aria-label="Kind"></select>
+      </div>
+      <ol class="log" id="log"></ol>
+    </section>
+
+    <p class="disclaimer">Agents rule-based hain: chart, momentum, sector, flows, backtest, odds, IPO GMP/subscription aur aapke brain ke rules. Ye <b>nivesh salah nahi</b> hai — pehle paper trade karein, faisla aapka. <span id="generated"></span></p>
+  </main>
+
+  <dialog id="debate" class="modal wide">
+    <form method="dialog" class="modal-close"><button class="btn ghost" aria-label="बंद करें">✕</button></form>
+    <div id="debateBody"></div>
+  </dialog>
+
+  <script src="js/agents.js"></script>
+</body>
+</html>

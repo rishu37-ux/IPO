@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Market Trends — TradeBrain</title>
+  <meta name="description" content="Market regime, breadth, sector rotation, strong stocks, unusual volume and FII/DII flows." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📈</span>
+      <div>
+        <h1>Market Trends</h1>
+        <p class="sub">Regime · Breadth · Sector rotation · Flows</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">IPO GMP</a>
+      <a href="market.html" class="active">Market</a>
+      <a href="agents.html">Agents</a>
+      <a href="brief/index.html">Daily brief</a>
+      <button id="themeBtn" class="btn ghost" type="button" aria-label="Theme बदलें">◐</button>
+    </nav>
+  </header>
+
+  <div id="demoBanner" class="banner" hidden>⚠️ यह <b>demo data</b> है (synthetic)। असली data रोज़ GitHub workflow से आता है, या <code>python -m tradebrain publish</code> चलाएँ।</div>
+
+  <main>
+    <section class="regime-card" id="regime"></section>
+    <section class="stats" id="stats"></section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Breadth <span class="muted" id="breadthCount"></span></h2>
+        <div id="breadth"></div>
+      </section>
+      <section class="panel">
+        <h2>FII / DII <span class="muted">₹ crore</span></h2>
+        <div id="flows"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Sector rotation <span class="muted">— Improving → Leading → Weakening → Lagging (clockwise) · tail = पिछले हफ़्ते</span></h2>
+      <div id="rrg"></div>
+      <div class="table-wrap plain"><table class="ipo-table" id="sectorTable"></table></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <h2>Strong stocks <span class="muted">momentum rank (watchlist)</span></h2>
+        <div class="table-wrap plain"><table class="ipo-table" id="leaders"></table></div>
+      </section>
+      <section class="panel">
+        <h2>Buzz <span class="muted">unusual volume (RVOL)</span></h2>
+        <div class="table-wrap plain"><table class="ipo-table" id="buzz"></table></div>
+      </section>
+    </div>
+
+    <p class="disclaimer">Trend = EMA 20/50/200 + ADX + swing structure. Sector rotation = relative strength vs benchmark. यह जानकारी के लिए है, निवेश सलाह नहीं। <span id="generated"></span></p>
+  </main>
+
+  <script src="js/market.js"></script>
+</body>
+</html>

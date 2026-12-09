@@ -1,0 +1,17 @@
+# Personal / private trading data (repo is public)
+brain/config.local.json
+journal/
+reports/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Broker instrument dumps / data caches
+.cache/
+
+# Server secrets (deploy)
+deploy/tradebrain.env
+.env

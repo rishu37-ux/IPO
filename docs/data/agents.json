@@ -1,0 +1,4364 @@
+{
+ "generatedAt": "2026-12-09T07:38",
+ "today": "2026-12-09",
+ "demo": true,
+ "ipo_demo": true,
+ "market": {
+  "benchmark": "^NSEI",
+  "trend": "STRONG DOWNTREND",
+  "last": 1251.7,
+  "adx": 26.922117627874968,
+  "ret_1m": 8.66394652313569,
+  "verdict": "MIXED / CHOPPY",
+  "bias": "selective",
+  "position_size": "normal",
+  "preferred_setups": [
+   "orb with tight risk",
+   "rsi_reversal at levels",
+   "half size"
+  ],
+  "notes": [
+   "Index नीचे पर breadth ठीक — selling narrow है"
+  ]
+ },
+ "summary": {
+  "stance": "Selective: sirf best setups, aadha-normal size",
+  "lines": [
+   "Market MIXED / CHOPPY (^NSEI STRONG DOWNTREND) → Selective: sirf best setups, aadha-normal size.",
+   "IPO: APPLY (small) Sample Green Energy Ltd (Listing day (allotment → listing, ~1 week)).",
+   "Shares (paper): BUY HDFCBANK – Swing: 3–10 trading days.",
+   "Watchlist (trigger ka wait): RELIANCE > 1956.19.",
+   "Paisa: stocks ~24.6% · IPO ~15.0% · cash ~60.4% (cash kam se kam 40%).",
+   "News/fundamentals 12 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.",
+   "⚠ DEMO data — ye calls sirf practice ke liye hain."
+  ],
+  "allocation": {
+   "stocks_pct": 24.6,
+   "ipo_pct": 15.0,
+   "cash_pct": 60.4,
+   "cash_floor_pct": 40
+  },
+  "reviews": [
+   {
+    "date": "2026-12-09",
+    "target": "Sample Green Energy Ltd",
+    "what": "IPO close (last din apply)"
+   },
+   {
+    "date": "2026-12-10",
+    "target": "Sample Green Energy Ltd",
+    "what": "allotment check"
+   },
+   {
+    "date": "2026-12-12",
+    "target": "Sample Green Energy Ltd",
+    "what": "listing — exit plan lagao"
+   },
+   {
+    "date": "2026-12-15",
+    "target": "Sample Precision Tools (SME)",
+    "what": "IPO close (last din apply)"
+   },
+   {
+    "date": "2026-12-16",
+    "target": "HDFCBANK",
+    "what": "BUY review (Swing)"
+   },
+   {
+    "date": "2026-12-16",
+    "target": "Sample Precision Tools (SME)",
+    "what": "allotment check"
+   },
+   {
+    "date": "2026-12-18",
+    "target": "Sample Precision Tools (SME)",
+    "what": "listing — exit plan lagao"
+   },
+   {
+    "date": "2026-12-30",
+    "target": "RELIANCE",
+    "what": "WATCH review (Positional)"
+   }
+  ],
+  "alerts": [
+   "python -m tradebrain alert add RELIANCE --above 1956.19",
+   "python -m tradebrain alert add HDFCBANK --below 2691.73 --note stop"
+  ],
+  "counts": {
+   "buy": 1,
+   "watch": 1,
+   "avoid": 0,
+   "ipo_apply": 1
+  }
+ },
+ "decisions": [
+  {
+   "kind": "ipo",
+   "target": "sample-green-energy",
+   "name": "Sample Green Energy Ltd",
+   "type": "Mainboard",
+   "status": "open",
+   "action": "APPLY (small)",
+   "conviction": 0.138,
+   "agreement": 0.41,
+   "confidence": 14,
+   "horizon": "listing-day",
+   "horizon_text": "Listing day (allotment → listing, ~1 week)",
+   "exit_plan": "Listing day pe poora exit. Agar open estimate se upar ho to 2–3% trailing stop lagao, warna opening pe becho",
+   "lots": "1 lot — retail oversubscribed hai, allotment lottery se hoti hai; zyada lots se chance nahi badhta (family ke alag PAN se apply karo)",
+   "score": 78,
+   "est_gain_pct": 20.67,
+   "est_listing": 362,
+   "gmp": 62,
+   "price_band": [
+    285,
+    300
+   ],
+   "min_investment": 15000,
+   "est_profit_per_lot": 3100,
+   "allotment_chance_pct": 19.2,
+   "dates": {
+    "open": "2026-12-07",
+    "close": "2026-12-09",
+    "allotment": "2026-12-10",
+    "listing": "2026-12-12"
+   },
+   "pros": [
+    "score 78/100 · GMP से est. listing gain +20.7%; GMP trend ↑ बढ़ रहा (40 → 62)",
+    "est. gain +20.7% · QIB 3.1x · sector Energy Weakening · market MIXED / CHOPPY · flows: FII बेच रहे, DII पूरा absorb कर रहे"
+   ],
+   "cons": [
+    "QIB sirf 3.1x — institutions convinced nahi | RHP/fundamentals check nahi hue — sirf listing gain ke liye socho"
+   ],
+   "votes": [
+    {
+     "agent": "ipo",
+     "stance": 0.767,
+     "word": "strong yes",
+     "weight": 1.3,
+     "reason": "score 78/100 · GMP से est. listing gain +20.7%; GMP trend ↑ बढ़ रहा (40 → 62)",
+     "horizon": null
+    },
+    {
+     "agent": "skeptic",
+     "stance": -0.28,
+     "word": "no",
+     "weight": 1.0,
+     "reason": "QIB sirf 3.1x — institutions convinced nahi | RHP/fundamentals check nahi hue — sirf listing gain ke liye socho",
+     "horizon": null
+    },
+    {
+     "agent": "listing",
+     "stance": 0.15,
+     "word": "yes",
+     "weight": 1.0,
+     "reason": "est. gain +20.7% · QIB 3.1x · sector Energy Weakening · market MIXED / CHOPPY · flows: FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": "listing-day"
+    },
+    {
+     "agent": "sector",
+     "stance": -0.1,
+     "word": "neutral",
+     "weight": 0.9,
+     "reason": "sector Energy Weakening quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — listing ka mood mixed",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.42,
+     "reason": "secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [
+    "paper mode: pehle paper me test karo (rule 1)"
+   ],
+   "headline": "Sample Green Energy Ltd: est. +20.7% · Listing day (allotment → listing, ~1 week)",
+   "alloc_pct": 15.0
+  },
+  {
+   "kind": "ipo",
+   "target": "sample-precision-sme",
+   "name": "Sample Precision Tools (SME)",
+   "type": "SME",
+   "status": "upcoming",
+   "action": "WATCH",
+   "conviction": 0.173,
+   "agreement": 0.49,
+   "confidence": 18,
+   "horizon": "listing-day",
+   "horizon_text": "Listing day (allotment → listing, ~1 week)",
+   "exit_plan": "WATCH — subscription ke Day 2 tak ruko (QIB demand dekho), phir faisla · SME: liquidity kam, listing day hi nikal jao",
+   "lots": "2 lots (SME minimum)",
+   "score": 81,
+   "est_gain_pct": 31.25,
+   "est_listing": 126,
+   "gmp": 30,
+   "price_band": [
+    92,
+    96
+   ],
+   "min_investment": 230400,
+   "est_profit_per_lot": 72000,
+   "allotment_chance_pct": null,
+   "dates": {
+    "open": "2026-12-11",
+    "close": "2026-12-15",
+    "allotment": "2026-12-16",
+    "listing": "2026-12-18"
+   },
+   "pros": [
+    "score 81/100 · GMP से est. listing gain +31.2%; GMP trend ↑ बढ़ रहा (22 → 30); SME IPO — कम liquidity, ज़्यादा risk"
+   ],
+   "cons": [
+    "SME IPO — liquidity kam, GMP aasani se manipulate hota hai | Subscription data nahi — sirf GMP pe bharosa risky | RHP/fundamentals check nahi hue — sirf listing gain ke liye socho"
+   ],
+   "votes": [
+    {
+     "agent": "ipo",
+     "stance": 0.867,
+     "word": "strong yes",
+     "weight": 1.3,
+     "reason": "score 81/100 · GMP से est. listing gain +31.2%; GMP trend ↑ बढ़ रहा (22 → 30); SME IPO — कम liquidity, ज़्यादा risk",
+     "horizon": null
+    },
+    {
+     "agent": "skeptic",
+     "stance": -0.36,
+     "word": "no",
+     "weight": 1.0,
+     "reason": "SME IPO — liquidity kam, GMP aasani se manipulate hota hai | Subscription data nahi — sirf GMP pe bharosa risky | RHP/fundamentals check nahi hue — sirf listing gain ke liye socho",
+     "horizon": null
+    },
+    {
+     "agent": "listing",
+     "stance": 0.05,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "est. gain +31.2% · subscription nahi · sector ? · market MIXED / CHOPPY · flows: FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": "listing-day"
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — listing ka mood mixed",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.42,
+     "reason": "secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "headline": "Sample Precision Tools (SME): est. +31.2% · Listing day (allotment → listing, ~1 week)"
+  },
+  {
+   "kind": "ipo",
+   "target": "sample-healthcare",
+   "name": "Sample Healthcare Ltd",
+   "type": "Mainboard",
+   "status": "upcoming",
+   "action": "SKIP",
+   "conviction": -0.142,
+   "agreement": 0.69,
+   "confidence": 17,
+   "horizon": "listing-day",
+   "horizon_text": "Listing day (allotment → listing, ~1 week)",
+   "exit_plan": "GMP zero/negative — skip. Allot ho jaye to listing pe exit, average mat karo",
+   "lots": "1–2 lot (retail me demand kam, allotment aasaan par risk bhi)",
+   "score": 50,
+   "est_gain_pct": 0.0,
+   "est_listing": 168,
+   "gmp": 0,
+   "price_band": [
+    160,
+    168
+   ],
+   "min_investment": 14784,
+   "est_profit_per_lot": 0,
+   "allotment_chance_pct": null,
+   "dates": {
+    "open": "2026-12-14",
+    "close": "2026-12-16",
+    "allotment": "2026-12-17",
+    "listing": "2026-12-19"
+   },
+   "pros": [],
+   "cons": [
+    "est. gain +0.0% · subscription nahi · sector Pharma Weakening · market MIXED / CHOPPY · flows: FII बेच रहे, DII पूरा absorb कर रहे",
+    "score 50/100 · GMP से est. listing gain +0.0%"
+   ],
+   "votes": [
+    {
+     "agent": "listing",
+     "stance": -0.35,
+     "word": "no",
+     "weight": 1.0,
+     "reason": "est. gain +0.0% · subscription nahi · sector Pharma Weakening · market MIXED / CHOPPY · flows: FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": "listing-day"
+    },
+    {
+     "agent": "ipo",
+     "stance": -0.167,
+     "word": "no",
+     "weight": 1.3,
+     "reason": "score 50/100 · GMP से est. listing gain +0.0%",
+     "horizon": null
+    },
+    {
+     "agent": "sector",
+     "stance": -0.1,
+     "word": "neutral",
+     "weight": 0.9,
+     "reason": "sector Pharma Weakening quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — listing ka mood mixed",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.42,
+     "reason": "secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "headline": "Sample Healthcare Ltd: est. +0.0% · Listing day (allotment → listing, ~1 week)"
+  },
+  {
+   "kind": "ipo",
+   "target": "sample-fintech",
+   "name": "Sample Fintech Services Ltd",
+   "type": "Mainboard",
+   "status": "open",
+   "action": "SKIP",
+   "conviction": -0.163,
+   "agreement": 0.69,
+   "confidence": 19,
+   "horizon": "listing-day",
+   "horizon_text": "Listing day (allotment → listing, ~1 week)",
+   "exit_plan": "Gain chhota aur GMP gir raha — apply karna ho to sirf 1 lot, listing pe turant exit",
+   "lots": "1 lot — retail oversubscribed hai, allotment lottery se hoti hai; zyada lots se chance nahi badhta (family ke alag PAN se apply karo)",
+   "score": 42,
+   "est_gain_pct": 3.33,
+   "est_listing": 558,
+   "gmp": 18,
+   "price_band": [
+    510,
+    540
+   ],
+   "min_investment": 14580,
+   "est_profit_per_lot": 486,
+   "allotment_chance_pct": 76.9,
+   "dates": {
+    "open": "2026-12-08",
+    "close": "2026-12-10",
+    "allotment": "2026-12-11",
+    "listing": "2026-12-15"
+   },
+   "pros": [],
+   "cons": [
+    "score 42/100 · GMP से est. listing gain +3.3%; QIB सिर्फ 0.4x — institutions कमज़ोर; GMP trend ↓ गिर रहा (35 → 18)"
+   ],
+   "votes": [
+    {
+     "agent": "ipo",
+     "stance": -0.433,
+     "word": "no",
+     "weight": 1.3,
+     "reason": "score 42/100 · GMP से est. listing gain +3.3%; QIB सिर्फ 0.4x — institutions कमज़ोर; GMP trend ↓ गिर रहा (35 → 18)",
+     "horizon": null
+    },
+    {
+     "agent": "listing",
+     "stance": -0.1,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "est. gain +3.3% · QIB 0.4x · sector Fin Service Weakening · market MIXED / CHOPPY · flows: FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": "listing-day"
+    },
+    {
+     "agent": "sector",
+     "stance": -0.1,
+     "word": "neutral",
+     "weight": 0.9,
+     "reason": "sector Fin Service Weakening quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — listing ka mood mixed",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.42,
+     "reason": "secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "headline": "Sample Fintech Services Ltd: est. +3.3% · Listing day (allotment → listing, ~1 week)"
+  },
+  {
+   "kind": "stock",
+   "target": "HDFCBANK",
+   "name": "HDFCBANK",
+   "action": "BUY",
+   "conviction": 0.315,
+   "agreement": 0.64,
+   "confidence": 36,
+   "horizon": "swing",
+   "horizon_text": "Swing: 3–10 trading days",
+   "hold_bars_hint": 10,
+   "price": 2737.49,
+   "plan": {
+    "text": "entry 2737.49 · stop 2691.73 · target 2829.02 · R:R 2.0 · target-pehle 45% · FAVOURABLE",
+    "entry": 2737.49,
+    "stop": 2691.73,
+    "target": 2829.02,
+    "t1": 2778.52,
+    "rr": 2.0,
+    "p_target": 0.451,
+    "p_stop": 0.548,
+    "expected_r": 0.354,
+    "verdict": "FAVOURABLE",
+    "decision": "GO (paper)",
+    "days_to_target": 3.0
+   },
+   "pros": [
+    "STRONG UPTREND · scanner +2 (uptrend, nr7_squeeze, near_support)",
+    "momentum rank 1/8 · RS Leading · sector Bank bhi Leading (double confirm)",
+    "sector Bank Leading quadrant me"
+   ],
+   "cons": [],
+   "votes": [
+    {
+     "agent": "technical",
+     "stance": 0.725,
+     "word": "strong yes",
+     "weight": 1.2,
+     "reason": "STRONG UPTREND · scanner +2 (uptrend, nr7_squeeze, near_support)",
+     "horizon": "swing"
+    },
+    {
+     "agent": "momentum",
+     "stance": 0.8,
+     "word": "strong yes",
+     "weight": 1.0,
+     "reason": "momentum rank 1/8 · RS Leading · sector Bank bhi Leading (double confirm)",
+     "horizon": "long-term"
+    },
+    {
+     "agent": "sector",
+     "stance": 0.4,
+     "word": "yes",
+     "weight": 0.9,
+     "reason": "sector Bank Leading quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "odds",
+     "stance": 0.3,
+     "word": "yes",
+     "weight": 0.9,
+     "reason": "FAVOURABLE: target-pehle 45% vs stop 55% (R:R 2.0 pe breakeven 33%) · exp +0.35R",
+     "horizon": null
+    },
+    {
+     "agent": "quant",
+     "stance": 0.18,
+     "word": "yes",
+     "weight": 0.8,
+     "reason": "best: supertrend ROBUST · OOS +1.10R/trade · 5 trades · hold ≤10 din",
+     "horizon": "swing"
+    },
+    {
+     "agent": "skeptic",
+     "stance": -0.08,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "Resistance ke bilkul neeche — breakout confirm hone do",
+     "horizon": null
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — selective raho",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.7,
+     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [
+    "ek stock me max 25% capital (concentration limit)",
+    "paper mode: pehle paper me test karo (rule 1)"
+   ],
+   "review_on": "2026-12-16",
+   "alert": "python -m tradebrain alert add HDFCBANK --below 2691.73 --note stop",
+   "headline": "HDFCBANK: Swing: 3–10 trading days · entry 2737.49 / stop 2691.73 / target 2829.02",
+   "alloc_pct": 24.6
+  },
+  {
+   "kind": "stock",
+   "target": "RELIANCE",
+   "name": "RELIANCE",
+   "action": "WATCH",
+   "conviction": 0.176,
+   "agreement": 0.4,
+   "confidence": 17,
+   "horizon": "positional",
+   "horizon_text": "Positional: 3–8 weeks",
+   "hold_bars_hint": 10,
+   "price": 1956.19,
+   "plan": {
+    "text": "entry 1956.19 · stop 1896.15 · target 2076.27 · R:R 2.0 · target-pehle 36% · MARGINAL",
+    "entry": 1956.19,
+    "stop": 1896.15,
+    "target": 2076.27,
+    "t1": 1990.57,
+    "rr": 2.0,
+    "p_target": 0.36,
+    "p_stop": 0.632,
+    "expected_r": 0.091,
+    "verdict": "MARGINAL",
+    "decision": "GO (paper)",
+    "days_to_target": 4.0
+   },
+   "pros": [
+    "STRONG UPTREND · scanner +3 (uptrend, macd_bull, near_resistance)",
+    "momentum rank 2/8 · RS Weakening",
+    "best: ema_cross ROBUST · OOS +0.61R/trade · 3 trades · hold ≤10 din"
+   ],
+   "cons": [],
+   "votes": [
+    {
+     "agent": "technical",
+     "stance": 0.863,
+     "word": "strong yes",
+     "weight": 1.2,
+     "reason": "STRONG UPTREND · scanner +3 (uptrend, macd_bull, near_resistance)",
+     "horizon": "positional"
+    },
+    {
+     "agent": "momentum",
+     "stance": 0.307,
+     "word": "yes",
+     "weight": 1.0,
+     "reason": "momentum rank 2/8 · RS Weakening",
+     "horizon": "positional"
+    },
+    {
+     "agent": "quant",
+     "stance": 0.18,
+     "word": "yes",
+     "weight": 0.8,
+     "reason": "best: ema_cross ROBUST · OOS +0.61R/trade · 3 trades · hold ≤10 din",
+     "horizon": "swing"
+    },
+    {
+     "agent": "sector",
+     "stance": -0.1,
+     "word": "neutral",
+     "weight": 0.9,
+     "reason": "sector Energy Weakening quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "skeptic",
+     "stance": -0.08,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "Resistance ke bilkul neeche — breakout confirm hone do",
+     "horizon": null
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — selective raho",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.7,
+     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    },
+    {
+     "agent": "odds",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.9,
+     "reason": "MARGINAL: target-pehle 36% vs stop 63% (R:R 2.0 pe breakeven 33%) · exp +0.09R",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "review_on": "2026-12-30",
+   "alert": "python -m tradebrain alert add RELIANCE --above 1956.19",
+   "headline": "RELIANCE: Positional: 3–8 weeks · entry 1956.19 / stop 1896.15 / target 2076.27"
+  },
+  {
+   "kind": "stock",
+   "target": "BHARTIARTL",
+   "name": "BHARTIARTL",
+   "action": "WAIT",
+   "conviction": 0.084,
+   "agreement": 0.36,
+   "confidence": 8,
+   "horizon": "swing",
+   "horizon_text": "Swing: 3–10 trading days",
+   "hold_bars_hint": 20,
+   "price": 3981.22,
+   "plan": null,
+   "pros": [
+    "SIDEWAYS · scanner +3 (supertrend_buy, macd_bull, inside_bar)",
+    "best: supertrend ROBUST · OOS +0.40R/trade · 5 trades · hold ≤20 din"
+   ],
+   "cons": [
+    "sector Infra Lagging quadrant me"
+   ],
+   "votes": [
+    {
+     "agent": "technical",
+     "stance": 0.525,
+     "word": "strong yes",
+     "weight": 1.2,
+     "reason": "SIDEWAYS · scanner +3 (supertrend_buy, macd_bull, inside_bar)",
+     "horizon": "swing"
+    },
+    {
+     "agent": "sector",
+     "stance": -0.35,
+     "word": "no",
+     "weight": 0.9,
+     "reason": "sector Infra Lagging quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "quant",
+     "stance": 0.18,
+     "word": "yes",
+     "weight": 0.8,
+     "reason": "best: supertrend ROBUST · OOS +0.40R/trade · 5 trades · hold ≤20 din",
+     "horizon": "positional"
+    },
+    {
+     "agent": "momentum",
+     "stance": 0.014,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "momentum rank 3/8 · RS Lagging",
+     "horizon": "positional"
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — selective raho",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.7,
+     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "headline": "BHARTIARTL: Swing: 3–10 trading days"
+  },
+  {
+   "kind": "stock",
+   "target": "TATAMOTORS",
+   "name": "TATAMOTORS",
+   "action": "WAIT",
+   "conviction": 0.07,
+   "agreement": 0.52,
+   "confidence": 7,
+   "horizon": "positional",
+   "horizon_text": "Positional: 3–8 weeks",
+   "hold_bars_hint": 20,
+   "price": 1023.19,
+   "plan": {
+    "text": "entry 1023.19 · stop 982.29 · target 1104.99 · R:R 2.0 · target-pehle 28% · MARGINAL",
+    "entry": 1023.19,
+    "stop": 982.29,
+    "target": 1104.99,
+    "t1": 1033.38,
+    "rr": 2.0,
+    "p_target": 0.281,
+    "p_stop": 0.543,
+    "expected_r": 0.113,
+    "verdict": "MARGINAL",
+    "decision": "WAIT",
+    "days_to_target": 10.0
+   },
+   "pros": [
+    "momentum rank 5/8 · RS Leading · sector Auto bhi Improving (double confirm)",
+    "sector Auto Improving quadrant me",
+    "best: ema_cross ROBUST · OOS +0.76R/trade · 3 trades · hold ≤20 din"
+   ],
+   "cons": [
+    "Resistance ke bilkul neeche — breakout confirm hone do | EMA200 ke neeche — long-term hold mat bolo"
+   ],
+   "votes": [
+    {
+     "agent": "momentum",
+     "stance": 0.229,
+     "word": "yes",
+     "weight": 1.0,
+     "reason": "momentum rank 5/8 · RS Leading · sector Auto bhi Improving (double confirm)",
+     "horizon": "positional"
+    },
+    {
+     "agent": "sector",
+     "stance": 0.2,
+     "word": "yes",
+     "weight": 0.9,
+     "reason": "sector Auto Improving quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "skeptic",
+     "stance": -0.16,
+     "word": "no",
+     "weight": 1.0,
+     "reason": "Resistance ke bilkul neeche — breakout confirm hone do | EMA200 ke neeche — long-term hold mat bolo",
+     "horizon": null
+    },
+    {
+     "agent": "quant",
+     "stance": 0.18,
+     "word": "yes",
+     "weight": 0.8,
+     "reason": "best: ema_cross ROBUST · OOS +0.76R/trade · 3 trades · hold ≤20 din",
+     "horizon": "positional"
+    },
+    {
+     "agent": "technical",
+     "stance": 0.113,
+     "word": "neutral",
+     "weight": 1.2,
+     "reason": "SIDEWAYS · scanner +0 (nr7_squeeze, inside_bar, near_resistance)",
+     "horizon": "swing"
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — selective raho",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.7,
+     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    },
+    {
+     "agent": "odds",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.9,
+     "reason": "MARGINAL: target-pehle 28% vs stop 54% (R:R 2.0 pe breakeven 33%) · exp +0.11R",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "headline": "TATAMOTORS: Positional: 3–8 weeks"
+  },
+  {
+   "kind": "stock",
+   "target": "SBIN",
+   "name": "SBIN",
+   "action": "WAIT",
+   "conviction": -0.07,
+   "agreement": 0.21,
+   "confidence": 6,
+   "horizon": "swing",
+   "horizon_text": "Swing: 3–10 trading days",
+   "hold_bars_hint": 20,
+   "price": 1701.48,
+   "plan": null,
+   "pros": [
+    "sector PSU Bank Leading quadrant me"
+   ],
+   "cons": [
+    "DOWNTREND · scanner -2 (downtrend)"
+   ],
+   "votes": [
+    {
+     "agent": "technical",
+     "stance": -0.613,
+     "word": "strong no",
+     "weight": 1.2,
+     "reason": "DOWNTREND · scanner -2 (downtrend)",
+     "horizon": "swing"
+    },
+    {
+     "agent": "sector",
+     "stance": 0.4,
+     "word": "yes",
+     "weight": 0.9,
+     "reason": "sector PSU Bank Leading quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "momentum",
+     "stance": -0.014,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "momentum rank 6/8 · RS Improving · sector PSU Bank bhi Leading (double confirm)",
+     "horizon": "positional"
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — selective raho",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.7,
+     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    },
+    {
+     "agent": "quant",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.8,
+     "reason": "best: supertrend UNPROVEN · OOS +0.32R/trade · 7 trades · hold ≤20 din",
+     "horizon": "positional"
+    }
+   ],
+   "notes": [],
+   "headline": "SBIN: Swing: 3–10 trading days"
+  },
+  {
+   "kind": "stock",
+   "target": "INFY",
+   "name": "INFY",
+   "action": "WAIT",
+   "conviction": -0.097,
+   "agreement": 0.55,
+   "confidence": 11,
+   "horizon": "positional",
+   "horizon_text": "Positional: 3–8 weeks",
+   "hold_bars_hint": 20,
+   "price": 2234.2,
+   "plan": null,
+   "pros": [],
+   "cons": [
+    "sector IT Lagging quadrant me",
+    "SIDEWAYS · scanner +0 (near_resistance)",
+    "momentum rank 4/8 · RS Lagging"
+   ],
+   "votes": [
+    {
+     "agent": "sector",
+     "stance": -0.35,
+     "word": "no",
+     "weight": 0.9,
+     "reason": "sector IT Lagging quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "technical",
+     "stance": -0.113,
+     "word": "neutral",
+     "weight": 1.2,
+     "reason": "SIDEWAYS · scanner +0 (near_resistance)",
+     "horizon": "swing"
+    },
+    {
+     "agent": "momentum",
+     "stance": -0.129,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "momentum rank 4/8 · RS Lagging",
+     "horizon": "positional"
+    },
+    {
+     "agent": "quant",
+     "stance": 0.048,
+     "word": "neutral",
+     "weight": 0.8,
+     "reason": "best: breakout FRAGILE · OOS +0.32R/trade · 9 trades · hold ≤20 din",
+     "horizon": "positional"
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — selective raho",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.7,
+     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "headline": "INFY: Positional: 3–8 weeks"
+  },
+  {
+   "kind": "stock",
+   "target": "TCS",
+   "name": "TCS",
+   "action": "WAIT",
+   "conviction": -0.23,
+   "agreement": 0.6,
+   "confidence": 26,
+   "horizon": "positional",
+   "horizon_text": "Positional: 3–8 weeks",
+   "hold_bars_hint": 50,
+   "price": 2628.52,
+   "plan": null,
+   "pros": [
+    "best: breakout ROBUST · OOS +0.50R/trade · 6 trades · hold ≤50 din"
+   ],
+   "cons": [
+    "DOWNTREND · scanner -2.5 (downtrend, volume_spike, near_support)",
+    "sector IT Lagging quadrant me",
+    "momentum rank 7/8 · RS Improving"
+   ],
+   "votes": [
+    {
+     "agent": "technical",
+     "stance": -0.681,
+     "word": "strong no",
+     "weight": 1.2,
+     "reason": "DOWNTREND · scanner -2.5 (downtrend, volume_spike, near_support)",
+     "horizon": "swing"
+    },
+    {
+     "agent": "sector",
+     "stance": -0.35,
+     "word": "no",
+     "weight": 0.9,
+     "reason": "sector IT Lagging quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "momentum",
+     "stance": -0.257,
+     "word": "no",
+     "weight": 1.0,
+     "reason": "momentum rank 7/8 · RS Improving",
+     "horizon": "positional"
+    },
+    {
+     "agent": "buzz",
+     "stance": -0.3,
+     "word": "no",
+     "weight": 0.6,
+     "reason": "RVOL 3.8× (EXTREME) bikwali ke saath -3.2%",
+     "horizon": "swing"
+    },
+    {
+     "agent": "quant",
+     "stance": 0.18,
+     "word": "yes",
+     "weight": 0.8,
+     "reason": "best: breakout ROBUST · OOS +0.50R/trade · 6 trades · hold ≤50 din",
+     "horizon": "positional"
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — selective raho",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.7,
+     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "headline": "TCS: Positional: 3–8 weeks"
+  },
+  {
+   "kind": "stock",
+   "target": "ICICIBANK",
+   "name": "ICICIBANK",
+   "action": "WAIT",
+   "conviction": -0.231,
+   "agreement": 0.45,
+   "confidence": 23,
+   "horizon": "positional",
+   "horizon_text": "Positional: 3–8 weeks",
+   "hold_bars_hint": 20,
+   "price": 111.77,
+   "plan": null,
+   "pros": [
+    "sector Bank Leading quadrant me"
+   ],
+   "cons": [
+    "STRONG DOWNTREND · scanner -2.5 (downtrend, volume_spike, near_support)",
+    "momentum rank 8/8 · RS Lagging",
+    "RVOL 2.8× (HIGH) bikwali ke saath -4.5%"
+   ],
+   "votes": [
+    {
+     "agent": "technical",
+     "stance": -0.794,
+     "word": "strong no",
+     "weight": 1.2,
+     "reason": "STRONG DOWNTREND · scanner -2.5 (downtrend, volume_spike, near_support)",
+     "horizon": "swing"
+    },
+    {
+     "agent": "momentum",
+     "stance": -0.7,
+     "word": "strong no",
+     "weight": 1.0,
+     "reason": "momentum rank 8/8 · RS Lagging",
+     "horizon": "positional"
+    },
+    {
+     "agent": "sector",
+     "stance": 0.4,
+     "word": "yes",
+     "weight": 0.9,
+     "reason": "sector Bank Leading quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "buzz",
+     "stance": -0.3,
+     "word": "no",
+     "weight": 0.6,
+     "reason": "RVOL 2.8× (HIGH) bikwali ke saath -4.5%",
+     "horizon": "swing"
+    },
+    {
+     "agent": "quant",
+     "stance": 0.048,
+     "word": "neutral",
+     "weight": 0.8,
+     "reason": "best: breakout FRAGILE · OOS +0.51R/trade · 6 trades · hold ≤20 din",
+     "horizon": "positional"
+    },
+    {
+     "agent": "regime",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "market MIXED / CHOPPY — selective raho",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.7,
+     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "headline": "ICICIBANK: Positional: 3–8 weeks"
+  }
+ ],
+ "agents": [
+  {
+   "name": "regime",
+   "title": "Market Mood",
+   "emoji": "🌡️",
+   "role": "Nifty trend + breadth se market regime (RISK-ON / OFF / CHOPPY) batata hai.",
+   "inputs": [
+    "Nifty daily",
+    "watchlist breadth"
+   ],
+   "covers": [
+    "stock",
+    "ipo"
+   ],
+   "base_weight": 1.0,
+   "trust": 1.0,
+   "weight": 1.0,
+   "findings": [
+    "MIXED / CHOPPY · ^NSEI STRONG DOWNTREND · bias selective · size normal",
+    "Index नीचे पर breadth ठीक — selling narrow है"
+   ],
+   "sent": 18,
+   "received": 4
+  },
+  {
+   "name": "sector",
+   "title": "Sector Rotation",
+   "emoji": "🧭",
+   "role": "Sector indices ka RRG (Leading/Improving/Weakening/Lagging) — paisa kis sector me ghoom raha hai.",
+   "inputs": [
+    "sector indices",
+    "Nifty"
+   ],
+   "covers": [
+    "stock",
+    "ipo"
+   ],
+   "base_weight": 0.9,
+   "trust": 1.0,
+   "weight": 0.9,
+   "findings": [
+    "Leading: Bank, PSU Bank · Lagging: IT, Media, Infra"
+   ],
+   "sent": 20,
+   "received": 8
+  },
+  {
+   "name": "flows",
+   "title": "Smart Money",
+   "emoji": "🏦",
+   "role": "FII/DII cash flows aur delivery % — bada paisa kharid raha hai ya bech raha.",
+   "inputs": [
+    "docs/data/flows.json",
+    "NSE bhavcopy delivery (optional)"
+   ],
+   "covers": [
+    "stock",
+    "ipo"
+   ],
+   "base_weight": 0.7,
+   "trust": 1.0,
+   "weight": 0.7,
+   "findings": [
+    "FII 5D -1,128 cr · DII 5D +3,979 cr → FII बेच रहे, DII पूरा absorb कर रहे (demo data)"
+   ],
+   "sent": 15,
+   "received": 2
+  },
+  {
+   "name": "research",
+   "title": "News & Research",
+   "emoji": "📰",
+   "role": "News, results, RHP/fundamentals ke notes (Claude web search karke `agents note` se daalta hai). Na ho to 'not checked'.",
+   "inputs": [
+    "docs/data/research.json"
+   ],
+   "covers": [
+    "stock",
+    "ipo"
+   ],
+   "base_weight": 1.0,
+   "trust": 1.0,
+   "weight": 1.0,
+   "findings": [
+    "0 research notes · not checked: 12 targets"
+   ],
+   "sent": 3,
+   "received": 2
+  },
+  {
+   "name": "coach",
+   "title": "Coach (Journal)",
+   "emoji": "🧠",
+   "role": "Aapke journal aur lessons se seekhta hai — galtiyan, best/worst setups — aur risk ko salah deta hai.",
+   "inputs": [
+    "journal/trades.jsonl",
+    "brain/lessons.md"
+   ],
+   "covers": [],
+   "base_weight": 0.5,
+   "trust": 1.0,
+   "weight": 0.5,
+   "findings": [
+    "Journal khaali — pehle paper trades karo, phir main aapke pattern bata paunga",
+    "Yaad rakho: 2026-12-08 [psychology] लगातार 2 loss के बाद break — revenge trade सबसे महँगा trade है।",
+    "Size multiplier 1.0 rakho"
+   ],
+   "sent": 4,
+   "received": 1
+  },
+  {
+   "name": "technical",
+   "title": "Chart Reader",
+   "emoji": "📈",
+   "role": "Daily chart: trend (EMA 20/50/200, ADX, structure) + scanner signals (breakout, EMA cross, Supertrend, RSI, volume).",
+   "inputs": [
+    "daily OHLCV"
+   ],
+   "covers": [
+    "stock"
+   ],
+   "base_weight": 1.2,
+   "trust": 1.0,
+   "weight": 1.2,
+   "findings": [
+    "8 charts padhe · uptrend: RELIANCE, HDFCBANK"
+   ],
+   "sent": 13,
+   "received": 4
+  },
+  {
+   "name": "momentum",
+   "title": "Momentum / RS",
+   "emoji": "🚀",
+   "role": "1M/3M/6M momentum rank aur Nifty ke mukable relative strength (RS quadrant).",
+   "inputs": [
+    "daily OHLCV",
+    "Nifty"
+   ],
+   "covers": [
+    "stock"
+   ],
+   "base_weight": 1.0,
+   "trust": 1.0,
+   "weight": 1.0,
+   "findings": [
+    "Momentum top 3: HDFCBANK, RELIANCE, BHARTIARTL"
+   ],
+   "sent": 14,
+   "received": 5
+  },
+  {
+   "name": "buzz",
+   "title": "Crowd Watcher",
+   "emoji": "🔊",
+   "role": "Unusual volume (RVOL) — log kis stock pe toot pade hain; volume price ko confirm karta hai ya nahi.",
+   "inputs": [
+    "daily volume"
+   ],
+   "covers": [
+    "stock"
+   ],
+   "base_weight": 0.6,
+   "trust": 1.0,
+   "weight": 0.6,
+   "findings": [
+    "Unusual volume: TCS 3.8×, ICICIBANK 2.8×"
+   ],
+   "sent": 4,
+   "received": 0
+  },
+  {
+   "name": "quant",
+   "title": "Backtester",
+   "emoji": "🧪",
+   "role": "Walk-forward optimizer: is stock pe kaunsi strategy ka asli (out-of-sample) edge tha, aur trade kitne din chalta tha.",
+   "inputs": [
+    "daily OHLCV (2y)"
+   ],
+   "covers": [
+    "stock"
+   ],
+   "base_weight": 0.8,
+   "trust": 1.0,
+   "weight": 0.8,
+   "findings": [
+    "8 stocks test kiye · ROBUST edge: RELIANCE:ema_cross, HDFCBANK:supertrend, TCS:breakout, TATAMOTORS:ema_cross, BHARTIARTL:supertrend"
+   ],
+   "sent": 9,
+   "received": 0
+  },
+  {
+   "name": "ipo",
+   "title": "IPO Analyst",
+   "emoji": "🆕",
+   "role": "Har IPO ka score: GMP, GMP trend, QIB/NII/retail subscription, SME risk; listed IPOs se GMP ki accuracy check.",
+   "inputs": [
+    "docs/data/ipos.json"
+   ],
+   "covers": [
+    "ipo"
+   ],
+   "base_weight": 1.3,
+   "trust": 1.0,
+   "weight": 1.3,
+   "findings": [
+    "4 active IPO (open/upcoming/closed) · GMP calibration: listed IPOs me actual − estimate = -5.6% avg (2 IPO) · ⚠ demo IPO data"
+   ],
+   "sent": 8,
+   "received": 3
+  },
+  {
+   "name": "listing",
+   "title": "Listing Strategist",
+   "emoji": "⏳",
+   "role": "IPO me kitne lots aur kitne time ke liye: listing-day exit, partial hold ya skip — market, sector aur flows se poochkar.",
+   "inputs": [
+    "IPO Analyst",
+    "Market Mood",
+    "Sector Rotation",
+    "Smart Money"
+   ],
+   "covers": [
+    "ipo"
+   ],
+   "base_weight": 1.0,
+   "trust": 1.0,
+   "weight": 1.0,
+   "findings": [],
+   "sent": 10,
+   "received": 6
+  },
+  {
+   "name": "odds",
+   "title": "Time Machine",
+   "emoji": "🎲",
+   "role": "Candidate trade ka entry/stop/target banata hai aur 2,000 replays se target-pehle-ya-stop-pehle ki odds nikalta hai.",
+   "inputs": [
+    "daily OHLCV",
+    "Chart Reader levels"
+   ],
+   "covers": [
+    "stock"
+   ],
+   "base_weight": 0.9,
+   "trust": 1.0,
+   "weight": 0.9,
+   "findings": [
+    "Ready — Chief jin stocks ke liye poochega unka plan + odds banaunga"
+   ],
+   "sent": 7,
+   "received": 3
+  },
+  {
+   "name": "skeptic",
+   "title": "Devil's Advocate",
+   "emoji": "😈",
+   "role": "Har positive pick pe counter-argument dhoondhta hai aur jis agent ne vote diya usse seedha sawal karta hai.",
+   "inputs": [
+    "sab agents ke votes",
+    "Crowd Watcher",
+    "Smart Money",
+    "News"
+   ],
+   "covers": [
+    "stock",
+    "ipo"
+   ],
+   "base_weight": 1.0,
+   "trust": 1.0,
+   "weight": 1.0,
+   "findings": [
+    "5 positive picks pe sawal uthaye"
+   ],
+   "sent": 15,
+   "received": 10
+  },
+  {
+   "name": "risk",
+   "title": "Risk Officer",
+   "emoji": "🛡️",
+   "role": "Brain ke hard rules lagata hai: paper mode, risk/trade, R:R, max positions, RISK-OFF me naye long, IPO capital limit. Veto power.",
+   "inputs": [
+    "brain/config",
+    "brain/rules.md",
+    "Market Mood",
+    "Coach",
+    "Time Machine"
+   ],
+   "covers": [],
+   "base_weight": 0,
+   "trust": 1.0,
+   "weight": 0.0,
+   "findings": [
+    "Mode paper · risk/trade 1.0% · min R:R 2.0 · max positions 3"
+   ],
+   "sent": 3,
+   "received": 3
+  },
+  {
+   "name": "chief",
+   "title": "Chief Advisor",
+   "emoji": "👔",
+   "role": "Sab agents ke votes ko unke weight aur trust se jodta hai, Odds aur Risk se confirm karta hai, aur final summary likhta hai.",
+   "inputs": [
+    "sab agents"
+   ],
+   "covers": [],
+   "base_weight": 0,
+   "trust": 1.0,
+   "weight": 0.0,
+   "findings": [
+    "Market MIXED / CHOPPY (^NSEI STRONG DOWNTREND) → Selective: sirf best setups, aadha-normal size.",
+    "IPO: APPLY (small) Sample Green Energy Ltd (Listing day (allotment → listing, ~1 week)).",
+    "Shares (paper): BUY HDFCBANK – Swing: 3–10 trading days."
+   ],
+   "sent": 18,
+   "received": 80
+  }
+ ],
+ "relations": [
+  {
+   "from": "regime",
+   "to": "sector",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "flows",
+   "to": "regime",
+   "type": "confirms",
+   "note": "FII/DII flow market trend ko support karta hai?",
+   "messages": 2
+  },
+  {
+   "from": "regime",
+   "to": "research",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "regime",
+   "to": "coach",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "regime",
+   "to": "technical",
+   "type": "feeds",
+   "note": "trend ke saath trade",
+   "messages": 2
+  },
+  {
+   "from": "regime",
+   "to": "momentum",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "regime",
+   "to": "buzz",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "regime",
+   "to": "quant",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "regime",
+   "to": "ipo",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "regime",
+   "to": "listing",
+   "type": "feeds",
+   "note": "weak market me listing gain kam",
+   "messages": 2
+  },
+  {
+   "from": "regime",
+   "to": "odds",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "regime",
+   "to": "skeptic",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "regime",
+   "to": "risk",
+   "type": "feeds",
+   "note": "RISK-OFF me size aadha / naye long band",
+   "messages": 2
+  },
+  {
+   "from": "regime",
+   "to": "chief",
+   "type": "advises",
+   "note": "market ka mood final faisle ka base",
+   "messages": 12
+  },
+  {
+   "from": "sector",
+   "to": "flows",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "sector",
+   "to": "research",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "sector",
+   "to": "coach",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "sector",
+   "to": "technical",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "sector",
+   "to": "momentum",
+   "type": "confirms",
+   "note": "stock ka sector bhi lead kar raha?",
+   "messages": 8
+  },
+  {
+   "from": "sector",
+   "to": "buzz",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "sector",
+   "to": "quant",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "sector",
+   "to": "ipo",
+   "type": "feeds",
+   "note": "sector context",
+   "messages": 0
+  },
+  {
+   "from": "sector",
+   "to": "listing",
+   "type": "feeds",
+   "note": "IPO ka sector hot hai ya thanda",
+   "messages": 8
+  },
+  {
+   "from": "sector",
+   "to": "odds",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "sector",
+   "to": "skeptic",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "sector",
+   "to": "risk",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "sector",
+   "to": "chief",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 11
+  },
+  {
+   "from": "flows",
+   "to": "research",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "flows",
+   "to": "coach",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "flows",
+   "to": "technical",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "flows",
+   "to": "momentum",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "flows",
+   "to": "buzz",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "flows",
+   "to": "quant",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "flows",
+   "to": "ipo",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "flows",
+   "to": "listing",
+   "type": "feeds",
+   "note": "FII selling me listing kamzor",
+   "messages": 2
+  },
+  {
+   "from": "flows",
+   "to": "odds",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "flows",
+   "to": "skeptic",
+   "type": "feeds",
+   "note": "smart money bech raha ho to red flag",
+   "messages": 0
+  },
+  {
+   "from": "flows",
+   "to": "risk",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "flows",
+   "to": "chief",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 12
+  },
+  {
+   "from": "research",
+   "to": "coach",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "research",
+   "to": "technical",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "research",
+   "to": "momentum",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "research",
+   "to": "buzz",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "research",
+   "to": "quant",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "research",
+   "to": "ipo",
+   "type": "feeds",
+   "note": "RHP / fundamentals notes",
+   "messages": 0
+  },
+  {
+   "from": "research",
+   "to": "listing",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "research",
+   "to": "odds",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "research",
+   "to": "skeptic",
+   "type": "feeds",
+   "note": "negative news",
+   "messages": 4
+  },
+  {
+   "from": "research",
+   "to": "risk",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "research",
+   "to": "chief",
+   "type": "advises",
+   "note": "news / fundamentals",
+   "messages": 0
+  },
+  {
+   "from": "coach",
+   "to": "technical",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "coach",
+   "to": "momentum",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "coach",
+   "to": "buzz",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "coach",
+   "to": "quant",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "coach",
+   "to": "ipo",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "coach",
+   "to": "listing",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "coach",
+   "to": "odds",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "coach",
+   "to": "skeptic",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "coach",
+   "to": "risk",
+   "type": "advises",
+   "note": "aapki galtiyon ke hisaab se size",
+   "messages": 3
+  },
+  {
+   "from": "coach",
+   "to": "chief",
+   "type": "advises",
+   "note": "aapke past trades se seekh",
+   "messages": 0
+  },
+  {
+   "from": "technical",
+   "to": "momentum",
+   "type": "confirms",
+   "note": "chart setup + relative strength",
+   "messages": 0
+  },
+  {
+   "from": "buzz",
+   "to": "technical",
+   "type": "confirms",
+   "note": "volume breakout ko confirm karta hai",
+   "messages": 0
+  },
+  {
+   "from": "quant",
+   "to": "technical",
+   "type": "confirms",
+   "note": "kya is stock pe setup ka edge history me tha",
+   "messages": 0
+  },
+  {
+   "from": "technical",
+   "to": "ipo",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "technical",
+   "to": "listing",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "technical",
+   "to": "odds",
+   "type": "feeds",
+   "note": "entry/stop/target simulation ke liye",
+   "messages": 0
+  },
+  {
+   "from": "skeptic",
+   "to": "technical",
+   "type": "challenges",
+   "note": "overextended / weak setup",
+   "messages": 6
+  },
+  {
+   "from": "technical",
+   "to": "risk",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "technical",
+   "to": "chief",
+   "type": "advises",
+   "note": "short-term setup",
+   "messages": 8
+  },
+  {
+   "from": "momentum",
+   "to": "buzz",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "momentum",
+   "to": "quant",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "momentum",
+   "to": "ipo",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "momentum",
+   "to": "listing",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "momentum",
+   "to": "odds",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "skeptic",
+   "to": "momentum",
+   "type": "challenges",
+   "note": "late entry",
+   "messages": 2
+  },
+  {
+   "from": "momentum",
+   "to": "risk",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "momentum",
+   "to": "chief",
+   "type": "advises",
+   "note": "kaun sabse strong",
+   "messages": 8
+  },
+  {
+   "from": "buzz",
+   "to": "quant",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "buzz",
+   "to": "ipo",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "buzz",
+   "to": "listing",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "buzz",
+   "to": "odds",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "buzz",
+   "to": "skeptic",
+   "type": "feeds",
+   "note": "crowded trade ka khatra",
+   "messages": 1
+  },
+  {
+   "from": "buzz",
+   "to": "risk",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "buzz",
+   "to": "chief",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 2
+  },
+  {
+   "from": "quant",
+   "to": "ipo",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "quant",
+   "to": "listing",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "quant",
+   "to": "odds",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "quant",
+   "to": "skeptic",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "quant",
+   "to": "risk",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "quant",
+   "to": "chief",
+   "type": "advises",
+   "note": "holding period (kitne din) history se",
+   "messages": 8
+  },
+  {
+   "from": "ipo",
+   "to": "listing",
+   "type": "feeds",
+   "note": "IPO score, GMP, subscription",
+   "messages": 0
+  },
+  {
+   "from": "ipo",
+   "to": "odds",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "skeptic",
+   "to": "ipo",
+   "type": "challenges",
+   "note": "GMP hype / SME risk",
+   "messages": 6
+  },
+  {
+   "from": "ipo",
+   "to": "risk",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "ipo",
+   "to": "chief",
+   "type": "advises",
+   "note": "IPO score",
+   "messages": 4
+  },
+  {
+   "from": "listing",
+   "to": "odds",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "skeptic",
+   "to": "listing",
+   "type": "challenges",
+   "note": "hold plan bahut aggressive?",
+   "messages": 0
+  },
+  {
+   "from": "listing",
+   "to": "risk",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "listing",
+   "to": "chief",
+   "type": "advises",
+   "note": "IPO me kitne time ke liye (exit plan)",
+   "messages": 4
+  },
+  {
+   "from": "odds",
+   "to": "skeptic",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "odds",
+   "to": "risk",
+   "type": "feeds",
+   "note": "target-before-stop probability",
+   "messages": 0
+  },
+  {
+   "from": "risk",
+   "to": "odds",
+   "type": "confirms",
+   "note": "R:R aur position size",
+   "messages": 0
+  },
+  {
+   "from": "odds",
+   "to": "chief",
+   "type": "advises",
+   "note": "odds",
+   "messages": 9
+  },
+  {
+   "from": "skeptic",
+   "to": "risk",
+   "type": "peer",
+   "note": "zarurat pe seedha pooch sakta hai",
+   "messages": 0
+  },
+  {
+   "from": "skeptic",
+   "to": "chief",
+   "type": "challenges",
+   "note": "har pick ka counter-view",
+   "messages": 5
+  },
+  {
+   "from": "risk",
+   "to": "chief",
+   "type": "vetoes",
+   "note": "hard rules toote to NO",
+   "messages": 0
+  }
+ ],
+ "relation_types": {
+  "feeds": "data/context deta hai",
+  "confirms": "cross-check karta hai",
+  "challenges": "sawal uthata hai / counter-view",
+  "vetoes": "rule toote to rok sakta hai",
+  "advises": "final faisle ko salah deta hai",
+  "peer": "zarurat pe seedha pooch sakta hai"
+ },
+ "messages": [
+  {
+   "seq": 1,
+   "round": 1,
+   "sender": "regime",
+   "to": "*",
+   "kind": "finding",
+   "text": "MIXED / CHOPPY · ^NSEI STRONG DOWNTREND · bias selective · size normal",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 2,
+   "round": 1,
+   "sender": "regime",
+   "to": "*",
+   "kind": "finding",
+   "text": "Index नीचे पर breadth ठीक — selling narrow है",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 3,
+   "round": 1,
+   "sender": "sector",
+   "to": "*",
+   "kind": "finding",
+   "text": "Leading: Bank, PSU Bank · Lagging: IT, Media, Infra",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 4,
+   "round": 1,
+   "sender": "flows",
+   "to": "*",
+   "kind": "finding",
+   "text": "FII 5D -1,128 cr · DII 5D +3,979 cr → FII बेच रहे, DII पूरा absorb कर रहे (demo data)",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 5,
+   "round": 1,
+   "sender": "research",
+   "to": "*",
+   "kind": "finding",
+   "text": "0 research notes · not checked: 12 targets",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "round": 1,
+   "sender": "coach",
+   "to": "*",
+   "kind": "finding",
+   "text": "Journal khaali — pehle paper trades karo, phir main aapke pattern bata paunga",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 7,
+   "round": 1,
+   "sender": "coach",
+   "to": "*",
+   "kind": "finding",
+   "text": "Yaad rakho: 2026-12-08 [psychology] लगातार 2 loss के बाद break — revenge trade सबसे महँगा trade है।",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 8,
+   "round": 1,
+   "sender": "technical",
+   "to": "*",
+   "kind": "finding",
+   "text": "8 charts padhe · uptrend: RELIANCE, HDFCBANK",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "round": 1,
+   "sender": "momentum",
+   "to": "*",
+   "kind": "finding",
+   "text": "Momentum top 3: HDFCBANK, RELIANCE, BHARTIARTL",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 10,
+   "round": 1,
+   "sender": "buzz",
+   "to": "*",
+   "kind": "finding",
+   "text": "Unusual volume: TCS 3.8×, ICICIBANK 2.8×",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 11,
+   "round": 1,
+   "sender": "quant",
+   "to": "*",
+   "kind": "finding",
+   "text": "8 stocks test kiye · ROBUST edge: RELIANCE:ema_cross, HDFCBANK:supertrend, TCS:breakout, TATAMOTORS:ema_cross, BHARTIARTL:supertrend",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 12,
+   "round": 1,
+   "sender": "ipo",
+   "to": "*",
+   "kind": "finding",
+   "text": "4 active IPO (open/upcoming/closed) · GMP calibration: listed IPOs me actual − estimate = -5.6% avg (2 IPO) · ⚠ demo IPO data",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 13,
+   "round": 1,
+   "sender": "odds",
+   "to": "*",
+   "kind": "finding",
+   "text": "Ready — Chief jin stocks ke liye poochega unka plan + odds banaunga",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 14,
+   "round": 1,
+   "sender": "risk",
+   "to": "*",
+   "kind": "finding",
+   "text": "Mode paper · risk/trade 1.0% · min R:R 2.0 · max positions 3",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 15,
+   "round": 2,
+   "sender": "regime",
+   "to": "flows",
+   "kind": "ask",
+   "text": "flows?",
+   "target": null,
+   "data": {
+    "topic": "flows"
+   }
+  },
+  {
+   "seq": 16,
+   "round": 2,
+   "sender": "flows",
+   "to": "regime",
+   "kind": "reply",
+   "text": "FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": null,
+   "data": {
+    "topic": "flows",
+    "payload": {
+     "fii_5d": -1127.73,
+     "dii_5d": 3979.49
+    }
+   }
+  },
+  {
+   "seq": 17,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — selective raho",
+   "target": "RELIANCE",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 18,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — selective raho",
+   "target": "HDFCBANK",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 19,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — selective raho",
+   "target": "ICICIBANK",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 20,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — selective raho",
+   "target": "INFY",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 21,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — selective raho",
+   "target": "TCS",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 22,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — selective raho",
+   "target": "SBIN",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 23,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — selective raho",
+   "target": "TATAMOTORS",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 24,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — selective raho",
+   "target": "BHARTIARTL",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 25,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — listing ka mood mixed",
+   "target": "sample-green-energy",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 26,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — listing ka mood mixed",
+   "target": "sample-fintech",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 27,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — listing ka mood mixed",
+   "target": "sample-precision-sme",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 28,
+   "round": 2,
+   "sender": "regime",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): market MIXED / CHOPPY — listing ka mood mixed",
+   "target": "sample-healthcare",
+   "data": {
+    "stance": 0.0,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 29,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (-0.10): sector Energy Weakening quadrant me",
+   "target": "RELIANCE",
+   "data": {
+    "stance": -0.1,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 30,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.40): sector Bank Leading quadrant me",
+   "target": "HDFCBANK",
+   "data": {
+    "stance": 0.4,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 31,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.40): sector Bank Leading quadrant me",
+   "target": "ICICIBANK",
+   "data": {
+    "stance": 0.4,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 32,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.35): sector IT Lagging quadrant me",
+   "target": "INFY",
+   "data": {
+    "stance": -0.35,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 33,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.35): sector IT Lagging quadrant me",
+   "target": "TCS",
+   "data": {
+    "stance": -0.35,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 34,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.40): sector PSU Bank Leading quadrant me",
+   "target": "SBIN",
+   "data": {
+    "stance": 0.4,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 35,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.20): sector Auto Improving quadrant me",
+   "target": "TATAMOTORS",
+   "data": {
+    "stance": 0.2,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 36,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.35): sector Infra Lagging quadrant me",
+   "target": "BHARTIARTL",
+   "data": {
+    "stance": -0.35,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 37,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (-0.10): sector Energy Weakening quadrant me",
+   "target": "sample-green-energy",
+   "data": {
+    "stance": -0.1,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 38,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (-0.10): sector Fin Service Weakening quadrant me",
+   "target": "sample-fintech",
+   "data": {
+    "stance": -0.1,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 39,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (-0.10): sector Pharma Weakening quadrant me",
+   "target": "sample-healthcare",
+   "data": {
+    "stance": -0.1,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 40,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "RELIANCE",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.7,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 41,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "HDFCBANK",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.7,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 42,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "ICICIBANK",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.7,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 43,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "INFY",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.7,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 44,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "TCS",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.7,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 45,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "SBIN",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.7,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 46,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "TATAMOTORS",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.7,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 47,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "BHARTIARTL",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.7,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 48,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "sample-green-energy",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.42,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 49,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "sample-fintech",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.42,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 50,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "sample-precision-sme",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.42,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 51,
+   "round": 2,
+   "sender": "flows",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "sample-healthcare",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.42,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 52,
+   "round": 2,
+   "sender": "coach",
+   "to": "risk",
+   "kind": "finding",
+   "text": "Size multiplier 1.0 rakho",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 53,
+   "round": 2,
+   "sender": "technical",
+   "to": "regime",
+   "kind": "ask",
+   "text": "regime?",
+   "target": null,
+   "data": {
+    "topic": "regime"
+   }
+  },
+  {
+   "seq": 54,
+   "round": 2,
+   "sender": "regime",
+   "to": "technical",
+   "kind": "reply",
+   "text": "MIXED / CHOPPY · ^NSEI STRONG DOWNTREND · bias selective · size normal",
+   "target": null,
+   "data": {
+    "topic": "regime",
+    "payload": {
+     "verdict": "MIXED / CHOPPY",
+     "bias": "selective",
+     "position_size": "normal",
+     "preferred_setups": [
+      "orb with tight risk",
+      "rsi_reversal at levels",
+      "half size"
+     ],
+     "notes": [
+      "Index नीचे पर breadth ठीक — selling narrow है"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 55,
+   "round": 2,
+   "sender": "technical",
+   "to": "chief",
+   "kind": "vote",
+   "text": "strong yes (+0.86): STRONG UPTREND · scanner +3 (uptrend, macd_bull, near_resistance)",
+   "target": "RELIANCE",
+   "data": {
+    "stance": 0.863,
+    "weight": 1.2,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 56,
+   "round": 2,
+   "sender": "technical",
+   "to": "chief",
+   "kind": "vote",
+   "text": "strong yes (+0.73): STRONG UPTREND · scanner +2 (uptrend, nr7_squeeze, near_support)",
+   "target": "HDFCBANK",
+   "data": {
+    "stance": 0.725,
+    "weight": 1.2,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 57,
+   "round": 2,
+   "sender": "technical",
+   "to": "chief",
+   "kind": "vote",
+   "text": "strong no (-0.79): STRONG DOWNTREND · scanner -2.5 (downtrend, volume_spike, near_support)",
+   "target": "ICICIBANK",
+   "data": {
+    "stance": -0.794,
+    "weight": 1.2,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 58,
+   "round": 2,
+   "sender": "technical",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (-0.11): SIDEWAYS · scanner +0 (near_resistance)",
+   "target": "INFY",
+   "data": {
+    "stance": -0.113,
+    "weight": 1.2,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 59,
+   "round": 2,
+   "sender": "technical",
+   "to": "chief",
+   "kind": "vote",
+   "text": "strong no (-0.68): DOWNTREND · scanner -2.5 (downtrend, volume_spike, near_support)",
+   "target": "TCS",
+   "data": {
+    "stance": -0.681,
+    "weight": 1.2,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 60,
+   "round": 2,
+   "sender": "technical",
+   "to": "chief",
+   "kind": "vote",
+   "text": "strong no (-0.61): DOWNTREND · scanner -2 (downtrend)",
+   "target": "SBIN",
+   "data": {
+    "stance": -0.613,
+    "weight": 1.2,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 61,
+   "round": 2,
+   "sender": "technical",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.11): SIDEWAYS · scanner +0 (nr7_squeeze, inside_bar, near_resistance)",
+   "target": "TATAMOTORS",
+   "data": {
+    "stance": 0.113,
+    "weight": 1.2,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 62,
+   "round": 2,
+   "sender": "technical",
+   "to": "chief",
+   "kind": "vote",
+   "text": "strong yes (+0.53): SIDEWAYS · scanner +3 (supertrend_buy, macd_bull, inside_bar)",
+   "target": "BHARTIARTL",
+   "data": {
+    "stance": 0.525,
+    "weight": 1.2,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 63,
+   "round": 2,
+   "sender": "momentum",
+   "to": "sector",
+   "kind": "ask",
+   "text": "sector (HDFCBANK)?",
+   "target": "HDFCBANK",
+   "data": {
+    "topic": "sector"
+   }
+  },
+  {
+   "seq": 64,
+   "round": 2,
+   "sender": "sector",
+   "to": "momentum",
+   "kind": "reply",
+   "text": "HDFCBANK → Bank: Leading",
+   "target": "HDFCBANK",
+   "data": {
+    "topic": "sector",
+    "payload": {
+     "sector": "Bank",
+     "quadrant": "Leading"
+    }
+   }
+  },
+  {
+   "seq": 65,
+   "round": 2,
+   "sender": "momentum",
+   "to": "chief",
+   "kind": "vote",
+   "text": "strong yes (+0.80): momentum rank 1/8 · RS Leading · sector Bank bhi Leading (double confirm)",
+   "target": "HDFCBANK",
+   "data": {
+    "stance": 0.8,
+    "weight": 1.0,
+    "horizon": "long-term"
+   }
+  },
+  {
+   "seq": 66,
+   "round": 2,
+   "sender": "momentum",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.31): momentum rank 2/8 · RS Weakening",
+   "target": "RELIANCE",
+   "data": {
+    "stance": 0.307,
+    "weight": 1.0,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 67,
+   "round": 2,
+   "sender": "momentum",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.01): momentum rank 3/8 · RS Lagging",
+   "target": "BHARTIARTL",
+   "data": {
+    "stance": 0.014,
+    "weight": 1.0,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 68,
+   "round": 2,
+   "sender": "momentum",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (-0.13): momentum rank 4/8 · RS Lagging",
+   "target": "INFY",
+   "data": {
+    "stance": -0.129,
+    "weight": 1.0,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 69,
+   "round": 2,
+   "sender": "momentum",
+   "to": "sector",
+   "kind": "ask",
+   "text": "sector (TATAMOTORS)?",
+   "target": "TATAMOTORS",
+   "data": {
+    "topic": "sector"
+   }
+  },
+  {
+   "seq": 70,
+   "round": 2,
+   "sender": "sector",
+   "to": "momentum",
+   "kind": "reply",
+   "text": "TATAMOTORS → Auto: Improving",
+   "target": "TATAMOTORS",
+   "data": {
+    "topic": "sector",
+    "payload": {
+     "sector": "Auto",
+     "quadrant": "Improving"
+    }
+   }
+  },
+  {
+   "seq": 71,
+   "round": 2,
+   "sender": "momentum",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.23): momentum rank 5/8 · RS Leading · sector Auto bhi Improving (double confirm)",
+   "target": "TATAMOTORS",
+   "data": {
+    "stance": 0.229,
+    "weight": 1.0,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 72,
+   "round": 2,
+   "sender": "momentum",
+   "to": "sector",
+   "kind": "ask",
+   "text": "sector (SBIN)?",
+   "target": "SBIN",
+   "data": {
+    "topic": "sector"
+   }
+  },
+  {
+   "seq": 73,
+   "round": 2,
+   "sender": "sector",
+   "to": "momentum",
+   "kind": "reply",
+   "text": "SBIN → PSU Bank: Leading",
+   "target": "SBIN",
+   "data": {
+    "topic": "sector",
+    "payload": {
+     "sector": "PSU Bank",
+     "quadrant": "Leading"
+    }
+   }
+  },
+  {
+   "seq": 74,
+   "round": 2,
+   "sender": "momentum",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (-0.01): momentum rank 6/8 · RS Improving · sector PSU Bank bhi Leading (double confirm)",
+   "target": "SBIN",
+   "data": {
+    "stance": -0.014,
+    "weight": 1.0,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 75,
+   "round": 2,
+   "sender": "momentum",
+   "to": "sector",
+   "kind": "ask",
+   "text": "sector (TCS)?",
+   "target": "TCS",
+   "data": {
+    "topic": "sector"
+   }
+  },
+  {
+   "seq": 76,
+   "round": 2,
+   "sender": "sector",
+   "to": "momentum",
+   "kind": "reply",
+   "text": "TCS → IT: Lagging",
+   "target": "TCS",
+   "data": {
+    "topic": "sector",
+    "payload": {
+     "sector": "IT",
+     "quadrant": "Lagging"
+    }
+   }
+  },
+  {
+   "seq": 77,
+   "round": 2,
+   "sender": "momentum",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.26): momentum rank 7/8 · RS Improving",
+   "target": "TCS",
+   "data": {
+    "stance": -0.257,
+    "weight": 1.0,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 78,
+   "round": 2,
+   "sender": "momentum",
+   "to": "chief",
+   "kind": "vote",
+   "text": "strong no (-0.70): momentum rank 8/8 · RS Lagging",
+   "target": "ICICIBANK",
+   "data": {
+    "stance": -0.7,
+    "weight": 1.0,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 79,
+   "round": 2,
+   "sender": "buzz",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.30): RVOL 2.8× (HIGH) bikwali ke saath -4.5%",
+   "target": "ICICIBANK",
+   "data": {
+    "stance": -0.3,
+    "weight": 0.6,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 80,
+   "round": 2,
+   "sender": "buzz",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.30): RVOL 3.8× (EXTREME) bikwali ke saath -3.2%",
+   "target": "TCS",
+   "data": {
+    "stance": -0.3,
+    "weight": 0.6,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 81,
+   "round": 2,
+   "sender": "buzz",
+   "to": "skeptic",
+   "kind": "finding",
+   "text": "TCS pe crowd bahut zyada — late entry ka khatra",
+   "target": "TCS",
+   "data": {}
+  },
+  {
+   "seq": 82,
+   "round": 2,
+   "sender": "quant",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.18): best: ema_cross ROBUST · OOS +0.61R/trade · 3 trades · hold ≤10 din",
+   "target": "RELIANCE",
+   "data": {
+    "stance": 0.18,
+    "weight": 0.8,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 83,
+   "round": 2,
+   "sender": "quant",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.18): best: supertrend ROBUST · OOS +1.10R/trade · 5 trades · hold ≤10 din",
+   "target": "HDFCBANK",
+   "data": {
+    "stance": 0.18,
+    "weight": 0.8,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 84,
+   "round": 2,
+   "sender": "quant",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.05): best: breakout FRAGILE · OOS +0.51R/trade · 6 trades · hold ≤20 din",
+   "target": "ICICIBANK",
+   "data": {
+    "stance": 0.048,
+    "weight": 0.8,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 85,
+   "round": 2,
+   "sender": "quant",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.05): best: breakout FRAGILE · OOS +0.32R/trade · 9 trades · hold ≤20 din",
+   "target": "INFY",
+   "data": {
+    "stance": 0.048,
+    "weight": 0.8,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 86,
+   "round": 2,
+   "sender": "quant",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.18): best: breakout ROBUST · OOS +0.50R/trade · 6 trades · hold ≤50 din",
+   "target": "TCS",
+   "data": {
+    "stance": 0.18,
+    "weight": 0.8,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 87,
+   "round": 2,
+   "sender": "quant",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): best: supertrend UNPROVEN · OOS +0.32R/trade · 7 trades · hold ≤20 din",
+   "target": "SBIN",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.8,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 88,
+   "round": 2,
+   "sender": "quant",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.18): best: ema_cross ROBUST · OOS +0.76R/trade · 3 trades · hold ≤20 din",
+   "target": "TATAMOTORS",
+   "data": {
+    "stance": 0.18,
+    "weight": 0.8,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 89,
+   "round": 2,
+   "sender": "quant",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.18): best: supertrend ROBUST · OOS +0.40R/trade · 5 trades · hold ≤20 din",
+   "target": "BHARTIARTL",
+   "data": {
+    "stance": 0.18,
+    "weight": 0.8,
+    "horizon": "positional"
+   }
+  },
+  {
+   "seq": 90,
+   "round": 2,
+   "sender": "ipo",
+   "to": "chief",
+   "kind": "vote",
+   "text": "strong yes (+0.77): score 78/100 · GMP से est. listing gain +20.7%; GMP trend ↑ बढ़ रहा (40 → 62)",
+   "target": "sample-green-energy",
+   "data": {
+    "stance": 0.767,
+    "weight": 1.3,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 91,
+   "round": 2,
+   "sender": "ipo",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.43): score 42/100 · GMP से est. listing gain +3.3%; QIB सिर्फ 0.4x — institutions कमज़ोर; GMP trend ↓ गिर रहा (35 → 18)",
+   "target": "sample-fintech",
+   "data": {
+    "stance": -0.433,
+    "weight": 1.3,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 92,
+   "round": 2,
+   "sender": "ipo",
+   "to": "chief",
+   "kind": "vote",
+   "text": "strong yes (+0.87): score 81/100 · GMP से est. listing gain +31.2%; GMP trend ↑ बढ़ रहा (22 → 30); SME IPO — कम liquidity, ज़्यादा risk",
+   "target": "sample-precision-sme",
+   "data": {
+    "stance": 0.867,
+    "weight": 1.3,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 93,
+   "round": 2,
+   "sender": "ipo",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.17): score 50/100 · GMP से est. listing gain +0.0%",
+   "target": "sample-healthcare",
+   "data": {
+    "stance": -0.167,
+    "weight": 1.3,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 94,
+   "round": 2,
+   "sender": "listing",
+   "to": "regime",
+   "kind": "ask",
+   "text": "regime?",
+   "target": null,
+   "data": {
+    "topic": "regime"
+   }
+  },
+  {
+   "seq": 95,
+   "round": 2,
+   "sender": "regime",
+   "to": "listing",
+   "kind": "reply",
+   "text": "MIXED / CHOPPY · ^NSEI STRONG DOWNTREND · bias selective · size normal",
+   "target": null,
+   "data": {
+    "topic": "regime",
+    "payload": {
+     "verdict": "MIXED / CHOPPY",
+     "bias": "selective",
+     "position_size": "normal",
+     "preferred_setups": [
+      "orb with tight risk",
+      "rsi_reversal at levels",
+      "half size"
+     ],
+     "notes": [
+      "Index नीचे पर breadth ठीक — selling narrow है"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 96,
+   "round": 2,
+   "sender": "listing",
+   "to": "flows",
+   "kind": "ask",
+   "text": "flows?",
+   "target": null,
+   "data": {
+    "topic": "flows"
+   }
+  },
+  {
+   "seq": 97,
+   "round": 2,
+   "sender": "flows",
+   "to": "listing",
+   "kind": "reply",
+   "text": "FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": null,
+   "data": {
+    "topic": "flows",
+    "payload": {
+     "fii_5d": -1127.73,
+     "dii_5d": 3979.49
+    }
+   }
+  },
+  {
+   "seq": 98,
+   "round": 2,
+   "sender": "listing",
+   "to": "sector",
+   "kind": "ask",
+   "text": "sector (sample-green-energy)?",
+   "target": "sample-green-energy",
+   "data": {
+    "topic": "sector"
+   }
+  },
+  {
+   "seq": 99,
+   "round": 2,
+   "sender": "sector",
+   "to": "listing",
+   "kind": "reply",
+   "text": "sample-green-energy → Energy: Weakening",
+   "target": "sample-green-energy",
+   "data": {
+    "topic": "sector",
+    "payload": {
+     "sector": "Energy",
+     "quadrant": "Weakening"
+    }
+   }
+  },
+  {
+   "seq": 100,
+   "round": 2,
+   "sender": "listing",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.15): est. gain +20.7% · QIB 3.1x · sector Energy Weakening · market MIXED / CHOPPY · flows: FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "sample-green-energy",
+   "data": {
+    "stance": 0.15,
+    "weight": 1.0,
+    "horizon": "listing-day"
+   }
+  },
+  {
+   "seq": 101,
+   "round": 2,
+   "sender": "listing",
+   "to": "sector",
+   "kind": "ask",
+   "text": "sector (sample-fintech)?",
+   "target": "sample-fintech",
+   "data": {
+    "topic": "sector"
+   }
+  },
+  {
+   "seq": 102,
+   "round": 2,
+   "sender": "sector",
+   "to": "listing",
+   "kind": "reply",
+   "text": "sample-fintech → Fin Service: Weakening",
+   "target": "sample-fintech",
+   "data": {
+    "topic": "sector",
+    "payload": {
+     "sector": "Fin Service",
+     "quadrant": "Weakening"
+    }
+   }
+  },
+  {
+   "seq": 103,
+   "round": 2,
+   "sender": "listing",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (-0.10): est. gain +3.3% · QIB 0.4x · sector Fin Service Weakening · market MIXED / CHOPPY · flows: FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "sample-fintech",
+   "data": {
+    "stance": -0.1,
+    "weight": 1.0,
+    "horizon": "listing-day"
+   }
+  },
+  {
+   "seq": 104,
+   "round": 2,
+   "sender": "listing",
+   "to": "sector",
+   "kind": "ask",
+   "text": "sector (sample-precision-sme)?",
+   "target": "sample-precision-sme",
+   "data": {
+    "topic": "sector"
+   }
+  },
+  {
+   "seq": 105,
+   "round": 2,
+   "sender": "sector",
+   "to": "listing",
+   "kind": "reply",
+   "text": "sample-precision-sme → sector pata nahi",
+   "target": "sample-precision-sme",
+   "data": {
+    "topic": "sector",
+    "payload": {
+     "sector": null,
+     "quadrant": null
+    }
+   }
+  },
+  {
+   "seq": 106,
+   "round": 2,
+   "sender": "listing",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.05): est. gain +31.2% · subscription nahi · sector ? · market MIXED / CHOPPY · flows: FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "sample-precision-sme",
+   "data": {
+    "stance": 0.05,
+    "weight": 1.0,
+    "horizon": "listing-day"
+   }
+  },
+  {
+   "seq": 107,
+   "round": 2,
+   "sender": "listing",
+   "to": "sector",
+   "kind": "ask",
+   "text": "sector (sample-healthcare)?",
+   "target": "sample-healthcare",
+   "data": {
+    "topic": "sector"
+   }
+  },
+  {
+   "seq": 108,
+   "round": 2,
+   "sender": "sector",
+   "to": "listing",
+   "kind": "reply",
+   "text": "sample-healthcare → Pharma: Weakening",
+   "target": "sample-healthcare",
+   "data": {
+    "topic": "sector",
+    "payload": {
+     "sector": "Pharma",
+     "quadrant": "Weakening"
+    }
+   }
+  },
+  {
+   "seq": 109,
+   "round": 2,
+   "sender": "listing",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.35): est. gain +0.0% · subscription nahi · sector Pharma Weakening · market MIXED / CHOPPY · flows: FII बेच रहे, DII पूरा absorb कर रहे",
+   "target": "sample-healthcare",
+   "data": {
+    "stance": -0.35,
+    "weight": 1.0,
+    "horizon": "listing-day"
+   }
+  },
+  {
+   "seq": 110,
+   "round": 3,
+   "sender": "chief",
+   "to": "odds",
+   "kind": "ask",
+   "text": "plan (HDFCBANK)?",
+   "target": "HDFCBANK",
+   "data": {
+    "topic": "plan"
+   }
+  },
+  {
+   "seq": 111,
+   "round": 3,
+   "sender": "odds",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.30): FAVOURABLE: target-pehle 45% vs stop 55% (R:R 2.0 pe breakeven 33%) · exp +0.35R",
+   "target": "HDFCBANK",
+   "data": {
+    "stance": 0.3,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 112,
+   "round": 3,
+   "sender": "odds",
+   "to": "chief",
+   "kind": "reply",
+   "text": "entry 2737.49 · stop 2691.73 · target 2829.02 · R:R 2.0 · target-pehle 45% · FAVOURABLE",
+   "target": "HDFCBANK",
+   "data": {
+    "topic": "plan",
+    "payload": {
+     "entry": 2737.49,
+     "stop": 2691.73,
+     "target": 2829.02,
+     "t1": 2778.52,
+     "rr": 2.0,
+     "p_target": 0.451,
+     "p_stop": 0.548,
+     "expected_r": 0.354,
+     "verdict": "FAVOURABLE",
+     "decision": "GO (paper)",
+     "days_to_target": 3.0
+    }
+   }
+  },
+  {
+   "seq": 113,
+   "round": 3,
+   "sender": "chief",
+   "to": "odds",
+   "kind": "ask",
+   "text": "plan (RELIANCE)?",
+   "target": "RELIANCE",
+   "data": {
+    "topic": "plan"
+   }
+  },
+  {
+   "seq": 114,
+   "round": 3,
+   "sender": "odds",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): MARGINAL: target-pehle 36% vs stop 63% (R:R 2.0 pe breakeven 33%) · exp +0.09R",
+   "target": "RELIANCE",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 115,
+   "round": 3,
+   "sender": "odds",
+   "to": "chief",
+   "kind": "reply",
+   "text": "entry 1956.19 · stop 1896.15 · target 2076.27 · R:R 2.0 · target-pehle 36% · MARGINAL",
+   "target": "RELIANCE",
+   "data": {
+    "topic": "plan",
+    "payload": {
+     "entry": 1956.19,
+     "stop": 1896.15,
+     "target": 2076.27,
+     "t1": 1990.57,
+     "rr": 2.0,
+     "p_target": 0.36,
+     "p_stop": 0.632,
+     "expected_r": 0.091,
+     "verdict": "MARGINAL",
+     "decision": "GO (paper)",
+     "days_to_target": 4.0
+    }
+   }
+  },
+  {
+   "seq": 116,
+   "round": 3,
+   "sender": "chief",
+   "to": "odds",
+   "kind": "ask",
+   "text": "plan (TATAMOTORS)?",
+   "target": "TATAMOTORS",
+   "data": {
+    "topic": "plan"
+   }
+  },
+  {
+   "seq": 117,
+   "round": 3,
+   "sender": "odds",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (+0.00): MARGINAL: target-pehle 28% vs stop 54% (R:R 2.0 pe breakeven 33%) · exp +0.11R",
+   "target": "TATAMOTORS",
+   "data": {
+    "stance": 0.0,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 118,
+   "round": 3,
+   "sender": "odds",
+   "to": "chief",
+   "kind": "reply",
+   "text": "entry 1023.19 · stop 982.29 · target 1104.99 · R:R 2.0 · target-pehle 28% · MARGINAL",
+   "target": "TATAMOTORS",
+   "data": {
+    "topic": "plan",
+    "payload": {
+     "entry": 1023.19,
+     "stop": 982.29,
+     "target": 1104.99,
+     "t1": 1033.38,
+     "rr": 2.0,
+     "p_target": 0.281,
+     "p_stop": 0.543,
+     "expected_r": 0.113,
+     "verdict": "MARGINAL",
+     "decision": "WAIT",
+     "days_to_target": 10.0
+    }
+   }
+  },
+  {
+   "seq": 119,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "technical",
+   "kind": "challenge",
+   "text": "Resistance ke bilkul neeche — breakout confirm hone do",
+   "target": "RELIANCE",
+   "data": {
+    "severe": false
+   }
+  },
+  {
+   "seq": 120,
+   "round": 3,
+   "sender": "technical",
+   "to": "skeptic",
+   "kind": "reply",
+   "text": "Noted, par setup ab bhi valid hai",
+   "target": "RELIANCE",
+   "data": {}
+  },
+  {
+   "seq": 121,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (-0.08): Resistance ke bilkul neeche — breakout confirm hone do",
+   "target": "RELIANCE",
+   "data": {
+    "stance": -0.08,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 122,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "technical",
+   "kind": "challenge",
+   "text": "Resistance ke bilkul neeche — breakout confirm hone do",
+   "target": "HDFCBANK",
+   "data": {
+    "severe": false
+   }
+  },
+  {
+   "seq": 123,
+   "round": 3,
+   "sender": "technical",
+   "to": "skeptic",
+   "kind": "reply",
+   "text": "Noted, par setup ab bhi valid hai",
+   "target": "HDFCBANK",
+   "data": {}
+  },
+  {
+   "seq": 124,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "chief",
+   "kind": "vote",
+   "text": "neutral (-0.08): Resistance ke bilkul neeche — breakout confirm hone do",
+   "target": "HDFCBANK",
+   "data": {
+    "stance": -0.08,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 125,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "technical",
+   "kind": "challenge",
+   "text": "Resistance ke bilkul neeche — breakout confirm hone do",
+   "target": "TATAMOTORS",
+   "data": {
+    "severe": false
+   }
+  },
+  {
+   "seq": 126,
+   "round": 3,
+   "sender": "technical",
+   "to": "skeptic",
+   "kind": "reply",
+   "text": "Noted, par setup ab bhi valid hai",
+   "target": "TATAMOTORS",
+   "data": {}
+  },
+  {
+   "seq": 127,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "momentum",
+   "kind": "challenge",
+   "text": "EMA200 ke neeche — long-term hold mat bolo",
+   "target": "TATAMOTORS",
+   "data": {
+    "severe": false
+   }
+  },
+  {
+   "seq": 128,
+   "round": 3,
+   "sender": "momentum",
+   "to": "skeptic",
+   "kind": "reply",
+   "text": "Noted, par setup ab bhi valid hai",
+   "target": "TATAMOTORS",
+   "data": {}
+  },
+  {
+   "seq": 129,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.16): Resistance ke bilkul neeche — breakout confirm hone do | EMA200 ke neeche — long-term hold mat bolo",
+   "target": "TATAMOTORS",
+   "data": {
+    "stance": -0.16,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 130,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "ipo",
+   "kind": "challenge",
+   "text": "QIB sirf 3.1x — institutions convinced nahi",
+   "target": "sample-green-energy",
+   "data": {
+    "severe": true
+   }
+  },
+  {
+   "seq": 131,
+   "round": 3,
+   "sender": "ipo",
+   "to": "skeptic",
+   "kind": "concede",
+   "text": "Sahi baat — meri conviction kam karo",
+   "target": "sample-green-energy",
+   "data": {}
+  },
+  {
+   "seq": 132,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "research",
+   "kind": "challenge",
+   "text": "RHP/fundamentals check nahi hue — sirf listing gain ke liye socho",
+   "target": "sample-green-energy",
+   "data": {
+    "severe": false
+   }
+  },
+  {
+   "seq": 133,
+   "round": 3,
+   "sender": "research",
+   "to": "skeptic",
+   "kind": "reply",
+   "text": "Sahi — abhi research nahi hui, note aane tak isse plus mat gino",
+   "target": "sample-green-energy",
+   "data": {}
+  },
+  {
+   "seq": 134,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.28): QIB sirf 3.1x — institutions convinced nahi | RHP/fundamentals check nahi hue — sirf listing gain ke liye socho",
+   "target": "sample-green-energy",
+   "data": {
+    "stance": -0.28,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 135,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "ipo",
+   "kind": "challenge",
+   "text": "SME IPO — liquidity kam, GMP aasani se manipulate hota hai",
+   "target": "sample-precision-sme",
+   "data": {
+    "severe": true
+   }
+  },
+  {
+   "seq": 136,
+   "round": 3,
+   "sender": "ipo",
+   "to": "skeptic",
+   "kind": "concede",
+   "text": "Sahi baat — meri conviction kam karo",
+   "target": "sample-precision-sme",
+   "data": {}
+  },
+  {
+   "seq": 137,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "ipo",
+   "kind": "challenge",
+   "text": "Subscription data nahi — sirf GMP pe bharosa risky",
+   "target": "sample-precision-sme",
+   "data": {
+    "severe": false
+   }
+  },
+  {
+   "seq": 138,
+   "round": 3,
+   "sender": "ipo",
+   "to": "skeptic",
+   "kind": "reply",
+   "text": "Noted, par setup ab bhi valid hai",
+   "target": "sample-precision-sme",
+   "data": {}
+  },
+  {
+   "seq": 139,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "research",
+   "kind": "challenge",
+   "text": "RHP/fundamentals check nahi hue — sirf listing gain ke liye socho",
+   "target": "sample-precision-sme",
+   "data": {
+    "severe": false
+   }
+  },
+  {
+   "seq": 140,
+   "round": 3,
+   "sender": "research",
+   "to": "skeptic",
+   "kind": "reply",
+   "text": "Sahi — abhi research nahi hui, note aane tak isse plus mat gino",
+   "target": "sample-precision-sme",
+   "data": {}
+  },
+  {
+   "seq": 141,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.36): SME IPO — liquidity kam, GMP aasani se manipulate hota hai | Subscription data nahi — sirf GMP pe bharosa risky | RHP/fundamentals check nahi hue — sirf listing gain ke liye socho",
+   "target": "sample-precision-sme",
+   "data": {
+    "stance": -0.36,
+    "weight": 1.0,
+    "horizon": null
+   }
+  },
+  {
+   "seq": 142,
+   "round": 3,
+   "sender": "skeptic",
+   "to": "*",
+   "kind": "finding",
+   "text": "5 positive picks pe sawal uthaye",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 143,
+   "round": 4,
+   "sender": "risk",
+   "to": "regime",
+   "kind": "ask",
+   "text": "regime?",
+   "target": null,
+   "data": {
+    "topic": "regime"
+   }
+  },
+  {
+   "seq": 144,
+   "round": 4,
+   "sender": "regime",
+   "to": "risk",
+   "kind": "reply",
+   "text": "MIXED / CHOPPY · ^NSEI STRONG DOWNTREND · bias selective · size normal",
+   "target": null,
+   "data": {
+    "topic": "regime",
+    "payload": {
+     "verdict": "MIXED / CHOPPY",
+     "bias": "selective",
+     "position_size": "normal",
+     "preferred_setups": [
+      "orb with tight risk",
+      "rsi_reversal at levels",
+      "half size"
+     ],
+     "notes": [
+      "Index नीचे पर breadth ठीक — selling narrow है"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 145,
+   "round": 4,
+   "sender": "risk",
+   "to": "coach",
+   "kind": "ask",
+   "text": "size?",
+   "target": null,
+   "data": {
+    "topic": "size"
+   }
+  },
+  {
+   "seq": 146,
+   "round": 4,
+   "sender": "coach",
+   "to": "risk",
+   "kind": "reply",
+   "text": "size multiplier 1.0",
+   "target": null,
+   "data": {
+    "topic": "size",
+    "payload": {
+     "mult": 1.0
+    }
+   }
+  },
+  {
+   "seq": 147,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "WATCH — RELIANCE: Positional: 3–8 weeks · entry 1956.19 / stop 1896.15 / target 2076.27",
+   "target": "RELIANCE",
+   "data": {
+    "action": "WATCH",
+    "conviction": 0.176
+   }
+  },
+  {
+   "seq": 148,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "BUY — HDFCBANK: Swing: 3–10 trading days · entry 2737.49 / stop 2691.73 / target 2829.02",
+   "target": "HDFCBANK",
+   "data": {
+    "action": "BUY",
+    "conviction": 0.315
+   }
+  },
+  {
+   "seq": 149,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "WAIT — ICICIBANK: Positional: 3–8 weeks",
+   "target": "ICICIBANK",
+   "data": {
+    "action": "WAIT",
+    "conviction": -0.231
+   }
+  },
+  {
+   "seq": 150,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "WAIT — INFY: Positional: 3–8 weeks",
+   "target": "INFY",
+   "data": {
+    "action": "WAIT",
+    "conviction": -0.097
+   }
+  },
+  {
+   "seq": 151,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "WAIT — TCS: Positional: 3–8 weeks",
+   "target": "TCS",
+   "data": {
+    "action": "WAIT",
+    "conviction": -0.23
+   }
+  },
+  {
+   "seq": 152,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "WAIT — SBIN: Swing: 3–10 trading days",
+   "target": "SBIN",
+   "data": {
+    "action": "WAIT",
+    "conviction": -0.07
+   }
+  },
+  {
+   "seq": 153,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "WAIT — TATAMOTORS: Positional: 3–8 weeks",
+   "target": "TATAMOTORS",
+   "data": {
+    "action": "WAIT",
+    "conviction": 0.07
+   }
+  },
+  {
+   "seq": 154,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "WAIT — BHARTIARTL: Swing: 3–10 trading days",
+   "target": "BHARTIARTL",
+   "data": {
+    "action": "WAIT",
+    "conviction": 0.084
+   }
+  },
+  {
+   "seq": 155,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "APPLY (small) — Sample Green Energy Ltd: est. +20.7% · Listing day (allotment → listing, ~1 week)",
+   "target": "sample-green-energy",
+   "data": {
+    "action": "APPLY (small)",
+    "conviction": 0.138
+   }
+  },
+  {
+   "seq": 156,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "SKIP — Sample Fintech Services Ltd: est. +3.3% · Listing day (allotment → listing, ~1 week)",
+   "target": "sample-fintech",
+   "data": {
+    "action": "SKIP",
+    "conviction": -0.163
+   }
+  },
+  {
+   "seq": 157,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "WATCH — Sample Precision Tools (SME): est. +31.2% · Listing day (allotment → listing, ~1 week)",
+   "target": "sample-precision-sme",
+   "data": {
+    "action": "WATCH",
+    "conviction": 0.173
+   }
+  },
+  {
+   "seq": 158,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "SKIP — Sample Healthcare Ltd: est. +0.0% · Listing day (allotment → listing, ~1 week)",
+   "target": "sample-healthcare",
+   "data": {
+    "action": "SKIP",
+    "conviction": -0.142
+   }
+  },
+  {
+   "seq": 159,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "finding",
+   "text": "Market MIXED / CHOPPY (^NSEI STRONG DOWNTREND) → Selective: sirf best setups, aadha-normal size.",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 160,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "finding",
+   "text": "IPO: APPLY (small) Sample Green Energy Ltd (Listing day (allotment → listing, ~1 week)).",
+   "target": null,
+   "data": {}
+  },
+  {
+   "seq": 161,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "finding",
+   "text": "Shares (paper): BUY HDFCBANK – Swing: 3–10 trading days.",
+   "target": null,
+   "data": {}
+  }
+ ],
+ "errors": [],
+ "scorecard": null
+}

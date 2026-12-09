@@ -1,0 +1,13 @@
+# 👤 Trader Profile
+
+> `/trader-brain` चलाएँ — Claude आपसे सवाल पूछकर यह file भर देगा। पैसे की exact details (capital) यहाँ नहीं, `config.local.json` में जाती हैं।
+
+- **Market:** NSE/BSE (India) — US stocks optional
+- **Experience:** _beginner / intermediate / advanced_
+- **Style:** _intraday / BTST / swing / options buying / IPO listing gains_
+- **Screen time:** _जैसे 9:15–11:00 और 2:30–3:15_
+- **Favourite setups:** _जैसे ORB, VWAP pullback, CPR breakout_
+- **Instruments avoided:** _जैसे options selling, penny stocks_
+- **Known weaknesses:** _जैसे FOMO entry, stop-loss हटाना, overtrading_
+- **Goal (3 months):** _जैसे 60 paper trades, expectancy > 0.2R_
+- **Language:** Hindi + English (Hinglish) में जवाब

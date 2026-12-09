@@ -1,0 +1,17 @@
+# /etc/systemd/system/tradebrain-autopilot.service  (no Docker: plain Python 3.10+)
+[Unit]
+Description=TradeBrain autopilot (agents → suggest/paper/live)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=tradebrain
+WorkingDirectory=/opt/tradebrain
+EnvironmentFile=/opt/tradebrain/deploy/tradebrain.env
+Environment=TZ=Asia/Kolkata PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m tradebrain autopilot run
+Restart=always
+RestartSec=20
+
+[Install]
+WantedBy=multi-user.target
