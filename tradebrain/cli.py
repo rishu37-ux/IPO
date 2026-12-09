@@ -19,14 +19,24 @@ def _out(args, obj, text: str):
         print(text)
 
 
+def _source(args, cfg: dict) -> str:
+    if getattr(args, "demo", False):
+        return "demo"
+    if getattr(args, "csv", None):
+        return f"csv:{args.csv}"
+    src = getattr(args, "source", None) or cfg.get("data_source", "yahoo")
+    return "auto" if src == "yahoo" else src
+
+
 def _series(args, symbol: str, cfg: dict):
-    source = "demo" if args.demo else f"csv:{args.csv}" if args.csv else "auto"
+    source = _source(args, cfg)
     interval = args.interval or cfg["default_interval"]
     range_ = args.range or (cfg["default_range"] if interval not in ("1d", "1wk") else "1y")
     try:
         return data.get_series(symbol, interval, range_, source, cfg["market"])
     except data.DataError as exc:
-        sys.exit(f"✕ {exc}\n  Live data नहीं मिला। Offline practice के लिए --demo, या अपनी file के लिए --csv PATH दें।")
+        sys.exit(f"✕ {exc}\n  Live data नहीं मिला। Offline practice के लिए --demo, अपनी file के लिए --csv PATH, "
+                 "या broker data के लिए --source kite|upstox दें।")
 
 
 def _data_args(p):
@@ -34,6 +44,7 @@ def _data_args(p):
     p.add_argument("--range", help="1d 5d 1mo 6mo 1y …")
     p.add_argument("--demo", action="store_true", help="synthetic offline data")
     p.add_argument("--csv", help="OHLCV CSV file instead of live data")
+    p.add_argument("--source", choices=["yahoo", "kite", "upstox"], help="live data provider (default: brain data_source)")
     p.add_argument("--json", action="store_true")
 
 
@@ -128,18 +139,41 @@ def cmd_charges(args, cfg):
     _out(args, c, "  ".join(f"{k}: {v:,.2f}" for k, v in c.items()))
 
 
+def _live_prices(args, cfg, symbols) -> dict:
+    """LTP from the broker if configured, else the last candle close."""
+    src = _source(args, cfg)
+    if src in ("kite", "upstox"):
+        from . import broker
+
+        try:
+            return broker.ltp(src, symbols)
+        except data.DataError as exc:
+            print(f"⚠ broker LTP failed: {exc}", file=sys.stderr)
+    out = {}
+    for s in symbols:
+        try:
+            out[s] = data.get_series(s, "5m" if src != "demo" else "1d", "1d" if src != "demo" else "6mo", src, cfg["market"]).last.c
+        except data.DataError as exc:
+            print(f"⚠ {s}: {exc}", file=sys.stderr)
+    return out
+
+
 def cmd_paper(args, cfg):
+    prices = dict(_kv_prices(args.prices))
+    if args.live and args.action in ("status", "check"):
+        open_syms = [p["symbol"] for p in paper.load(cfg)["positions"]]
+        prices = {**_live_prices(args, cfg, open_syms), **prices}
     if args.action == "open":
         res = paper.open_trade(cfg, args.symbol, args.side, args.qty, args.entry, args.stop, args.target, args.setup or "", args.note or "")
     elif args.action == "close":
         res = paper.close_trade(cfg, args.symbol, args.price, args.reason or "manual")
     elif args.action == "check":
-        res = paper.check_exits(cfg, dict(_kv_prices(args.prices)))
+        res = paper.check_exits(cfg, prices)
     elif args.action == "reset":
         paper.reset(cfg)
         res = {"ok": True, "msg": "paper ledger reset"}
     else:
-        res = paper.status(cfg, dict(_kv_prices(args.prices)))
+        res = paper.status(cfg, prices)
     _out(args, res, json.dumps(res, indent=2, ensure_ascii=False, default=str))
 
 
@@ -300,8 +334,7 @@ def cmd_market(args, cfg):
 
 def _series_soft(args, symbol, cfg):
     """Like _series but raises instead of exiting (one bad sector shouldn't kill the report)."""
-    source = "demo" if args.demo else f"csv:{args.csv}" if args.csv else "auto"
-    return data.get_series(symbol, args.interval, args.range, source, cfg["market"])
+    return data.get_series(symbol, args.interval, args.range, _source(args, cfg), cfg["market"])
 
 
 def cmd_trend(args, cfg):
@@ -467,6 +500,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--setup")
     p.add_argument("--note")
     p.add_argument("--prices", nargs="*", help="SYMBOL=price pairs for status/check")
+    p.add_argument("--live", action="store_true", help="mark open positions at live prices (broker LTP or last candle)")
+    p.add_argument("--source", choices=["yahoo", "kite", "upstox"])
+    p.add_argument("--demo", action="store_true")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_paper)
 

@@ -11,5 +11,17 @@
   "default_interval": "5m",
   "default_range": "5d",
   "charges": "india_intraday",
-  "watchlist": ["RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "TCS", "SBIN", "TATAMOTORS", "BHARTIARTL", "NIFTY", "BANKNIFTY"]
+  "watchlist": [
+    "RELIANCE",
+    "HDFCBANK",
+    "ICICIBANK",
+    "INFY",
+    "TCS",
+    "SBIN",
+    "TATAMOTORS",
+    "BHARTIARTL",
+    "NIFTY",
+    "BANKNIFTY"
+  ],
+  "data_source": "yahoo"
 }

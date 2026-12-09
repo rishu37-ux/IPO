@@ -139,3 +139,88 @@ def test_brief_cli(tmp_path):
 
 def test_demo_aliases_match():
     assert data.get_series("NIFTY", "1d", source="demo").closes == data.get_series("^NSEI", "1d", source="demo").closes
+
+
+# ---------- 3. broker adapters ----------
+
+from tradebrain import broker  # noqa: E402
+
+
+def test_parse_ts_formats():
+    a = broker.parse_ts("2026-12-04T09:15:00+0530")
+    b = broker.parse_ts("2026-12-04T09:15:00+05:30")
+    from datetime import datetime, timezone
+    assert a == b == int(datetime(2026, 12, 4, 3, 45, tzinfo=timezone.utc).timestamp())  # 09:15 IST
+
+
+def test_date_chunks_cover_range():
+    from datetime import datetime, timedelta
+    start = datetime(2026, 1, 1)
+    chunks = list(broker.date_chunks(start, start + timedelta(days=250), 100))
+    assert len(chunks) == 3 and chunks[0][0] == start and chunks[-1][1] == start + timedelta(days=250)
+
+
+def test_kite_series_and_resolve(monkeypatch):
+    monkeypatch.setenv("KITE_API_KEY", "k")
+    monkeypatch.setenv("KITE_ACCESS_TOKEN", "t")
+    instruments = [{"instrument_token": "408065", "tradingsymbol": "INFY", "exchange": "NSE"},
+                   {"instrument_token": "256265", "tradingsymbol": "NIFTY 50", "exchange": "NSE"}]
+    monkeypatch.setattr(broker, "kite_instruments", lambda exch="NSE": instruments)
+    calls = []
+
+    def fake_get(url, headers, timeout=20, raw=False):
+        calls.append((url, headers))
+        return {"status": "success", "data": {"candles": [
+            ["2026-12-03T00:00:00+0530", 1500, 1510, 1490, 1505, 1000],
+            ["2026-12-04T00:00:00+0530", 1505, 1520, 1500, 1515, 1200]]}}
+
+    monkeypatch.setattr(broker, "_get", fake_get)
+    s = broker.kite_series("INFY", "1d", "6mo")
+    assert s.source == "kite" and [c.c for c in s.candles] == [1505, 1515]  # chunks de-duplicated
+    assert "/instruments/historical/408065/day" in calls[0][0] and calls[0][1]["Authorization"] == "token k:t"
+    assert broker.kite_resolve("NIFTY", instruments)[2] == 256265
+    with pytest.raises(data.DataError):
+        broker.kite_resolve("NOPE", instruments)
+
+
+def test_kite_checksum():
+    import hashlib
+    assert broker.kite_checksum("a", "b", "c") == hashlib.sha256(b"abc").hexdigest()
+
+
+def test_upstox_series_newest_first(monkeypatch):
+    monkeypatch.setenv("UPSTOX_ACCESS_TOKEN", "x")
+    inst = [{"segment": "NSE_EQ", "trading_symbol": "INFY", "instrument_type": "EQ", "instrument_key": "NSE_EQ|INE009A01021"}]
+    monkeypatch.setattr(broker, "upstox_instruments", lambda exch="NSE": inst)
+    urls = []
+
+    def fake_get(url, headers, timeout=20, raw=False):
+        urls.append(url)
+        if "/intraday/" in url:
+            return {"status": "success", "data": {"candles": [["2026-12-04T09:20:00+05:30", 3, 4, 2, 3.5, 10, 0]]}}
+        return {"status": "success", "data": {"candles": [["2026-12-03T09:20:00+05:30", 2, 3, 1, 2.5, 10, 0],
+                                                           ["2026-12-03T09:15:00+05:30", 1, 2, 0.5, 1.5, 10, 0]]}}
+
+    monkeypatch.setattr(broker, "_get", fake_get)
+    s = broker.upstox_series("INFY", "5m", "5d")
+    assert [c.c for c in s.candles] == [1.5, 2.5, 3.5]  # sorted oldest → newest, intraday appended
+    assert "NSE_EQ%7CINE009A01021/minutes/5/" in urls[0] and urls[0].startswith("https://api.upstox.com/v3/historical-candle/")
+    assert broker.upstox_resolve("BANKNIFTY") == "NSE_INDEX|Nifty Bank"
+
+
+def test_upstox_ltp_mapping(monkeypatch):
+    monkeypatch.setenv("UPSTOX_ACCESS_TOKEN", "x")
+    monkeypatch.setattr(broker, "upstox_resolve", lambda s, instruments=None: {"INFY": "NSE_EQ|INE009A01021"}[s.upper()])
+    monkeypatch.setattr(broker, "_get", lambda url, headers, timeout=20, raw=False: {
+        "data": {"NSE_EQ:INFY": {"last_price": 1523.4, "instrument_token": "NSE_EQ|INE009A01021"}}})
+    assert broker.upstox_ltp(["INFY"]) == {"INFY": 1523.4}
+
+
+def test_broker_missing_credentials(monkeypatch):
+    monkeypatch.delenv("KITE_API_KEY", raising=False)
+    with pytest.raises(data.DataError, match="KITE_API_KEY"):
+        broker.kite_headers()
+
+
+def test_broker_status_cli(tmp_path):
+    assert "Kite" in _cli(tmp_path, "broker", "status")

@@ -194,7 +194,7 @@ def demo_series(symbol: str, interval: str = "1d", bars: int = 250, start_price:
 
 
 def get_series(symbol: str, interval: str = "1d", range_: str = "6mo", source: str = "auto", market: str = "IN") -> Series:
-    """source: 'auto'/'yahoo' (live), 'demo' (synthetic), or 'csv:<path>'."""
+    """source: 'auto'/'yahoo' (live), 'kite'/'upstox' (broker API), 'demo' (synthetic), or 'csv:<path>'."""
     if source == "demo":
         # Aliases (NIFTY ↔ ^NSEI) must give the same synthetic series.
         seed_sym = INDEX_ALIASES.get(symbol.strip().upper(), symbol.strip().upper())
@@ -203,4 +203,8 @@ def get_series(symbol: str, interval: str = "1d", range_: str = "6mo", source: s
         return s
     if source.startswith("csv:"):
         return load_csv(source[4:], symbol.upper(), interval)
+    if source in ("kite", "upstox"):
+        from . import broker
+
+        return broker.series(source, symbol, interval, range_)
     return fetch_yahoo(normalize_symbol(symbol, market), interval, range_)

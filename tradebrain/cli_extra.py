@@ -20,7 +20,7 @@ def _get_series_fn(args, cfg):
 
     def get(symbol, interval):
         a = type("A", (), {})()
-        a.demo, a.csv, a.interval = args.demo, None, interval
+        a.demo, a.csv, a.interval = getattr(args, "demo", False), None, interval
         a.range = "5d" if interval not in ("1d", "1wk") else "6mo"
         a.source = getattr(args, "source", None)
         return cli._series_soft(a, symbol, cfg)
@@ -98,7 +98,49 @@ def cmd_brief(args, cfg):
     _cli()._out(args, b, text)
 
 
+# ---------------- broker ----------------
+
+def cmd_broker(args, cfg):
+    from . import broker
+
+    cli = _cli()
+    try:
+        if args.action == "status":
+            st = broker.status()
+            st["data_source"] = cfg.get("data_source", "yahoo")
+            text = (f"data_source (brain): {st['data_source']}\n"
+                    f"Kite:   api_key {'✓' if st['kite']['api_key'] else '✕'} · access_token {'✓' if st['kite']['access_token'] else '✕'}\n"
+                    f"Upstox: access_token {'✓' if st['upstox']['access_token'] else '✕'}\n"
+                    "Switch: python -m tradebrain brain set data_source kite|upstox|yahoo")
+            res = st
+        elif args.action == "ltp":
+            res = broker.ltp(args.broker, args.symbols or cfg.get("watchlist", []))
+            text = "\n".join(f"{k:<14}{v:>12,.2f}" for k, v in res.items())
+        elif args.action == "login-url":
+            res = {"url": broker.kite_login_url() if args.broker == "kite" else broker.upstox_login_url()}
+            text = f"इस link पर login करें:\n{res['url']}\nफिर redirect URL से {'request_token' if args.broker == 'kite' else 'code'} copy करके `broker token` चलाएँ।"
+        else:  # token
+            if not args.code:
+                sys.exit("--code दें (Kite: request_token, Upstox: code)")
+            tok = broker.kite_create_token(args.code) if args.broker == "kite" else broker.upstox_create_token(args.code)
+            var = "KITE_ACCESS_TOKEN" if args.broker == "kite" else "UPSTOX_ACCESS_TOKEN"
+            res = {"env": var}
+            text = (f"✓ Token बन गया। अपने terminal में set करें (repo में कभी commit न करें):\nexport {var}={tok}\n"
+                    "Token रोज़ expire होता है — हर सुबह दोबारा बनाएँ।")
+    except data.DataError as exc:
+        sys.exit(f"✕ {exc}")
+    cli._out(args, res, text)
+
+
 def register(sub, data_args):
+    p = sub.add_parser("broker", help="Zerodha Kite / Upstox market data: status, LTP, login, token")
+    p.add_argument("action", choices=["status", "ltp", "login-url", "token"])
+    p.add_argument("symbols", nargs="*")
+    p.add_argument("--broker", choices=["kite", "upstox"], default="kite")
+    p.add_argument("--code", help="Kite request_token or Upstox auth code")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_broker)
+
     p = sub.add_parser("brief", help="daily pre-market brief (market, levels, setups, buzz, flows, IPOs, lesson)")
     p.add_argument("--html")
     p.add_argument("--md")
