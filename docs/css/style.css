@@ -183,7 +183,8 @@ input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accen
   main { padding: 12px; }
   .sub { display: none; }
   .filters { width: 100%; }
-  .filters input { flex: 1; }
+  .filters input { flex: 1 1 100%; min-width: 0; }
+  .filters select { flex: 1 1 0; min-width: 0; }
 }
 
 a { color: var(--accent); }
@@ -202,7 +203,9 @@ a { color: var(--accent); }
 .panel h2 .muted { font-weight: 400; font-size: 0.8rem; }
 .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; }
 .grid-2 > .panel { margin-bottom: 0; } .grid-2 { margin-bottom: 14px; }
-.table-wrap.flat { box-shadow: none; margin-top: 10px; }
+.table-wrap.plain { box-shadow: none; margin-top: 10px; }
+.panel .ipo-table th, .panel .ipo-table td { padding: 8px 8px; }
+.panel .ipo-table td { white-space: normal; }
 .hbar { display: grid; grid-template-columns: 110px 1fr 48px; gap: 10px; align-items: center; margin: 8px 0; font-size: 0.9rem; }
 .hbar .track { height: 10px; background: var(--surface-2); border-radius: 5px; overflow: hidden; }
 .hbar .track div { height: 100%; }
