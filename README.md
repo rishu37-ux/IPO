@@ -31,9 +31,10 @@ TRADE PLAN   ✓ SETUP   ✓ NEWS   ✓ ENTRY   ✓ TARGET   ✓ STOP   ✓ SIZE
 | 16 | `/trader-trends` | **Market trends**: index trend + regime (risk-on/off), breadth, **sector rotation (RRG)**, relative strength, momentum ranking |
 | 17 | `/trader-buzz` | **Search trends**: Google Trends spikes & hype phase, rising/breakout queries, unusual-volume attention, buzz-vs-price read |
 | 18 | `/trader-alerts` | **Alerts**: price, % move, RSI, breakout, RVOL, IPO GMP → **Telegram / email** |
-| 19 | `/trader-broker` | **Zerodha Kite / Upstox** data: accurate NSE candles + live LTP (read-only, no orders) |
+| 19 | `/trader-broker` | **Zerodha Kite / Upstox** data: accurate NSE candles + live LTP |
 | 20 | `/trader-flows` | **FII/DII flows** (streaks, mood) + **delivery %** from NSE bhavcopy (accumulation/distribution) |
 | 21 | `/trader-agents` | **🤖 Agents council**: 15 agents peer-to-peer bahas karke batate hain kaunsa IPO / share, **kitne time ke liye** (listing-day / swing / positional / long-term), kitne lots/shares, exit plan, review calendar |
+| 22 | `/trader-autopilot` | **☁️ Autopilot (cloud server)**: agents ka plan roz Telegram pe → `suggest` / `paper` (live prices) / `live` (Kite/Upstox orders, broker-side stop-loss, sirf rule-1 gates pass hone par). Guide: [`deploy/README.md`](deploy/README.md) |
 
 ### 🧠 Brain kya hai?
 `brain/` folder Claude की memory है: आपके **hard rules**, **profile**, **playbook (setups)**, **market knowledge** और **lessons**।
@@ -122,6 +123,16 @@ Keys kabhi bhi file me commit **na** karein. Terminal me `export` karein ya GitH
 
 Broker connect hone ke baad `python -m tradebrain brain set data_source kite` (ya `upstox`)।
 
+### ☁️ Autopilot: server pe 24×7
+```bash
+python -m tradebrain autopilot mode suggest|paper|live [--broker kite|upstox]
+python -m tradebrain autopilot run            # loop: 09:20 agents → entries → broker-side stop → exits → EOD
+python -m tradebrain autopilot status|gates   # kya chal raha hai, live kyun band hai
+python -m tradebrain autopilot kill|flatten|resume [--running]
+python -m tradebrain serve                    # roz ka broker login callback + /status + /kill
+```
+Live orders sirf tab: brain `mode` live + 30 paper trades with positive expectancy (rule 1) + `TRADEBRAIN_LIVE_CONFIRM=YES` + aaj ka broker token. Static IP (SEBI, 1 Apr 2026 se), Docker/systemd/HTTPS setup: [`deploy/README.md`](deploy/README.md). Live order code asli account pe test nahi hua hai: pehle `autopilot test-order SYMBOL --yes`.
+
 ### ⏰ Daily auto-brief (GitHub Actions)
 `.github/workflows/daily-brief.yml` har weekday 08:45 IST pe FII/DII fetch, brief bana ke Telegram/email pe bhejta hai, aur website ka data (`docs/brief/`, `docs/data/market.json`) update karke commit karta hai।
 Enable: repo → Actions → workflows enable karein → upar wale Telegram/SMTP secrets daalein → "Run workflow" se test karein।
@@ -149,13 +160,15 @@ Repo public है। Personal settings `brain/config.local.json` में औ�
 
 ## Project layout
 ```
-.claude/skills/     21 trader skills (SKILL.md)
+.claude/skills/     22 trader skills (SKILL.md)
 .claude/agents/     Claude subagents: research-scout, ipo-gmp-updater
 brain/              rules, profile, playbook, market knowledge, lessons, config
 tradebrain/         Python engine (stdlib only): data, indicators, levels, scanner, plan,
                     timemachine, risk, paper, journal, backtest (+optimizer), options, ipo, report,
                     trends, searchtrends, alerts, notify, brief, broker, optionchain, flows, publish, cli,
-                    agents/ (core, roster, council)
+                    agents/ (core, roster, council), execution (paper/Kite/Upstox orders),
+                    autopilot (server loop), server (login callback + control)
+deploy/             Dockerfile, compose, Caddy (HTTPS), systemd units, env example, cloud guide
 .github/workflows/  tests + daily-brief automation
 docs/               website: IPO GMP tracker, market dashboard, agents council, daily brief (GitHub Pages)
 tests/              pytest suite

@@ -1,11 +1,11 @@
 ---
 name: trader-broker
-description: Connect Zerodha Kite Connect or Upstox for accurate NSE/BSE market data (historical candles and live LTP). Covers the daily login and access-token flow, choosing the data source, and marking paper positions at live prices. Read-only, no order placement. Use for 'Zerodha connect', 'Kite API', 'Upstox', 'live data', 'broker se data', 'access token'.
+description: Connect Zerodha Kite Connect or Upstox for accurate NSE/BSE market data (historical candles and live LTP). Covers the daily login and access-token flow, choosing the data source, and marking paper positions at live prices. Data is read-only here; order placement lives in /trader-autopilot. Use for 'Zerodha connect', 'Kite API', 'Upstox', 'live data', 'broker se data', 'access token'.
 ---
 
 # /trader-broker — Broker Data (Kite / Upstox)
 
-Yahoo data can lag or have gaps. Broker APIs give exchange-accurate candles and live prices. **Read-only**: this toolkit never places orders (paper first, rule 1).
+Yahoo data can lag or have gaps. Broker APIs give exchange-accurate candles and live prices. **Read-only** for data. Real orders only through `/trader-autopilot` live mode, behind the rule-1 gates.
 
 ## 🧠 Brain first
 1. Read `brain/rules.md`, `brain/profile.md` and `brain/lessons.md`. Run `python -m tradebrain brain show` for the numbers (capital, risk %, R:R, mode).

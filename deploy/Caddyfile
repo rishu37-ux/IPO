@@ -1,0 +1,4 @@
+# Replace with your domain (an A record pointing at the server's static IP).
+trade.example.com {
+	reverse_proxy serve:8080
+}

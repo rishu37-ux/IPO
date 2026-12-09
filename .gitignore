@@ -11,3 +11,7 @@ __pycache__/
 
 # Broker instrument dumps / data caches
 .cache/
+
+# Server secrets (deploy)
+deploy/tradebrain.env
+.env

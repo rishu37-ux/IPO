@@ -31,6 +31,7 @@ Talk to the user in **Hinglish** (Hindi + English) unless they write in another 
 | "search trends", "trending stocks", "hype", "Google Trends", "buzz" | `/trader-buzz` |
 | "alert lagao", "jab X cross kare batana", "Telegram pe bhejo" | `/trader-alerts` |
 | "Zerodha/Kite connect", "Upstox", "live data", "access token" | `/trader-broker` |
+| "auto trade", "server pe chalao", "khud buy/sell kare", "autopilot", "cloud", "kill switch" | `/trader-autopilot` |
 | "FII DII", "institutional flows", "delivery %", "smart money" | `/trader-flows` |
 | "review", "aaj kaisa gaya" | `/trader-review` |
 | "setup", "profile", "capital change" | `/trader-brain` |
@@ -61,6 +62,8 @@ python -m tradebrain flows show|fetch|add|demo [--fii X --dii Y]         # FII/D
 python -m tradebrain delivery show|top|fetch|import [SYMBOLS]            # delivery % from NSE bhavcopy
 python -m tradebrain publish [--demo]                                    # docs/data/market.json for the website
 python -m tradebrain agents run|publish|graph|explain T|note T|scorecard [--demo] [--verbose]   # 15-agent council
+python -m tradebrain autopilot run|once|status|gates|mode M|kill|flatten|resume|test-order SYM   # suggest/paper/live loop
+python -m tradebrain serve [--host --port]                               # broker login callback + /status + /kill
 python -m tradebrain brain show|check|set KEY VALUE
 ```
 Claude subagents in `.claude/agents/` (`research-scout`, `ipo-gmp-updater`) feed web research into the council via `agents note` / `docs/data/ipos.json`.
@@ -78,4 +81,5 @@ Personal numbers live in `brain/config.local.json` and `journal/`, which are git
 - Tests: `python -m pytest -q` (pure stdlib engine; pytest only for tests).
 - Website: `docs/` (GitHub Pages): IPO GMP tracker (`index.html`, data `docs/data/ipos.json`, also read by `tradebrain/ipo.py`), market dashboard (`market.html`, data `docs/data/market.json` from `publish`), agents council (`agents.html`, data `docs/data/agents.json` from `agents publish`, sanitized: no qty/₹ risk) and daily brief (`docs/brief/`).
 - Agents: `tradebrain/agents/` — `core.py` (bus, base class, relations, full mesh), `roster.py` (15 agents), `council.py` (rounds, decisions, summary, scorecard → `journal/agents_history.json`, research notes → `docs/data/research.json`).
+- Autopilot: `execution.py` (one order interface: PaperBroker/KiteBroker/UpstoxBroker, LIMIT/SL only), `autopilot.py` (`tick()` is pure; state `journal/autopilot.json`; live only when `live_gates()` is empty, otherwise paper), `server.py` (login callback checks `KITE_USER_ID`/`UPSTOX_USER_ID`). Deploy files and guide in `deploy/`. Never weaken the live gates or add MARKET orders/automated password-TOTP login.
 - Automation: `.github/workflows/daily-brief.yml` (weekdays 08:45 IST: flows fetch → brief --send → publish → agents publish → commit) and `tests.yml`.

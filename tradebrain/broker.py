@@ -3,8 +3,10 @@
 Credentials are read from environment variables only:
   Kite:   KITE_API_KEY, KITE_ACCESS_TOKEN   (KITE_API_SECRET only to create a token)
   Upstox: UPSTOX_ACCESS_TOKEN               (UPSTOX_API_KEY, UPSTOX_API_SECRET, UPSTOX_REDIRECT_URI to create one)
-Access tokens expire daily (both brokers); regenerate each morning.
-No order placement here, on purpose: this toolkit is paper-first.
+Access tokens expire daily (both brokers); regenerate each morning. On a server the login callback
+(`python -m tradebrain serve`) stores the day's token in journal/tokens.json (git-ignored, mode 600),
+which is used when the environment variable is not set.
+Order placement lives in execution.py (paper-first, live only behind explicit gates).
 """
 
 from __future__ import annotations
@@ -21,7 +23,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from .config import ROOT
+from .config import JOURNAL, ROOT
 from .data import Candle, DataError, Series
 
 CACHE = ROOT / ".cache"
@@ -117,8 +119,46 @@ def _cached(name: str, fetch, max_age_h: float = 12) -> bytes:
     return body
 
 
+TOKEN_FILE = JOURNAL / "tokens.json"
+TOKEN_VARS = {"KITE_ACCESS_TOKEN": "kite", "UPSTOX_ACCESS_TOKEN": "upstox"}
+
+
+def _ist_today() -> str:
+    return datetime.now(IST).strftime("%Y-%m-%d")
+
+
+def stored_tokens() -> dict:
+    try:
+        return json.loads(TOKEN_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def save_token(provider: str, token: str) -> None:
+    """Keep today's access token on the server (never in the repo: journal/ is git-ignored)."""
+    toks = stored_tokens()
+    toks[provider] = {"token": token, "date": _ist_today(), "saved_at": datetime.now(IST).isoformat(timespec="seconds")}
+    TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
+    TOKEN_FILE.write_text(json.dumps(toks, indent=1), encoding="utf-8")
+    try:
+        os.chmod(TOKEN_FILE, 0o600)
+    except OSError:
+        pass
+
+
+def secret(name: str) -> str | None:
+    """Env var first; access tokens fall back to the token saved by the login callback (Kite tokens die at 6 AM IST)."""
+    if os.environ.get(name):
+        return os.environ[name]
+    if name in TOKEN_VARS:
+        t = stored_tokens().get(TOKEN_VARS[name])
+        if t and (t.get("date") == _ist_today() or datetime.now(IST).hour < 6 and t.get("token")):
+            return t["token"]
+    return None
+
+
 def _need(*names):
-    missing = [n for n in names if not os.environ.get(n)]
+    missing = [n for n in names if not secret(n)]
     if missing:
         raise DataError(f"set environment variable(s): {', '.join(missing)}")
 
@@ -127,7 +167,7 @@ def _need(*names):
 
 def kite_headers() -> dict:
     _need("KITE_API_KEY", "KITE_ACCESS_TOKEN")
-    return {"X-Kite-Version": "3", "Authorization": f"token {os.environ['KITE_API_KEY']}:{os.environ['KITE_ACCESS_TOKEN']}"}
+    return {"X-Kite-Version": "3", "Authorization": f"token {secret('KITE_API_KEY')}:{secret('KITE_ACCESS_TOKEN')}"}
 
 
 def kite_instruments(exchange: str = "NSE") -> list[dict]:
@@ -188,9 +228,9 @@ def kite_checksum(api_key: str, request_token: str, api_secret: str) -> str:
 
 def kite_create_token(request_token: str) -> str:
     _need("KITE_API_KEY", "KITE_API_SECRET")
-    key, secret = os.environ["KITE_API_KEY"], os.environ["KITE_API_SECRET"]
+    key, api_secret = os.environ["KITE_API_KEY"], os.environ["KITE_API_SECRET"]
     payload = _post(f"{KITE_BASE}/session/token", {"api_key": key, "request_token": request_token,
-                                                     "checksum": kite_checksum(key, request_token, secret)},
+                                                     "checksum": kite_checksum(key, request_token, api_secret)},
                     {"X-Kite-Version": "3"})
     return payload["data"]["access_token"]
 
@@ -199,7 +239,7 @@ def kite_create_token(request_token: str) -> str:
 
 def upstox_headers() -> dict:
     _need("UPSTOX_ACCESS_TOKEN")
-    return {"Accept": "application/json", "Authorization": f"Bearer {os.environ['UPSTOX_ACCESS_TOKEN']}"}
+    return {"Accept": "application/json", "Authorization": f"Bearer {secret('UPSTOX_ACCESS_TOKEN')}"}
 
 
 def upstox_instruments(exchange: str = "NSE") -> list[dict]:
@@ -292,8 +332,8 @@ def ltp(provider: str, symbols: list[str]) -> dict[str, float]:
 
 def status() -> dict:
     return {
-        "kite": {"api_key": bool(os.environ.get("KITE_API_KEY")), "access_token": bool(os.environ.get("KITE_ACCESS_TOKEN")),
+        "kite": {"api_key": bool(os.environ.get("KITE_API_KEY")), "access_token": bool(secret("KITE_ACCESS_TOKEN")),
                  "api_secret": bool(os.environ.get("KITE_API_SECRET"))},
-        "upstox": {"access_token": bool(os.environ.get("UPSTOX_ACCESS_TOKEN")), "api_key": bool(os.environ.get("UPSTOX_API_KEY")),
+        "upstox": {"access_token": bool(secret("UPSTOX_ACCESS_TOKEN")), "api_key": bool(os.environ.get("UPSTOX_API_KEY")),
                    "api_secret": bool(os.environ.get("UPSTOX_API_SECRET")), "redirect_uri": bool(os.environ.get("UPSTOX_REDIRECT_URI"))},
     }

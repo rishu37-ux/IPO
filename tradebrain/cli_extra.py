@@ -6,7 +6,7 @@ import json
 import sys
 import time
 
-from . import alerts, brief, data, notify
+from . import alerts, brief, config, data, notify
 
 
 def _cli():
@@ -311,7 +311,100 @@ def cmd_agents(args, cfg):
     cli._out(args, res, agents.to_text(res, cfg, verbose=args.verbose))
 
 
+# ---------------- autopilot / server ----------------
+
+def cmd_autopilot(args, cfg):
+    from . import autopilot as ap
+    from . import execution as ex
+
+    cli = _cli()
+    a = args.action
+    if a == "mode":
+        if args.value not in ("suggest", "paper", "live"):
+            sys.exit("autopilot mode suggest|paper|live [--broker kite|upstox]")
+        upd = dict(cfg.get("autopilot") or {}, mode=args.value)
+        if args.broker:
+            upd["broker"] = args.broker
+        path = config.save_local({"autopilot": upd})
+        extra = ""
+        if args.value == "live":
+            extra = ("\nLive tabhi chalega jab sab gates pass hon — `autopilot gates` dekho. Brain `mode` bhi live karna padega"
+                     " (rule 1: 30+ paper trades, positive expectancy) aur server pe TRADEBRAIN_LIVE_CONFIRM=YES.")
+        return cli._out(args, {"saved": str(path), "autopilot": upd}, f"✓ autopilot.mode = {args.value} → {path}{extra}")
+    state = ap.load_state(cfg)
+    if a == "status":
+        return cli._out(args, {"state": {k: state[k] for k in ("killed", "halted", "positions", "realized_today")},
+                               "paper_record": ap.paper_record(state, cfg), "gates": ap.live_gates(cfg, state)}, ap.status_text(state, cfg))
+    if a == "gates":
+        s = ap.settings(cfg)
+        brk = ex.make(s["broker"]) if s["broker"] in ("kite", "upstox") else None
+        why = ap.live_gates(cfg, state, brk)
+        return cli._out(args, {"live_allowed": not why, "blocked_by": why},
+                        "✓ Live trading allowed" if not why else "Live abhi band:\n" + "\n".join("  • " + w for w in why))
+    if a in ("kill", "resume", "flatten"):
+        if args.running:
+            ap.queue_command(a)
+            return cli._out(args, {"queued": a}, f"queued: {a} (chal rahe loop me agle tick pe)")
+        msg = ap.command(state, cfg, a)
+        ap.save_state(state)
+        return cli._out(args, {"ok": True}, msg)
+    if a == "test-order":
+        s = ap.settings(cfg)
+        syms = [x for x in [args.value, *args.symbols] if x]
+        if s["broker"] not in ("kite", "upstox") or not syms:
+            sys.exit("autopilot test-order SYMBOL --yes   (autopilot.broker kite|upstox hona chahiye)")
+        if not args.yes:
+            sys.exit("Ye ASLI broker pe 1 share ka LIMIT BUY lagayega (LTP se 5% neeche, fill nahi hoga) aur turant cancel karega."
+                     " Pakka? --yes lagao.")
+        brk = ex.make(s["broker"])
+        sym = syms[0].upper()
+        try:
+            px = brk.ltp([sym])[sym]
+            limit = ex.round_tick(px * 0.95)
+            oid = brk.place(sym, "BUY", 1, "LIMIT", limit, product="CNC", tag="tb-test")
+            st1 = brk.order(oid)
+            brk.cancel(oid)
+            st2 = brk.order(oid)
+        except (data.DataError, KeyError) as exc:
+            sys.exit(f"✕ test order fail: {exc}\n  (static IP registered hai? token aaj ka hai? `broker status`)")
+        return cli._out(args, {"order_id": oid, "placed": st1, "after_cancel": st2},
+                        f"✓ {s['broker']}: order {oid} @ {limit} → {st1['status']} → cancel → {st2['status']}\n"
+                        "Kite/Upstox app me order book check karo. API order path kaam kar raha hai.")
+    if a in ("run", "once"):
+        source = cli._source(args, cfg)
+        if source == "auto":
+            source = "yahoo"
+        ap.run_loop(cfg, interval=args.interval, once=a == "once", source=source, dry_notify=args.dry_run)
+        return None
+    sys.exit(f"unknown action {a}")
+
+
+def cmd_serve(args, cfg):
+    from . import server
+
+    server.serve(args.host, args.port)
+
+
 def register(sub, data_args):
+    p = sub.add_parser("autopilot", help="agents → suggest / paper / live trading loop for a server (Kite/Upstox)")
+    p.add_argument("action", choices=["run", "once", "status", "gates", "mode", "kill", "resume", "flatten", "test-order"])
+    p.add_argument("value", nargs="?", help="mode: suggest | paper | live")
+    p.add_argument("symbols", nargs="*", help="test-order: SYMBOL")
+    p.add_argument("--broker", choices=["kite", "upstox"])
+    p.add_argument("--interval", type=int, default=60, help="seconds between ticks in market hours")
+    p.add_argument("--dry-run", action="store_true", help="Telegram/email mat bhejo, sirf console")
+    p.add_argument("--running", action="store_true", help="kill/resume/flatten: chal rahe loop ko queue se bhejo")
+    p.add_argument("--yes", action="store_true")
+    p.add_argument("--demo", action="store_true")
+    p.add_argument("--source", choices=["yahoo", "kite", "upstox"])
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_autopilot)
+
+    p = sub.add_parser("serve", help="control server: broker login callback, /status, /kill (put HTTPS in front)")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8080)
+    p.set_defaults(fn=cmd_serve)
+
     p = sub.add_parser("agents", help="15-agent council: IPO + share calls with holding period, debate log, relations")
     p.add_argument("action", nargs="?", default="run", choices=["run", "publish", "graph", "explain", "note", "notes", "scorecard"])
     p.add_argument("target", nargs="?", help="explain/note: symbol ya IPO id/naam")

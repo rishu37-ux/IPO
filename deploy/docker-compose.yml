@@ -1,0 +1,27 @@
+# docker compose -f deploy/docker-compose.yml up -d --build   (run from the repo root)
+services:
+  autopilot:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    command: ["python", "-m", "tradebrain", "autopilot", "run"]
+    env_file: tradebrain.env
+    volumes:
+      - ../journal:/app/journal
+      - ../brain/config.local.json:/app/brain/config.local.json
+    restart: unless-stopped
+  serve:
+    build: { context: .., dockerfile: deploy/Dockerfile }
+    command: ["python", "-m", "tradebrain", "serve", "--host", "0.0.0.0", "--port", "8080"]
+    env_file: tradebrain.env
+    volumes:
+      - ../journal:/app/journal
+      - ../brain/config.local.json:/app/brain/config.local.json
+    restart: unless-stopped
+  caddy:  # HTTPS for the broker redirect URL (needs a domain pointing at this server)
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    restart: unless-stopped
+volumes:
+  caddy_data:

@@ -1,0 +1,14 @@
+# /etc/systemd/system/tradebrain-serve.service: login callback + /status (put Caddy/nginx HTTPS in front)
+[Unit]
+Description=TradeBrain control server
+After=network-online.target
+
+[Service]
+User=tradebrain
+WorkingDirectory=/opt/tradebrain
+EnvironmentFile=/opt/tradebrain/deploy/tradebrain.env
+ExecStart=/usr/bin/python3 -m tradebrain serve --host 127.0.0.1 --port 8080
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
