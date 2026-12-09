@@ -13,5 +13,20 @@ ExecStart=/usr/bin/python3 -m tradebrain autopilot run
 Restart=always
 RestartSec=20
 
+# hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+UMask=0077
+ReadWritePaths=/opt/tradebrain/journal /opt/tradebrain/brain -/opt/tradebrain/.cache
+TimeoutStopSec=90
+
 [Install]
 WantedBy=multi-user.target

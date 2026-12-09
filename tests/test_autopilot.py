@@ -380,13 +380,113 @@ def test_flatten_reaches_live_positions_while_gates_closed():
     assert not any(o["side"] == "BUY" for o in st["paper_orders"].values())   # and no new entries
 
 
-def test_server_key_non_ascii_is_403():
+def _serve(monkeypatch, tmp_path, key="k" * 20):
+    import threading
+    from http.server import ThreadingHTTPServer
+
     from tradebrain import server
 
-    h = server.Handler.__new__(server.Handler)
-    import os
-    os.environ["TRADEBRAIN_WEB_KEY"] = "k" * 20
+    monkeypatch.setenv("TRADEBRAIN_WEB_KEY", key)
+    monkeypatch.setattr(server, "LIMITER", server.RateLimiter(dict(server.LIMITS)))
+    monkeypatch.setattr(ap, "STATE", tmp_path / "autopilot.json")
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}"
+
+
+def _get(url, method="GET", headers=None):
+    import urllib.error
+    import urllib.request
+
+    req = urllib.request.Request(url, method=method, headers=headers or {}, data=b"" if method == "POST" else None)
     try:
-        assert h._authed({"key": ["é"]}) is False and h._authed({"key": ["k" * 20]}) is True
+        with urllib.request.urlopen(req, timeout=5) as r:
+            return r.status, dict(r.headers), r.read()
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers), e.read()
+
+
+def test_server_headers_health_and_bearer_auth(monkeypatch, tmp_path):
+    srv, base = _serve(monkeypatch, tmp_path)
+    try:
+        code, h, body = _get(base + "/health")
+        assert code == 200 and json.loads(body)["ok"] is True
+        assert h["X-Content-Type-Options"] == "nosniff" and h["X-Frame-Options"] == "DENY"
+        assert "default-src 'none'" in h["Content-Security-Policy"] and "Python" not in h.get("Server", "")
+        assert _get(base + "/status")[0] == 403
+        assert _get(base + "/status", headers={"Authorization": "Bearer " + "k" * 20})[0] == 200
+        assert _get(base + "/status?key=%C3%A9")[0] == 403                      # non-ASCII key: 403, not a crash
+        code, _, body = _get(base + "/kill", "POST", {"Authorization": "Bearer " + "k" * 20})
+        assert code == 200 and b"queued" in body
     finally:
-        del os.environ["TRADEBRAIN_WEB_KEY"]
+        srv.shutdown()
+
+
+def test_server_locks_out_key_guessing(monkeypatch, tmp_path):
+    srv, base = _serve(monkeypatch, tmp_path)
+    try:
+        for _ in range(10):
+            assert _get(base + "/status?key=wrong-guess-123456")[0] == 403
+        assert _get(base + "/status", headers={"Authorization": "Bearer " + "k" * 20})[0] == 403  # locked for a minute
+    finally:
+        srv.shutdown()
+
+
+def test_login_callback_hides_broker_errors(monkeypatch, tmp_path):
+    from tradebrain import server
+    from tradebrain.data import DataError
+
+    srv, base = _serve(monkeypatch, tmp_path)
+    monkeypatch.setattr(server, "accept_login", lambda p, c: (_ for _ in ()).throw(DataError("HTTP 403: secret-ish detail")))
+    try:
+        code, _, body = _get(base + "/kite/callback?request_token=abc&status=success")
+        assert code == 400 and b"secret-ish" not in body
+        for _ in range(12):
+            code, _, _ = _get(base + "/kite/callback?request_token=abc&status=success")
+        assert code == 429                                                       # broker token API can't be hammered
+    finally:
+        srv.shutdown()
+
+
+def test_rate_limiter_window():
+    from tradebrain.server import RateLimiter
+
+    rl = RateLimiter({"x": 2}, window=60)
+    assert rl.allow("x", 0) and rl.allow("x", 1) and not rl.allow("x", 2)
+    assert rl.allow("x", 61.5)
+
+
+def test_entry_intent_saved_before_order():
+    c, mkt = cfg(), Market({"AAA": 100.0})
+    st, deps, _ = make(c, mkt)
+    seen = []
+    deps.checkpoint = lambda: seen.append(list(st["attempted_today"]))
+    real_place = deps.broker.place
+
+    def place(*a, **k):
+        assert seen and "AAA" in seen[-1]                                         # intent on disk before the BUY
+        return real_place(*a, **k)
+
+    deps.broker.place = place
+    ap.tick(c, st, at("09:20"), deps)
+    ap.tick(c, st, at("09:31"), deps)
+    assert st["positions"] and len(seen) == 2
+
+
+def test_single_instance_lock(tmp_path):
+    with ap.SingleInstance(tmp_path / "a.lock"):
+        with pytest.raises(SystemExit):
+            with ap.SingleInstance(tmp_path / "a.lock"):
+                pass
+
+
+def test_research_note_validation(tmp_path):
+    from tradebrain.agents import council
+
+    path = tmp_path / "r.json"
+    n = council.add_note("HDFCBANK", "bullish", "  Q3 profit +18%\n YoY  ", "https://example.com/x", "results", path=path)
+    assert n["text"] == "Q3 profit +18% YoY"
+    with pytest.raises(ValueError):
+        council.add_note("HDFCBANK", "bullish", "x", "javascript:alert(1)", path=path)
+    with pytest.raises(ValueError):
+        council.add_note("HDFCBANK", "bullish", "x", None, "tip", path=path)

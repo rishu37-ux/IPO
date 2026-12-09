@@ -1,4 +1,14 @@
-# Replace with your domain (an A record pointing at the server's static IP).
+# Replace with your domain (an A record pointing at the server's static IP). Caddy gets and renews the TLS cert.
 trade.example.com {
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+	request_body {
+		max_size 16KB
+	}
 	reverse_proxy serve:8080
 }

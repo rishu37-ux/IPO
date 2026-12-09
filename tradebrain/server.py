@@ -3,8 +3,10 @@
   GET  /login                      links to the Kite / Upstox login pages
   GET  /kite/callback?request_token=…   (set as the Redirect URL in your Kite Connect app)
   GET  /upstox/callback?code=…          (set as the Redirect URI in your Upstox app)
-  GET  /status?key=WEB_KEY         autopilot status (JSON)
-  POST /kill?key=WEB_KEY · /resume?key=WEB_KEY · /flatten?key=WEB_KEY
+  GET  /health                     liveness + age of the autopilot's last tick (for uptime monitors)
+  GET  /status                     autopilot status (JSON)          ┐ need the web key: header
+  POST /kill · /resume · /flatten  queue a command for the loop     ┘ "Authorization: Bearer KEY"
+                                                                      (or ?key=KEY, kept for old links)
 
 Brokers need a human login every day (2FA); this does NOT automate the password/TOTP, it only
 catches the redirect after YOU log in on your phone, so the server gets the day's token.
@@ -19,12 +21,48 @@ import hmac
 import html
 import json
 import os
+import threading
+import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import autopilot, broker as bk, config
 from .data import DataError
 from .execution import _request
+
+
+SECURITY_HEADERS = {
+    "Cache-Control": "no-store",
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+}
+# Requests per minute, per bucket, for the whole server (one user: global limits are enough and work behind a proxy).
+LIMITS = {"callback": 10, "auth_fail": 10, "other": 120}
+
+
+class RateLimiter:
+    def __init__(self, limits: dict[str, int], window: float = 60.0):
+        self.limits, self.window, self.hits, self.lock = limits, window, {}, threading.Lock()
+
+    def allow(self, bucket: str, now: float | None = None) -> bool:
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            q = [t for t in self.hits.get(bucket, []) if now - t < self.window]
+            ok = len(q) < self.limits.get(bucket, 60)
+            if ok:
+                q.append(now)
+            self.hits[bucket] = q
+            return ok
+
+    def blocked(self, bucket: str, now: float | None = None) -> bool:
+        now = time.monotonic() if now is None else now
+        with self.lock:
+            return len([t for t in self.hits.get(bucket, []) if now - t < self.window]) >= self.limits.get(bucket, 60)
+
+
+LIMITER = RateLimiter(LIMITS)
 
 
 def _page(title: str, body: str) -> bytes:
@@ -56,6 +94,7 @@ def accept_login(provider: str, code: str) -> str:
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "tradebrain"
+    sys_version = ""  # don't advertise the Python version
 
     def log_message(self, fmt, *args):  # no tokens in logs
         print("[serve]", self.command, urllib.parse.urlparse(self.path).path, args[1] if len(args) > 1 else "", flush=True)
@@ -63,19 +102,49 @@ class Handler(BaseHTTPRequestHandler):
     def _send(self, code: int, body: bytes, ctype: str = "text/html; charset=utf-8"):
         self.send_response(code)
         self.send_header("Content-Type", ctype)
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("Referrer-Policy", "no-referrer")
+        for k, v in SECURITY_HEADERS.items():
+            self.send_header(k, v)
         self.end_headers()
         self.wfile.write(body)
 
     def _authed(self, q) -> bool:
+        """Web key from `Authorization: Bearer KEY` (preferred: stays out of URLs and logs) or ?key=KEY.
+        Repeated failures lock the key endpoints for a minute (brute-force guard)."""
         key = os.environ.get("TRADEBRAIN_WEB_KEY", "")
-        return len(key) >= 16 and hmac.compare_digest(key.encode(), (q.get("key") or [""])[0].encode())
+        if len(key) < 16 or LIMITER.blocked("auth_fail"):
+            return False
+        auth = self.headers.get("Authorization", "")
+        given = auth[7:].strip() if auth.lower().startswith("bearer ") else (q.get("key") or [""])[0]
+        if hmac.compare_digest(key.encode(), given.encode()):
+            return True
+        LIMITER.allow("auth_fail")
+        return False
 
     def do_GET(self):
+        try:
+            self._get()
+        except Exception as exc:  # never leak a traceback to the client
+            print("[serve] error:", type(exc).__name__, str(exc)[:200], flush=True)
+            self._send(500, _page("Error", "<p>Kuch galat hua — server log dekho.</p>"))
+
+    def do_POST(self):
+        try:
+            self._post()
+        except Exception as exc:
+            print("[serve] error:", type(exc).__name__, str(exc)[:200], flush=True)
+            self._send(500, b"error", "text/plain")
+
+    def _get(self):
         u = urllib.parse.urlparse(self.path)
         q = urllib.parse.parse_qs(u.query)
+        if not LIMITER.allow("other"):
+            return self._send(429, b"too many requests", "text/plain")
         try:
+            if u.path == "/health":
+                body = {"ok": True, "autopilot_last_tick_age_s": None}
+                if autopilot.STATE.exists():
+                    body["autopilot_last_tick_age_s"] = round(time.time() - autopilot.STATE.stat().st_mtime)
+                return self._send(200, json.dumps(body).encode(), "application/json")
             if u.path == "/login":
                 links = []
                 for name, fn in (("Zerodha Kite", bk.kite_login_url), ("Upstox", bk.upstox_login_url)):
@@ -89,7 +158,13 @@ class Handler(BaseHTTPRequestHandler):
                 code = (q.get("request_token") or q.get("code") or [""])[0]
                 if not code or (provider == "kite" and (q.get("status") or ["success"])[0] != "success"):
                     return self._send(400, _page("Login fail", "<p>Code nahi mila — dobara login karo.</p>"))
-                msg = accept_login(provider, code)
+                if not LIMITER.allow("callback"):  # each call hits the broker's token API
+                    return self._send(429, _page("Ruko", "<p>Bahut saare login try — ek minute baad.</p>"))
+                try:
+                    msg = accept_login(provider, code)
+                except DataError as exc:  # details stay in the server log, not on a page anyone can open
+                    print(f"[serve] {provider} login rejected: {str(exc)[:200]}", flush=True)
+                    return self._send(400, _page("Login fail", "<p>Login accept nahi hua — dobara try karo ya server log dekho.</p>"))
                 return self._send(200, _page("Login ✓", f"<p>{html.escape(msg)}</p>"))
             if u.path == "/status":
                 if not self._authed(q):
@@ -102,9 +177,11 @@ class Handler(BaseHTTPRequestHandler):
         except DataError as exc:
             return self._send(400, _page("Error", f"<p>{html.escape(str(exc))}</p>"))
 
-    def do_POST(self):
+    def _post(self):
         u = urllib.parse.urlparse(self.path)
         q = urllib.parse.parse_qs(u.query)
+        if not LIMITER.allow("other"):
+            return self._send(429, b"too many requests", "text/plain")
         if u.path not in ("/kill", "/resume", "/flatten"):
             return self._send(404, b"not found", "text/plain")
         if not self._authed(q):
@@ -113,6 +190,23 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(200, f"queued: {u.path.strip('/')} (agle tick pe, ~1 min)".encode(), "text/plain; charset=utf-8")
 
 
+def config_warnings() -> list[str]:
+    """Startup check of the server's environment (names only, never values)."""
+    w = []
+    if len(os.environ.get("TRADEBRAIN_WEB_KEY", "")) < 16:
+        w.append("TRADEBRAIN_WEB_KEY missing/short (<16): /status and /kill are disabled")
+    for b, need in (("kite", ("KITE_API_KEY", "KITE_API_SECRET", "KITE_USER_ID")),
+                    ("upstox", ("UPSTOX_API_KEY", "UPSTOX_API_SECRET", "UPSTOX_REDIRECT_URI", "UPSTOX_USER_ID"))):
+        have = [n for n in need if os.environ.get(n)]
+        if have and len(have) < len(need):
+            w.append(f"{b}: missing {', '.join(n for n in need if n not in have)} — login callback will fail")
+    return w
+
+
 def serve(host: str = "127.0.0.1", port: int = 8080) -> None:
     print(f"tradebrain serve on http://{host}:{port}  (put HTTPS in front for the broker redirect)", flush=True)
+    for w in config_warnings():
+        print("[serve] ⚠", w, flush=True)
+    if host not in ("127.0.0.1", "localhost", "::1"):
+        print("[serve] ⚠ listening beyond localhost: keep it behind the HTTPS proxy / firewall", flush=True)
     ThreadingHTTPServer((host, port), Handler).serve_forever()

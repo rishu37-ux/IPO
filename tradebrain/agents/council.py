@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .. import config, ipo as ipo_mod, journal, paper, trends
@@ -47,13 +47,24 @@ def load_notes(path: Path | None = None, today: str | None = None, max_age_days:
     return rows
 
 
+NOTE_TAGS = {"news", "results", "fundamentals", "governance", "gmp"}
+
+
 def add_note(target: str, sentiment: str, text: str, source: str | None = None, tag: str | None = None,
              path: Path | None = None, today: str | None = None) -> dict:
     if sentiment not in roster.ResearchAgent.SENT:
         raise ValueError(f"sentiment: {', '.join(roster.ResearchAgent.SENT)}")
+    # notes come from web research and end up on the public site: keep them short, plain and with a real link
+    target, text = str(target).strip()[:80], " ".join(str(text).split())[:400]
+    if not target or not text:
+        raise ValueError("target aur text dono chahiye")
+    if source and not str(source).lower().startswith(("https://", "http://")):
+        raise ValueError("--url http(s):// se shuru hona chahiye")
+    if tag and tag not in NOTE_TAGS:
+        raise ValueError(f"tag: {', '.join(sorted(NOTE_TAGS))}")
     p = Path(path or RESEARCH)
     doc = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"notes": []}
-    note = {"target": target, "sentiment": sentiment, "text": text.strip(), "source": source, "tag": tag,
+    note = {"target": target, "sentiment": sentiment, "text": text, "source": source, "tag": tag,
             "date": today or date.today().isoformat()}
     doc["notes"].append(note)
     doc["updatedAt"] = note["date"]
@@ -352,7 +363,7 @@ class Council:
         order = {"stock": {a: i for i, a in enumerate(STOCK_ACTIONS)}, "ipo": {a: i for i, a in enumerate(IPO_ACTIONS)}}
         decisions.sort(key=lambda d: (d["kind"] != "ipo", order[d["kind"]].get(d["action"], 9), -d["conviction"]))
         return {
-            "generatedAt": datetime.now().isoformat(timespec="minutes"),
+            "generatedAt": datetime.now(timezone(timedelta(hours=5, minutes=30))).isoformat(timespec="minutes"),
             "today": self.ctx.today,
             "demo": self.ctx.demo,
             "ipo_demo": self.ctx.ipo_demo,
