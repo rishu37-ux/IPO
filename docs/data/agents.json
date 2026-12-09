@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T07:36",
+ "generatedAt": "2026-12-09T07:38",
  "today": "2026-12-09",
  "demo": true,
  "ipo_demo": true,
@@ -3724,9 +3724,6 @@
      "expected_r": 0.354,
      "verdict": "FAVOURABLE",
      "decision": "GO (paper)",
-     "qty": 21,
-     "capital_used_pct": 57.49,
-     "max_loss": 1021.4,
      "days_to_target": 3.0
     }
    }
@@ -3778,9 +3775,6 @@
      "expected_r": 0.091,
      "verdict": "MARGINAL",
      "decision": "GO (paper)",
-     "qty": 16,
-     "capital_used_pct": 31.3,
-     "max_loss": 993.25,
      "days_to_target": 4.0
     }
    }
@@ -3832,9 +3826,6 @@
      "expected_r": 0.113,
      "verdict": "MARGINAL",
      "decision": "WAIT",
-     "qty": 24,
-     "capital_used_pct": 24.56,
-     "max_loss": 1006.99,
      "days_to_target": 10.0
     }
    }

@@ -398,15 +398,19 @@ def run(cfg: dict, get_series, symbols=None, today: str | None = None, ipo_path=
 PRIVATE_KEYS = {"qty", "max_loss", "capital_used_pct"}
 
 
+def _strip_private(o):
+    """Drop private keys at any depth (decisions, plans and message payloads alike)."""
+    if isinstance(o, dict):
+        return {k: _strip_private(v) for k, v in o.items() if k not in PRIVATE_KEYS}
+    if isinstance(o, list):
+        return [_strip_private(v) for v in o]
+    return o
+
+
 def sanitize(res: dict) -> dict:
     """Public copy for the website: no quantities or rupee risk derived from the private capital."""
-    out = json.loads(json.dumps(res, ensure_ascii=False, default=str))
+    out = _strip_private(json.loads(json.dumps(res, ensure_ascii=False, default=str)))
     for d in out["decisions"]:
-        for k in PRIVATE_KEYS:
-            d.pop(k, None)
-        if d.get("plan"):
-            for k in PRIVATE_KEYS:
-                d["plan"].pop(k, None)
         d["notes"] = [n for n in d.get("notes", []) if "×" not in n]
     return out
 

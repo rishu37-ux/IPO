@@ -122,6 +122,9 @@ def test_position_cap_and_private_fields():
         assert "qty" not in d and "max_loss" not in d
         if d.get("plan"):
             assert "qty" not in d["plan"] and "max_loss" not in d["plan"]
+    blob = json.dumps(pub)  # nothing private anywhere, message payloads included
+    for k in council.PRIVATE_KEYS:
+        assert f'"{k}"' not in blob
 
 
 def test_scorecard_trust():
