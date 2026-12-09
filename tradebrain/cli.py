@@ -28,15 +28,37 @@ def _source(args, cfg: dict) -> str:
     return "auto" if src == "yahoo" else src
 
 
-def _series(args, symbol: str, cfg: dict):
-    source = _source(args, cfg)
+def _interval_range(args, cfg: dict) -> tuple[str, str]:
     interval = args.interval or cfg["default_interval"]
-    range_ = args.range or (cfg["default_range"] if interval not in ("1d", "1wk") else "1y")
+    return interval, args.range or (cfg["default_range"] if interval not in ("1d", "1wk") else "1y")
+
+
+def _series(args, symbol: str, cfg: dict):
     try:
-        return data.get_series(symbol, interval, range_, source, cfg["market"])
+        return data.get_series(symbol, *_interval_range(args, cfg), _source(args, cfg), cfg["market"])
     except data.DataError as exc:
         sys.exit(f"✕ {exc}\n  Live data नहीं मिला। Offline practice के लिए --demo, अपनी file के लिए --csv PATH, "
                  "या broker data के लिए --source kite|upstox दें।")
+
+
+def _series_many(args, symbols, cfg: dict) -> list:
+    """Fetch several symbols; one failing symbol is reported and skipped, not fatal."""
+    if getattr(args, "demo", False):
+        return [_series(args, sym, cfg) for sym in symbols]
+    out, failed = [], []
+    for sym in symbols:
+        try:
+            out.append(data.get_series(sym, *_interval_range(args, cfg), _source(args, cfg), cfg["market"]))
+        except data.DataError as exc:
+            failed.append(sym)
+            print(f"⚠ {sym} छोड़ा: {exc}", file=sys.stderr)
+    if symbols and not out:
+        sys.exit("✕ किसी भी symbol का live data नहीं मिला। Offline practice के लिए --demo, अपनी file के लिए --csv PATH, "
+                 "या broker data के लिए --source kite|upstox दें।")
+    if failed:
+        print(f"⚠ {len(failed)} symbol छोड़े: {', '.join(failed)}. Watchlist में symbol सही करें "
+              "(python -m tradebrain brain set watchlist …).", file=sys.stderr)
+    return out
 
 
 def _data_args(p):
@@ -58,7 +80,7 @@ def cmd_scan(args, cfg):
     symbols = args.symbols or cfg.get("watchlist") or []
     if not symbols:
         sys.exit("Watchlist खाली है — symbols दें या brain/config.local.json में watchlist भरें।")
-    rows = scanner.scan([_series(args, s, cfg) for s in symbols])
+    rows = scanner.scan(_series_many(args, symbols, cfg))
     lines = [f"{'SYMBOL':<14}{'LAST':>11}{'CHG%':>7}{'RSI':>6}{'SCORE':>7}  BIAS     SIGNALS"]
     for r in rows:
         if "error" in r:
@@ -247,6 +269,11 @@ def cmd_brain(args, cfg):
         path = config.save_local({args.key: val})
         _out(args, {"saved": str(path), args.key: val}, f"Saved {args.key} = {val!r} → {path}")
         return
+    if args.action == "profile":
+        path, created = config.init_profile()
+        note = ("✓ बनाई (template से)" if created else "✓ पहले से है") + f": {path}\n  यह file git-ignored है — GitHub पर नहीं जाएगी।"
+        _out(args, {"path": str(path), "created": created}, note)
+        return
     if args.action == "check":
         problems = []
         if cfg["risk_per_trade_pct"] > 2:
@@ -257,8 +284,12 @@ def cmd_brain(args, cfg):
             problems.append("mode 'paper' नहीं है — पहले कम से कम 30 paper trades करें")
         if not cfg.get("watchlist"):
             problems.append("watchlist खाली है")
-        _out(args, {"config": cfg, "problems": problems}, json.dumps(cfg, indent=2, ensure_ascii=False) + "\n\n" +
-             ("\n".join("⚠ " + p for p in problems) or "✓ Brain config ठीक है"))
+        profile = config.profile_path()
+        hint = ("" if profile.name == "profile.local.md" else
+                "\nℹ Personal profile नहीं मिला — /trader-brain चलाएँ (यह brain/profile.local.md बनाएगा, git-ignored)।")
+        _out(args, {"config": cfg, "problems": problems, "profile": str(profile)},
+             json.dumps(cfg, indent=2, ensure_ascii=False) + "\n\n" +
+             ("\n".join("⚠ " + p for p in problems) or "✓ Brain config ठीक है") + hint)
         return
     _out(args, cfg, json.dumps(cfg, indent=2, ensure_ascii=False))
 
@@ -283,7 +314,7 @@ def cmd_market(args, cfg):
     bench = _series(args, bench_sym, cfg)
     state = trends.trend_state(bench)
     stocks = [s for s in cfg.get("watchlist") or [] if not data.normalize_symbol(s, mkt).startswith("^")]  # breadth = stocks only
-    wl = [_series(args, s, cfg) for s in stocks]
+    wl = _series_many(args, stocks, cfg)
     br = trends.breadth(wl)
     vix = None
     if mkt == "IN" and not args.demo and not args.csv:
@@ -343,8 +374,7 @@ def cmd_trend(args, cfg):
     bench_sym = cfg.get("benchmark") or trends.BENCHMARK.get(cfg["market"].upper(), "^NSEI")
     bench = _series(args, bench_sym, cfg)
     states = []
-    for sym in symbols:
-        s = _series(args, sym, cfg)
+    for s in _series_many(args, symbols, cfg):
         st = trends.trend_state(s)
         if "error" not in st:
             rs = trends.relative_strength(s, bench)
@@ -365,8 +395,7 @@ def cmd_buzz(args, cfg):
     _daily(args)
     symbols = args.symbols or cfg.get("watchlist") or []
     rows = []
-    for sym in symbols:
-        s = _series(args, sym, cfg)
+    for s in _series_many(args, symbols, cfg):
         va = searchtrends.volume_attention(s)
         if "error" in va:
             rows.append(va)
@@ -535,13 +564,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--spot", type=float, required=True)
     p.add_argument("--strike", type=float)
     p.add_argument("--days", type=float)
-    p.add_argument("--iv", type=float, help="implied vol %")
+    p.add_argument("--iv", type=float, help="implied vol %%")
     p.add_argument("--premium", type=float)
     p.add_argument("--kind", choices=["call", "put"], default="call")
     p.add_argument("--rate", type=float, default=6.5)
     p.add_argument("--legs", help="'+1 call 24000 @120, -1 call 24200 @60'")
     p.add_argument("--lot", type=int, default=1)
-    p.add_argument("--width", type=float, default=10, help="± % range around spot for payoff")
+    p.add_argument("--width", type=float, default=10, help="± %% range around spot for payoff")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_options)
 
@@ -552,7 +581,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(fn=cmd_ipo)
 
     p = sub.add_parser("brain", help="show / check / set brain config")
-    p.add_argument("action", choices=["show", "check", "set"], nargs="?", default="show")
+    p.add_argument("action", choices=["show", "check", "set", "profile"], nargs="?", default="show")
     p.add_argument("key", nargs="?")
     p.add_argument("value", nargs="?")
     p.add_argument("--json", action="store_true")
@@ -591,6 +620,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None):
+    # Windows consoles default to cp1252, which cannot print Hindi text or symbols like ✓.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except (ValueError, OSError):
+                pass
     args = build_parser().parse_args(argv)
     cfg = config.load()
     if args.cmd == "paper" and args.action in ("open", "close") and not args.symbol:

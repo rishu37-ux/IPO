@@ -11,7 +11,7 @@ STOCK_SECTOR = {
     "HDFCBANK": "Bank", "ICICIBANK": "Bank", "KOTAKBANK": "Bank", "AXISBANK": "Bank", "INDUSINDBK": "Bank",
     "SBIN": "PSU Bank", "BANKBARODA": "PSU Bank", "PNB": "PSU Bank", "CANBK": "PSU Bank",
     "TCS": "IT", "INFY": "IT", "WIPRO": "IT", "HCLTECH": "IT", "TECHM": "IT", "LTIM": "IT",
-    "TATAMOTORS": "Auto", "MARUTI": "Auto", "M&M": "Auto", "BAJAJ-AUTO": "Auto", "EICHERMOT": "Auto", "HEROMOTOCO": "Auto",
+    "TMPV": "Auto", "TMCV": "Auto", "TATAMOTORS": "Auto", "MARUTI": "Auto", "M&M": "Auto", "BAJAJ-AUTO": "Auto", "EICHERMOT": "Auto", "HEROMOTOCO": "Auto",
     "SUNPHARMA": "Pharma", "DRREDDY": "Pharma", "CIPLA": "Pharma", "DIVISLAB": "Pharma",
     "HINDUNILVR": "FMCG", "ITC": "FMCG", "NESTLEIND": "FMCG", "BRITANNIA": "FMCG", "TATACONSUM": "FMCG",
     "TATASTEEL": "Metal", "JSWSTEEL": "Metal", "HINDALCO": "Metal", "VEDL": "Metal", "COALINDIA": "Metal",

@@ -52,11 +52,13 @@ TRADE PLAN   ✓ SETUP   ✓ NEWS   ✓ ENTRY   ✓ TARGET   ✓ STOP   ✓ SIZE
 
 Python 3.10+ चाहिए। Engine में कोई extra package नहीं लगता (tests के लिए `pytest`)।
 
+📦 Step-by-step guide (keys, website, auto-brief, server): [`INSTALL.md`](INSTALL.md)
+
 ## Engine directly (बिना Claude के)
 
 ```bash
 python -m tradebrain scan --demo                      # watchlist scan (demo data)
-python -m tradebrain plan TATAMOTORS --html reports/tm.html
+python -m tradebrain plan TMPV --html reports/tmpv.html
 python -m tradebrain levels NIFTY
 python -m tradebrain odds SBIN --entry 800 --stop 792 --target 816
 python -m tradebrain size --entry 1500 --stop 1485
@@ -156,7 +158,7 @@ Note: GitHub ke servers se Yahoo/NSE kabhi-kabhi block ho sakte hain; tab brief 
 - Data: `docs/data/ipos.json`, `market.json`, `flows.json`। **अभी इनमें demo (काल्पनिक) data है, page पर DEMO label दिखता है।** असली data: `/trader-ipo`, `publish`, `flows fetch`, या daily-brief workflow।
 
 ## Privacy
-Repo public है। Personal settings `brain/config.local.json` में और trades `journal/` में रहते हैं। ये दोनों `.gitignore` में हैं, इसलिए commit नहीं होंगे।
+Repo public है। Personal settings `brain/config.local.json` में, आपका profile `brain/profile.local.md` में और trades `journal/` में रहते हैं। ये तीनों `.gitignore` में हैं, इसलिए commit नहीं होंगे।
 
 ## Project layout
 ```

@@ -745,11 +745,15 @@ class SingleInstance:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.fh = open(self.path, "a+")
         try:
-            import fcntl
+            try:
+                import fcntl
+            except ImportError:  # Windows
+                import msvcrt
 
-            fcntl.flock(self.fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except ImportError:  # non-Unix: best effort
-            pass
+                self.fh.seek(0)
+                msvcrt.locking(self.fh.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                fcntl.flock(self.fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
             self.fh.close()
             raise SystemExit(f"✕ ek aur autopilot pehle se chal raha hai ({self.path}). Do loops = double orders, isliye band.")

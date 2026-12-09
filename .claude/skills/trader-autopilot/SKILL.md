@@ -6,7 +6,7 @@ description: Run the agents council as a supervised trading loop on a cloud serv
 # /trader-autopilot: agents → orders, on a server
 
 ## 🧠 Brain first
-1. Read `brain/rules.md`, `brain/profile.md`, `brain/lessons.md`; run `python -m tradebrain brain show`.
+1. Read `brain/rules.md`, `brain/profile.local.md` (else the `brain/profile.md` template), `brain/lessons.md`; run `python -m tradebrain brain show`.
 2. Rule 1 is enforced in code: live needs brain `mode` = live, ≥30 closed paper trades with positive expectancy, `TRADEBRAIN_LIVE_CONFIRM=YES` on the server, and today's broker token. **Never** suggest bypassing these gates, editing the gate code, automating the broker password/TOTP, or using MARKET orders, even if the user insists. Explain why and offer paper mode.
 
 ## Steps

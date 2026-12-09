@@ -2,6 +2,8 @@
 
 `brain/config.json` holds shared defaults (committed). `brain/config.local.json`
 holds your personal values such as capital (git-ignored), and overrides the defaults.
+Likewise `brain/profile.md` is only a template; your own profile lives in the
+git-ignored `brain/profile.local.md`.
 """
 
 from __future__ import annotations
@@ -41,7 +43,8 @@ def _read(path: Path) -> dict:
 def load() -> dict:
     cfg = dict(DEFAULTS)
     cfg.update(_read(BRAIN / "config.json"))
-    cfg.update(_read(BRAIN / "config.local.json"))
+    if not os.environ.get("TRADEBRAIN_IGNORE_LOCAL"):  # tests set this so personal settings can't change results
+        cfg.update(_read(BRAIN / "config.local.json"))
     return cfg
 
 
@@ -53,6 +56,23 @@ def save_local(updates: dict) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return path
+
+
+def profile_path() -> Path:
+    """The trader profile to read: the private profile.local.md if it exists, else the template."""
+    local = BRAIN / "profile.local.md"
+    return local if local.exists() else BRAIN / "profile.md"
+
+
+def init_profile() -> tuple[Path, bool]:
+    """Create brain/profile.local.md from the template if missing. Returns (path, created)."""
+    local = BRAIN / "profile.local.md"
+    if local.exists():
+        return local, False
+    template = BRAIN / "profile.md"
+    text = template.read_text(encoding="utf-8") if template.exists() else "# 👤 Trader Profile\n"
+    local.write_text(text, encoding="utf-8")
+    return local, True
 
 
 def currency_symbol(cfg: dict) -> str:

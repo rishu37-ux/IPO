@@ -15,11 +15,12 @@ Ask briefly, one group at a time:
 Then save:
 - Numbers (private, git-ignored): `python -m tradebrain brain set capital 100000`, `… brain set risk_per_trade_pct 1`, `… brain set watchlist '["RELIANCE","SBIN"]'`, `… brain set market IN`
 - For US: `brain set market US` and `brain set currency USD` and `brain set charges none`
-- Style and weaknesses: edit `brain/profile.md` (no money amounts; the repo is public).
+- Style and weaknesses: run `python -m tradebrain brain profile` (creates the private, git-ignored `brain/profile.local.md` from the template if missing), then fill in **that** file. Never write personal details into `brain/profile.md`: it is the public template and is committed. Keep money amounts in `config.local.json`, not in the profile.
 
 ## Health check
 `python -m tradebrain brain check` warns on risk > 2%, R:R < 1.5, live mode before 30 paper trades, or an empty watchlist.
 
 ## Memory rules
+- Profile: read `brain/profile.local.md`; if it doesn't exist the user hasn't onboarded yet, so the `brain/profile.md` template applies.
 - Lessons are append-only in `brain/lessons.md` (via `journal lesson`).
 - Never store broker passwords, API keys, PAN or account numbers anywhere in this repo.
