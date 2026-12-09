@@ -70,7 +70,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _authed(self, q) -> bool:
         key = os.environ.get("TRADEBRAIN_WEB_KEY", "")
-        return len(key) >= 16 and hmac.compare_digest(key, (q.get("key") or [""])[0])
+        return len(key) >= 16 and hmac.compare_digest(key.encode(), (q.get("key") or [""])[0].encode())
 
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)

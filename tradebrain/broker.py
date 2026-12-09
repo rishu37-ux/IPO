@@ -139,9 +139,11 @@ def save_token(provider: str, token: str) -> None:
     toks = stored_tokens()
     toks[provider] = {"token": token, "date": _ist_today(), "saved_at": datetime.now(IST).isoformat(timespec="seconds")}
     TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
-    TOKEN_FILE.write_text(json.dumps(toks, indent=1), encoding="utf-8")
+    fd = os.open(TOKEN_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)  # never readable by others, not even briefly
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(json.dumps(toks, indent=1))
     try:
-        os.chmod(TOKEN_FILE, 0o600)
+        os.chmod(TOKEN_FILE, 0o600)  # an older file created with wider permissions
     except OSError:
         pass
 

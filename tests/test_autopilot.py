@@ -275,3 +275,118 @@ def test_stranded_live_positions_alert():
     ap.tick(c, st, at("09:16"), deps)
     assert ap.effective_mode(c, st, deps) == "paper"
     assert any("bina engine" in s[0] for s in sent)
+
+
+class Scripted(ex.PaperBroker):
+    """Paper broker whose next order status can be forced (partial fills, broker quirks)."""
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.force = {}
+        self.fail_symbols = set()
+
+    def place(self, symbol, *a, **k):
+        if symbol in self.fail_symbols:
+            raise ex.DataError("broker rejected")
+        return super().place(symbol, *a, **k)
+
+    def order(self, oid):
+        if oid in self.force:
+            return dict(self.force[oid])
+        return super().order(oid)
+
+    def cancel(self, oid):
+        super().cancel(oid)
+
+
+def scripted(c, mkt, res=None, live=False):
+    st = ap.new_state(c)
+    brk = Scripted(st, mkt, 100000.0)
+    if live:
+        brk.name, brk.live = "kite", True
+        brk.check_session = lambda: (True, "ok")
+    return make(c, mkt, res, brk, st)
+
+
+def test_partial_entry_fill_gets_a_stop():
+    c, mkt = cfg(), Market({"AAA": 100.0})
+    st, deps, sent = scripted(c, mkt)
+    ap.tick(c, st, at("09:20"), deps)
+    ap.tick(c, st, at("09:31"), deps)
+    oid = st["positions"][0]["entry_order"]
+    deps.broker.force[oid] = {"status": "CANCELLED", "filled": 40, "avg_price": 100.05}
+    ap.tick(c, st, at("09:32"), deps)
+    pos = st["positions"][0]
+    assert pos["status"] == "open" and pos["qty"] == 40 and pos["stop_order"]
+    assert st["paper_orders"][pos["stop_order"]]["qty"] == 40
+
+
+def test_entry_order_failure_does_not_stop_others():
+    c, mkt = cfg(), Market({"AAA": 100.0, "BBB": 50.0})
+    res = council()
+    res["decisions"].append(council(sym="BBB", entry=50, stop=49, target=52, t1=51)["decisions"][0])
+    st, deps, _ = scripted(c, mkt, res)
+    deps.broker.fail_symbols = {"AAA"}
+    ap.tick(c, st, at("09:20"), deps)
+    ap.tick(c, st, at("09:31"), deps)
+    assert [p["symbol"] for p in st["positions"]] == ["BBB"] and "AAA" in st["attempted_today"]
+
+
+def test_pick_without_entry_is_ignored():
+    c, mkt = cfg(), Market({"AAA": 100.0})
+    res = council()
+    res["decisions"][0]["plan"]["entry"] = None
+    st, deps, _ = scripted(c, mkt, res)
+    ap.tick(c, st, at("09:20"), deps)
+    ap.tick(c, st, at("09:31"), deps)
+    assert not st["positions"]
+
+
+def test_exit_without_avg_price_and_partial_exit_never_oversells():
+    c, mkt = cfg(), Market({"AAA": 100.0})
+    st, deps, _ = scripted(c, mkt)
+    for hm in ("09:20", "09:31", "09:32"):
+        ap.tick(c, st, at(hm), deps)
+    mkt.px["AAA"] = 104.5
+    deps.broker.place = (lambda sym, side, qty, ot, price, *a, _p=deps.broker.place, **k:
+                         _p(sym, side, qty, ot, 999.0 if side == "SELL" and ot == "LIMIT" else price, *a, **k))  # exit won't fill
+    ap.tick(c, st, at("11:00"), deps)
+    pos = st["positions"][0]
+    assert pos["status"] == "exiting"
+    deps.broker.force[pos["exit_order"]] = {"status": "CANCELLED", "filled": 100, "avg_price": 104.4}
+    ap.tick(c, st, at("11:04"), deps)                       # retry: sells only the 150 still held
+    pos = st["positions"][0]
+    assert pos["qty"] == 150 and st["paper_orders"][pos["exit_order"]]["qty"] == 150
+    assert st["closed"][0]["qty"] == 100
+    deps.broker.force[pos["exit_order"]] = {"status": "COMPLETE", "filled": 150, "avg_price": None}
+    ap.tick(c, st, at("11:05"), deps)                       # no avg price from broker: falls back to the limit
+    assert not st["positions"] and sum(t["qty"] for t in st["closed"]) == 250
+
+
+def test_flatten_reaches_live_positions_while_gates_closed():
+    c, mkt = cfg(mode="live", broker="kite"), Market({"AAA": 100.0})
+    st, deps, _ = scripted(c, mkt, live=True)
+    st["plan"] = ap.plan_from_council(council())
+    st["date"] = "2026-12-09"
+    st["positions"].append({"id": "x", "symbol": "AAA", "mode": "live", "broker": "kite", "qty": 10, "product": "CNC",
+                            "horizon": "swing", "hold_days": 5, "plan_entry": 100, "limit": 100, "stop": 98.0, "target": 104.0,
+                            "t1": 102.0, "status": "open", "entry_order": None, "entry_price": 100.0, "initial_stop": 98.0,
+                            "stop_order": deps.broker.place("AAA", "SELL", 10, "SL", 97.5, trigger=98.0),
+                            "exit_order": None, "be_moved": False, "opened": "2026-12-09", "opened_at": "2026-12-09T09:31:00"})
+    ap.command(st, c, "/flatten", deps)                     # kill switch makes the gates fail…
+    assert ap.effective_mode(c, st, deps) == "paper"
+    ap.tick(c, st, at("10:00"), deps)                       # …but the live book is still managed and sold
+    assert st["closed"] and st["closed"][0]["reason"].startswith("flatten")
+    assert not any(o["side"] == "BUY" for o in st["paper_orders"].values())   # and no new entries
+
+
+def test_server_key_non_ascii_is_403():
+    from tradebrain import server
+
+    h = server.Handler.__new__(server.Handler)
+    import os
+    os.environ["TRADEBRAIN_WEB_KEY"] = "k" * 20
+    try:
+        assert h._authed({"key": ["é"]}) is False and h._authed({"key": ["k" * 20]}) is True
+    finally:
+        del os.environ["TRADEBRAIN_WEB_KEY"]
