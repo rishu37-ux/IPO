@@ -6,7 +6,7 @@ import json
 import sys
 import time
 
-from . import alerts, data, notify
+from . import alerts, brief, data, notify
 
 
 def _cli():
@@ -81,7 +81,34 @@ def cmd_alert(args, cfg):
             time.sleep(args.loop)
 
 
+# ---------------- brief ----------------
+
+def cmd_brief(args, cfg):
+    from pathlib import Path
+
+    b = brief.build(cfg, _get_series_fn(args, cfg), sectors=not args.no_sectors)
+    text = brief.to_text(b)
+    for path, render in ((args.html, brief.to_html), (args.md, brief.to_markdown)):
+        if path:
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+            Path(path).write_text(render(b), encoding="utf-8")
+    if args.send:
+        b["sent"] = notify.send(f"☀️ Pre-market brief {b['date']}", text, brief.to_html(b), dry_run=args.dry_run)
+        text += f"\n\nsent: {b['sent']}"
+    _cli()._out(args, b, text)
+
+
 def register(sub, data_args):
+    p = sub.add_parser("brief", help="daily pre-market brief (market, levels, setups, buzz, flows, IPOs, lesson)")
+    p.add_argument("--html")
+    p.add_argument("--md")
+    p.add_argument("--send", action="store_true", help="send via Telegram/email")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--no-sectors", action="store_true")
+    p.add_argument("--demo", action="store_true")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_brief)
+
     p = sub.add_parser("alert", help="price / indicator / IPO alerts with Telegram & email")
     p.add_argument("action", choices=["add", "list", "remove", "check", "test"])
     p.add_argument("symbol", nargs="?", help="symbol, IPO name, or alert ID for remove")

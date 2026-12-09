@@ -10,6 +10,11 @@ description: Pre-market briefing before 9:15 IST: global cues, Nifty and Bank Ni
 2. Respect every hard rule. If one is broken, the answer is **NO-TRADE**: say which rule and why.
 3. Reply in the user's language (default Hinglish), short and scannable.
 
+## Fast path
+`python -m tradebrain brief --html reports/brief.html` builds the whole brief in one go: market regime, sectors, Nifty/BankNifty levels, top setups, unusual volume, FII/DII, IPOs and the lesson of the day. Add `--send` to push it to Telegram or email. Then add the web-search parts below (global cues, news) on top.
+
+**Automatic every weekday:** the GitHub workflow `.github/workflows/daily-brief.yml` runs at 08:45 IST, sends the brief (if `TELEGRAM_*` or `SMTP_*` repo secrets are set) and updates `docs/brief/` and the website data. Turn it on with Actions → daily-brief → Enable, and use *Run workflow* to test.
+
 ## Steps
 1. **Global cues** (web search if available): US close, Asian markets, GIFT Nifty, crude, USD/INR, US 10Y. Don't invent numbers; if not found, say "not checked".
 2. **Market trend + sectors**: `python -m tradebrain market --html reports/market.html` (regime, breadth, sector rotation). Name today's leading and lagging sectors.

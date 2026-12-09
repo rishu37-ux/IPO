@@ -110,3 +110,32 @@ def test_alert_cli(tmp_path):
     out = _cli(tmp_path, "alert", "check", "--demo", "--notify", "--dry-run", env_extra=env)
     assert "triggered 2" in out
     assert "⚪" in _cli(tmp_path, "alert", "list", env_extra=env)
+
+
+# ---------- 2. brief ----------
+
+from tradebrain import brief, config  # noqa: E402
+
+
+def test_brief_survives_missing_data():
+    cfg = dict(config.load(), watchlist=["AAA", "BBB"])
+
+    def flaky(sym, iv):
+        if sym in ("^NSEI",):
+            raise data.DataError("blocked")
+        return data.demo_series(sym, iv)
+
+    b = brief.build(cfg, flaky, sectors=False, today="2026-12-09")
+    titles = [s["title"] for s in b["sections"]]
+    assert "🌐 Market" in titles and any("Market" in e for e in b["errors"])
+    assert any("setup" in t.lower() for t in titles)
+    assert "Pre-market brief" in brief.to_text(b) and "<html" in brief.to_html(b) and brief.to_markdown(b).startswith("# ")
+
+
+def test_brief_cli(tmp_path):
+    out = _cli(tmp_path, "brief", "--demo", "--no-sectors", "--md", str(tmp_path / "b.md"), "--send", "--dry-run")
+    assert "REGIME" in out and (tmp_path / "b.md").exists()
+
+
+def test_demo_aliases_match():
+    assert data.get_series("NIFTY", "1d", source="demo").closes == data.get_series("^NSEI", "1d", source="demo").closes
