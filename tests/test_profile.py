@@ -39,3 +39,11 @@ def test_brain_profile_command(tmp_path, monkeypatch, capsys):
 def test_profile_local_is_git_ignored():
     res = subprocess.run(["git", "check-ignore", "-q", "brain/profile.local.md"], cwd=ROOT)
     assert res.returncode == 0, "brain/profile.local.md must be in .gitignore (repo is public)"
+
+
+def test_tests_ignore_private_config(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "BRAIN", tmp_path)
+    (tmp_path / "config.local.json").write_text('{"capital": 1}', encoding="utf-8")
+    assert config.load()["capital"] != 1  # conftest sets TRADEBRAIN_IGNORE_LOCAL
+    monkeypatch.delenv("TRADEBRAIN_IGNORE_LOCAL")
+    assert config.load()["capital"] == 1

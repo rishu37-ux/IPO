@@ -43,7 +43,8 @@ def _read(path: Path) -> dict:
 def load() -> dict:
     cfg = dict(DEFAULTS)
     cfg.update(_read(BRAIN / "config.json"))
-    cfg.update(_read(BRAIN / "config.local.json"))
+    if not os.environ.get("TRADEBRAIN_IGNORE_LOCAL"):  # tests set this so personal settings can't change results
+        cfg.update(_read(BRAIN / "config.local.json"))
     return cfg
 
 
