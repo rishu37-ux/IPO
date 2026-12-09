@@ -1,0 +1,102 @@
+"""Extra CLI commands: alerts, brief, broker, chain, flows, delivery, publish, optimize."""
+
+from __future__ import annotations
+
+import json
+import sys
+import time
+
+from . import alerts, data, notify
+
+
+def _cli():
+    from . import cli  # late import: cli imports this module
+
+    return cli
+
+
+def _get_series_fn(args, cfg):
+    cli = _cli()
+
+    def get(symbol, interval):
+        a = type("A", (), {})()
+        a.demo, a.csv, a.interval = args.demo, None, interval
+        a.range = "5d" if interval not in ("1d", "1wk") else "6mo"
+        a.source = getattr(args, "source", None)
+        return cli._series_soft(a, symbol, cfg)
+
+    return get
+
+
+# ---------------- alerts ----------------
+
+def cmd_alert(args, cfg):
+    cli = _cli()
+    if args.action == "add":
+        if not args.symbol:
+            sys.exit("alert add SYMBOL (या IPO का नाम) --above/--below/...")
+        specs = [(k, getattr(args, k)) for k in ("above", "below", "change_above", "change_below", "rsi_above", "rsi_below", "rvol",
+                                                 "gmp_above", "gmp_below", "gain_above") if getattr(args, k) is not None]
+        specs += [(k, None) for k in ("breakout", "breakdown") if getattr(args, k)]
+        if not specs:
+            sys.exit("कम से कम एक condition दें: --above 1500, --rsi-below 30, --breakout, --gmp-above 50 …")
+        try:
+            made = [alerts.add(args.symbol, k, v, args.note or "", args.repeat, args.interval or "1d") for k, v in specs]
+        except ValueError as exc:
+            sys.exit(f"✕ {exc}")
+        cli._out(args, made, "\n".join("✓ " + alerts.describe(a) for a in made))
+    elif args.action == "list":
+        items = alerts.load()
+        text = "\n".join(("🟢 " if a["active"] else "⚪ ") + alerts.describe(a) + (f"  (fired {a['triggered_at']})" if a["triggered_at"] else "")
+                         for a in items) or "कोई alert नहीं"
+        cli._out(args, items, text)
+    elif args.action == "remove":
+        if not args.symbol or not args.symbol.isdigit():
+            sys.exit("alert remove ID")
+        ok = alerts.remove(int(args.symbol))
+        cli._out(args, {"removed": ok}, "✓ removed" if ok else "✕ ID नहीं मिला")
+    elif args.action == "test":
+        res = notify.send("🔔 TradeBrain test", "यह test message है — alerts ठीक से जुड़े हैं।", dry_run=args.dry_run)
+        cli._out(args, res, json.dumps(res, ensure_ascii=False))
+    else:  # check
+        get = _get_series_fn(args, cfg)
+        rounds = 0
+        while True:
+            res = alerts.check(get)
+            rounds += 1
+            lines = [f"[{time.strftime('%H:%M:%S')}] triggered {len(res['triggered'])} · pending {len(res['pending'])} · errors {len(res['errors'])}"]
+            lines += [f"  🔔 {t['alert']} → {t['now']}" for t in res["triggered"]]
+            if args.verbose:
+                lines += [f"  … {p['alert']} → {p['now']}" for p in res["pending"]]
+            lines += [f"  ✕ {e['alert']}: {e['error']}" for e in res["errors"]]
+            if res["triggered"] and args.notify:
+                res["sent"] = notify.send("🔔 TradeBrain alerts", alerts.format_message(res), dry_run=args.dry_run)
+                lines.append(f"  sent: {res['sent']}")
+            cli._out(args, res, "\n".join(lines))
+            if not args.loop or (args.max_rounds and rounds >= args.max_rounds):
+                break
+            if not any(a["active"] for a in alerts.load()):
+                print("सभी alerts fire हो चुके — loop बंद")
+                break
+            time.sleep(args.loop)
+
+
+def register(sub, data_args):
+    p = sub.add_parser("alert", help="price / indicator / IPO alerts with Telegram & email")
+    p.add_argument("action", choices=["add", "list", "remove", "check", "test"])
+    p.add_argument("symbol", nargs="?", help="symbol, IPO name, or alert ID for remove")
+    for flag in ("above", "below", "change-above", "change-below", "rsi-above", "rsi-below", "rvol", "gmp-above", "gmp-below", "gain-above"):
+        p.add_argument(f"--{flag}", type=float)
+    p.add_argument("--breakout", action="store_true")
+    p.add_argument("--breakdown", action="store_true")
+    p.add_argument("--repeat", action="store_true", help="keep alert active (fires at most once a day)")
+    p.add_argument("--note")
+    p.add_argument("--interval", help="candle interval for the check (default 1d)")
+    p.add_argument("--notify", action="store_true", help="send triggered alerts to Telegram/email")
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--loop", type=int, help="re-check every N seconds")
+    p.add_argument("--max-rounds", type=int)
+    p.add_argument("--verbose", action="store_true")
+    p.add_argument("--demo", action="store_true")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_alert)

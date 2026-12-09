@@ -548,6 +548,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--demo", action="store_true", help="demo price data for --symbol")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_search)
+
+    from . import cli_extra
+    cli_extra.register(sub, _data_args)
     return ap
 
 
