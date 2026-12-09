@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import searchtrends, trends
@@ -70,7 +70,7 @@ def snapshot(cfg: dict, get_series, sectors: bool = True) -> dict:
 
     keep = ("last", "trend", "score", "regime", "adx", "ret_1w", "ret_1m", "ret_3m", "ret_6m", "from_52w_high_pct", "volatility_rank")
     return {
-        "generatedAt": datetime.now().isoformat(timespec="minutes"),
+        "generatedAt": datetime.now(timezone(timedelta(hours=5, minutes=30))).isoformat(timespec="minutes"),
         "demo": demo,
         "benchmark": {"symbol": bench_sym, **{k: (_r(st[k]) if isinstance(st[k], float) else st[k]) for k in keep}},
         "breadth": br,

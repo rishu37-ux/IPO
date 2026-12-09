@@ -114,8 +114,8 @@
     names.forEach((n) => {
       const a = AG[n], [x, y] = pos[n], on = n === selected;
       const lx = x + (x < cx - 5 ? -1 : x > cx + 5 ? 1 : 0) * 0, ly = y + (y < cy ? -30 : 38);
-      svg += `<g class="node${on ? " on" : ""}" data-agent="${n}" tabindex="0"><circle cx="${x}" cy="${y}" r="${n === "chief" ? 30 : 22}" fill="var(--surface)" stroke="${on ? "var(--accent)" : "var(--border)"}" stroke-width="${on ? 3 : 1.5}"/>` +
-        `<text x="${x}" y="${y + 7}" text-anchor="middle" font-size="${n === "chief" ? 26 : 20}">${a.emoji}</text>` +
+      svg += `<g class="node${on ? " on" : ""}" data-agent="${esc(n)}" tabindex="0"><circle cx="${x}" cy="${y}" r="${n === "chief" ? 30 : 22}" fill="var(--surface)" stroke="${on ? "var(--accent)" : "var(--border)"}" stroke-width="${on ? 3 : 1.5}"/>` +
+        `<text x="${x}" y="${y + 7}" text-anchor="middle" font-size="${n === "chief" ? 26 : 20}">${esc(a.emoji)}</text>` +
         `<text x="${lx}" y="${n === "chief" ? y + 48 : ly}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text)">${esc(a.title)}</text></g>`;
     });
     svg += "</svg>";

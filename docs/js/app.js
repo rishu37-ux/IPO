@@ -25,6 +25,43 @@
     return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  // ---------- data hygiene ----------
+  // ipos.json is written from web research and users can import any JSON, so every field is coerced to the
+  // type the renderer expects: numbers become numbers or null, dates must look like YYYY-MM-DD, text stays text.
+  const NUM_FIELDS = ["priceLow", "priceHigh", "lotSize", "minLots", "issueSizeCr", "gmp", "listingPrice"];
+  const DATE_FIELDS = ["openDate", "closeDate", "allotmentDate", "listingDate"];
+  const isDate = (s) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
+  const finite = (v) => (v === "" || v == null || !Number.isFinite(Number(v)) ? null : Number(v));
+  function cleanIpo(raw) {
+    const o = raw && typeof raw === "object" ? raw : {};
+    const ipo = {
+      ...o,
+      id: String(o.id ?? "").slice(0, 120),
+      name: String(o.name ?? "").slice(0, 200),
+      type: o.type === "SME" ? "SME" : "Mainboard",
+      exchange: String(o.exchange ?? "").slice(0, 60),
+    };
+    NUM_FIELDS.forEach((k) => (ipo[k] = finite(o[k])));
+    DATE_FIELDS.forEach((k) => (ipo[k] = isDate(o[k]) ? o[k] : null));
+    ipo.priceHigh = ipo.priceHigh ?? ipo.priceLow ?? 0;
+    ipo.lotSize = ipo.lotSize ?? 1;
+    const s = o.subscription && typeof o.subscription === "object" ? o.subscription : null;
+    ipo.subscription = s ? Object.fromEntries(["qib", "nii", "retail", "total"].map((k) => [k, finite(s[k])])) : null;
+    ipo.gmpHistory = (Array.isArray(o.gmpHistory) ? o.gmpHistory : [])
+      .filter((h) => h && isDate(h.date) && finite(h.gmp) != null)
+      .map((h) => ({ date: h.date, gmp: finite(h.gmp) }));
+    return ipo;
+  }
+  function cleanData(d) {
+    const o = d && typeof d === "object" ? d : {};
+    return {
+      ...o,
+      updatedAt: isDate(o.updatedAt) ? o.updatedAt : null,
+      demo: !!o.demo,
+      ipos: (Array.isArray(o.ipos) ? o.ipos : []).map(cleanIpo).filter((i) => i.id && i.name && i.openDate),
+    };
+  }
+
   function todayStr() {
     const d = new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -73,7 +110,7 @@
     try {
       const res = await fetch(DATA_URL, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      fileData = await res.json();
+      fileData = cleanData(await res.json());
     } catch (err) {
       console.warn("Could not load " + DATA_URL, err);
       fileData = { updatedAt: null, demo: false, ipos: [], loadError: true };
@@ -83,7 +120,7 @@
     const saved = localStorage.getItem(STORE_KEY);
     if (saved) {
       try {
-        state.data = JSON.parse(saved);
+        state.data = cleanData(JSON.parse(saved));
         state.data.local = true;
         return;
       } catch (_) {
@@ -386,7 +423,7 @@
       try {
         const parsed = JSON.parse(reader.result);
         if (!Array.isArray(parsed.ipos)) throw new Error("'ipos' array नहीं मिला");
-        state.data = parsed;
+        state.data = cleanData(parsed);
         persist();
         renderManageList();
         render();
@@ -479,7 +516,7 @@
 
   // Expose pure helpers for tests (Node) without affecting the browser.
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { statusOf, metrics };
+    module.exports = { statusOf, metrics, cleanData };
   } else {
     document.addEventListener("DOMContentLoaded", init);
   }

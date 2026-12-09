@@ -8,9 +8,15 @@ on:
 permissions:
   contents: write
 
+# never two runs at once (a manual run during the scheduled one would race on the push)
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+
 jobs:
   brief:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

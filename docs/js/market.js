@@ -91,7 +91,7 @@
     svg += `<text x="${W / 2}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="11">RS-Ratio (strength vs benchmark) →</text></svg>`;
     $("#rrg").innerHTML = svg;
     $("#sectorTable").innerHTML = `<thead><tr><th>Sector</th><th>Quadrant</th><th class="num">RS</th><th class="num">Mom</th><th class="num">1M</th><th>Trend</th></tr></thead><tbody>` +
-      sectors.map((s) => `<tr><td><b>${esc(s.sector)}</b></td><td style="color:${QUAD[s.quadrant]};font-weight:600">${s.quadrant}</td><td class="num">${s.rs_ratio.toFixed(1)}</td>` +
+      sectors.map((s) => `<tr><td><b>${esc(s.sector)}</b></td><td style="color:${QUAD[s.quadrant]};font-weight:600">${esc(s.quadrant)}</td><td class="num">${s.rs_ratio.toFixed(1)}</td>` +
         `<td class="num">${s.rs_momentum.toFixed(1)}</td><td class="num ${cls(s.ret_1m)}">${pct(s.ret_1m)}</td><td>${esc(s.trend)}</td></tr>`).join("") + "</tbody>";
   }
 
@@ -103,7 +103,7 @@
   }
 
   function buzz(rows) {
-    const tag = (a) => `<span class="pill ${a === "EXTREME" ? "closed" : a === "HIGH" ? "open" : a === "BUILDING" ? "upcoming" : "listed"}">${a}</span>`;
+    const tag = (a) => `<span class="pill ${a === "EXTREME" ? "closed" : a === "HIGH" ? "open" : a === "BUILDING" ? "upcoming" : "listed"}">${esc(a)}</span>`;
     $("#buzz").innerHTML = `<thead><tr><th>Stock</th><th class="num">RVOL</th><th class="num">RVOL 5D</th><th class="num">Chg</th><th>Attention</th></tr></thead><tbody>` +
       (rows.map((r) => `<tr><td><b>${esc(r.symbol)}</b></td><td class="num">${r.rvol.toFixed(2)}×</td><td class="num">${r.rvol_5.toFixed(2)}×</td>` +
         `<td class="num ${cls(r.change_pct)}">${pct(r.change_pct, 2)}</td><td>${tag(r.attention)}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">—</td></tr>') + "</tbody>";
@@ -119,15 +119,15 @@
       const x = P + i * bw;
       [[r.fii_net, "var(--accent)", 0], [r.dii_net, "var(--warn)", bw * 0.42]].forEach(([v, c, off]) => {
         const h = Math.abs(sc(v));
-        svg += `<rect x="${x + off + bw * 0.08}" y="${v >= 0 ? mid - h : mid}" width="${bw * 0.36}" height="${Math.max(1, h)}" fill="${c}"><title>${r.date}: ${v >= 0 ? "+" : ""}${inr.format(v)} cr</title></rect>`;
+        svg += `<rect x="${x + off + bw * 0.08}" y="${v >= 0 ? mid - h : mid}" width="${bw * 0.36}" height="${Math.max(1, h)}" fill="${c}"><title>${esc(r.date)}: ${v >= 0 ? "+" : ""}${inr.format(v)} cr</title></rect>`;
       });
     });
     svg += `<text x="${P}" y="14" fill="var(--accent)" font-size="11" font-weight="700">■ FII</text><text x="${P + 50}" y="14" fill="var(--warn)" font-size="11" font-weight="700">■ DII</text>`;
-    svg += `<text x="${W - P}" y="${H - 4}" text-anchor="end" fill="var(--muted)" font-size="10">${rows[0].date} → ${rows.at(-1).date}</text></svg>`;
+    svg += `<text x="${W - P}" y="${H - 4}" text-anchor="end" fill="var(--muted)" font-size="10">${esc(rows[0].date)} → ${esc(rows.at(-1).date)}</text></svg>`;
     const sum = (k, n) => rows.slice(-n).reduce((s, r) => s + (r[k] || 0), 0);
     const last = rows.at(-1);
     $("#flows").innerHTML = (f.demo ? '<p class="muted">⚠ demo flows</p>' : "") + svg +
-      `<p>Last (${last.date}): FII <b class="${cls(last.fii_net)}">${inr.format(last.fii_net)}</b> · DII <b class="${cls(last.dii_net)}">${inr.format(last.dii_net)}</b><br>` +
+      `<p>Last (${esc(last.date)}): FII <b class="${cls(last.fii_net)}">${inr.format(last.fii_net)}</b> · DII <b class="${cls(last.dii_net)}">${inr.format(last.dii_net)}</b><br>` +
       `5D: FII <b class="${cls(sum("fii_net", 5))}">${inr.format(sum("fii_net", 5))}</b> · DII <b class="${cls(sum("dii_net", 5))}">${inr.format(sum("dii_net", 5))}</b></p>`;
   }
 

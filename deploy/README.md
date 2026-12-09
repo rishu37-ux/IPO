@@ -61,6 +61,7 @@ Har din engine ye limits lagata hai:
    git clone <your repo> /opt/tradebrain && cd /opt/tradebrain
    cp deploy/tradebrain.env.example deploy/tradebrain.env && chmod 600 deploy/tradebrain.env   # values bharo
    echo '{}' > brain/config.local.json
+   sudo chown -R 10001:10001 journal brain/config.local.json      # container non-root user (uid 10001) likhta hai
    python3 -m tradebrain brain set capital 200000          # apna capital
    python3 -m tradebrain autopilot mode paper --broker kite
    sed -i 's/trade.example.com/YOUR-DOMAIN/' deploy/Caddyfile
@@ -74,7 +75,10 @@ Har din engine ye limits lagata hai:
 ## 5. Control
 
 * Telegram: `/status` `/plan` `/kill` (nayi entries band) `/flatten` (sab bech do) `/resume` `/login`. Sirf aapke `TELEGRAM_CHAT_ID` se aaye commands maane jaate hain.
-* Web: `POST https://YOUR-DOMAIN/kill?key=TRADEBRAIN_WEB_KEY`, `GET /status?key=…`
+* Web: `curl -X POST -H "Authorization: Bearer $TRADEBRAIN_WEB_KEY" https://YOUR-DOMAIN/kill` (ya `/status`, `/flatten`, `/resume`).
+  Key URL mein (`?key=`) bhi chalti hai, par header better hai: URL browser history aur logs mein reh jata hai. 10 galat key = 1 minute lock.
+* Uptime: `https://YOUR-DOMAIN/health` → `autopilot_last_tick_age_s`. Market hours mein ye 300 se upar jaye to loop ruka hai. UptimeRobot jaisi kisi service pe 1-minute check lagao.
+* `docker stop` / `systemctl stop` pe autopilot current tick poora karke state save karta hai, phir band hota hai. Do autopilot ek saath nahi chal sakte (lock file).
 * Server band ho jaye to bhi open positions ka stop-loss broker pe laga rehta hai. Wo DAY order hota hai, isliye agle din engine use dobara lagata hai. **Overnight gap mein stop se neeche fill ho sakta hai.**
 
 ## 6. Privacy

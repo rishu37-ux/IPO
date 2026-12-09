@@ -1,21 +1,31 @@
 # docker compose -f deploy/docker-compose.yml up -d --build   (run from the repo root)
+# First: echo '{}' > brain/config.local.json && sudo chown -R 10001:10001 journal brain/config.local.json
+x-app: &app
+  build: { context: .., dockerfile: deploy/Dockerfile }
+  env_file: tradebrain.env
+  volumes:
+    - ../journal:/app/journal
+    - ../brain/config.local.json:/app/brain/config.local.json
+  restart: unless-stopped
+  read_only: true
+  tmpfs: ["/tmp", "/app/.cache"]   # broker instrument cache (re-downloaded daily anyway)
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  stop_grace_period: 90s          # let the autopilot finish a tick and save before it is killed
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+
 services:
   autopilot:
-    build: { context: .., dockerfile: deploy/Dockerfile }
+    <<: *app
     command: ["python", "-m", "tradebrain", "autopilot", "run"]
-    env_file: tradebrain.env
-    volumes:
-      - ../journal:/app/journal
-      - ../brain/config.local.json:/app/brain/config.local.json
-    restart: unless-stopped
   serve:
-    build: { context: .., dockerfile: deploy/Dockerfile }
+    <<: *app
     command: ["python", "-m", "tradebrain", "serve", "--host", "0.0.0.0", "--port", "8080"]
-    env_file: tradebrain.env
-    volumes:
-      - ../journal:/app/journal
-      - ../brain/config.local.json:/app/brain/config.local.json
-    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=5)"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
   caddy:  # HTTPS for the broker redirect URL (needs a domain pointing at this server)
     image: caddy:2
     ports: ["80:80", "443:443"]

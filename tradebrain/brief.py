@@ -188,6 +188,8 @@ def to_html(b: dict) -> str:
                     for s in b["sections"])
     demo = '<div class="banner">⚠ DEMO data (synthetic)</div>' if b["demo"] else ""
     return f"""<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Pre-market brief {e(b['date'])}</title><style>{CSS}</style></head><body><div class="wrap">{demo}
 <div class="card"><h1>☀️ Pre-market brief — {e(b['date'])}</h1><div class="muted">TradeBrain daily brief · <a style="color:var(--blue)" href="../index.html">IPO GMP</a> · <a style="color:var(--blue)" href="../market.html">Market</a> · <a style="color:var(--blue)" href="../agents.html">Agents</a></div></div>{cards}
 <p class="foot">Not financial advice. Paper trade first.</p></div></body></html>"""

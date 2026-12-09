@@ -24,7 +24,6 @@ from __future__ import annotations
 import json
 import math
 import os
-import time
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -232,6 +231,7 @@ class Deps:
     def __init__(self, prices_fn, council_fn, broker: ex.Broker | None, notify_fn, login_url_fn=None):
         self.prices_fn, self.council_fn, self.broker, self.notify_fn = prices_fn, council_fn, broker, notify_fn
         self.login_url_fn = login_url_fn or (lambda: None)
+        self.checkpoint = lambda: None  # run_loop sets this to save the state right around real orders
 
 
 def effective_mode(cfg: dict, state: dict, deps: Deps) -> str:
@@ -375,15 +375,17 @@ def tick(cfg: dict, state: dict, now: datetime, deps: Deps) -> list[dict]:
             continue
         limit = ex.round_tick(px * (1 + s["entry_slippage_pct"] / 100))
         product = product_for(p.get("horizon"))
+        # record the intent BEFORE the order goes out: a crash after the broker accepts it can then never
+        # lead to a second BUY for this symbol today (restart sees it as attempted)
+        state["attempted_today"].append(sym)
+        deps.checkpoint()
         try:
             oid = broker.place(sym, "BUY", qty, "LIMIT", limit, product=product, tag="tb-entry")
         except Exception as exc:
-            state["attempted_today"].append(sym)
             ev("error", f"{sym} entry order failed: {exc}")
             continue
         state["orders_today"] += 1
         state["entries_today"] += 1
-        state["attempted_today"].append(sym)
         funds -= qty * limit
         pos = {"id": f"{sym}-{now:%Y%m%d%H%M%S}", "symbol": sym, "mode": mode, "broker": broker.name, "qty": qty,
                "product": product, "horizon": p.get("horizon"), "hold_days": int(p.get("hold_bars_hint") or 10),
@@ -391,6 +393,7 @@ def tick(cfg: dict, state: dict, now: datetime, deps: Deps) -> list[dict]:
                "status": "pending", "entry_order": oid, "placed_at": now.isoformat(timespec="seconds"),
                "stop_order": None, "exit_order": None, "be_moved": False, "opened": None}
         state["positions"].append(pos)
+        deps.checkpoint()
         deps.notify_fn(f"🟢 {'PAPER' if mode == 'paper' else 'LIVE'} BUY order: {sym}",
                        f"{qty} × limit {limit} = {_money(qty * limit)} · stop {p['stop']} · target {p['target']} · "
                        f"{product} · {p.get('horizon_text')} (size limit: {limiter})")
@@ -732,32 +735,80 @@ def build_deps(cfg: dict, state: dict, source: str | None = None, dry_notify: bo
     return Deps(prices_fn, council_fn, brk, notify_fn, login_url_fn)
 
 
-def run_loop(cfg: dict, interval: int = 60, once: bool = False, source: str | None = None, dry_notify: bool = False) -> None:
-    state = load_state(cfg)
-    deps = build_deps(cfg, state, source, dry_notify)
-    deps.notify_fn("🤖 Autopilot start", status_text(state, cfg))
-    last_live_check = None
-    while True:
-        now = now_ist()
+class SingleInstance:
+    """One autopilot per journal: two loops would each place the same orders."""
+
+    def __init__(self, path: Path):
+        self.path, self.fh = path, None
+
+    def __enter__(self):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.fh = open(self.path, "a+")
         try:
-            poll_telegram(state, cfg, deps)
-        except Exception:
+            import fcntl
+
+            fcntl.flock(self.fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except ImportError:  # non-Unix: best effort
             pass
-        for reply in apply_queued(state, cfg, deps):
-            deps.notify_fn("🤖 Autopilot", reply)
-        # a token saved by the morning login switches paper → live without a restart
-        if settings(cfg)["mode"] == "live" and last_live_check != now.strftime("%H"):
-            last_live_check = now.strftime("%H")
-            deps = build_deps(cfg, state, source, dry_notify)
+        except OSError:
+            self.fh.close()
+            raise SystemExit(f"✕ ek aur autopilot pehle se chal raha hai ({self.path}). Do loops = double orders, isliye band.")
+        return self
+
+    def __exit__(self, *exc):
+        self.fh.close()
+
+
+def run_loop(cfg: dict, interval: int = 60, once: bool = False, source: str | None = None, dry_notify: bool = False) -> None:
+    import signal
+    import threading
+
+    stop = threading.Event()
+
+    def _stop(signum, _frame):  # finish the current tick, save, then exit (docker stop / systemctl stop send SIGTERM)
+        stop.set()
+
+    for sig in (signal.SIGTERM, signal.SIGINT):
         try:
-            tick(cfg, state, now, deps)
-        except Exception as exc:  # keep the loop (and the broker-side stops' supervision) alive; state is saved below
-            _log(state, now, "error", f"tick failed: {exc}")
-            _notify_once(state, deps, f"tick-error-{_hm(now)}", "⚠ Autopilot tick error", str(exc)[:300])
-        if isinstance(deps.broker, ex.PaperBroker):
-            state["paper_cash"] = deps.broker.cash
+            signal.signal(sig, _stop)
+        except ValueError:  # not the main thread (tests)
+            pass
+
+    with SingleInstance(JOURNAL / "autopilot.lock"):
+        state = load_state(cfg)
+
+        def fresh_deps():
+            d = build_deps(cfg, state, source, dry_notify)
+            d.checkpoint = lambda: save_state(state)
+            return d
+
+        deps = fresh_deps()
+        deps.notify_fn("🤖 Autopilot start", status_text(state, cfg))
+        last_live_check = None
+        while not stop.is_set():
+            now = now_ist()
+            try:
+                poll_telegram(state, cfg, deps)
+            except Exception:
+                pass
+            for reply in apply_queued(state, cfg, deps):
+                deps.notify_fn("🤖 Autopilot", reply)
+            # a token saved by the morning login switches paper → live without a restart
+            if settings(cfg)["mode"] == "live" and last_live_check != now.strftime("%H"):
+                last_live_check = now.strftime("%H")
+                deps = fresh_deps()
+            try:
+                tick(cfg, state, now, deps)
+            except Exception as exc:  # keep the loop (and the broker-side stops' supervision) alive; state is saved below
+                _log(state, now, "error", f"tick failed: {exc}")
+                _notify_once(state, deps, f"tick-error-{_hm(now)}", "⚠ Autopilot tick error", str(exc)[:300])
+            if isinstance(deps.broker, ex.PaperBroker):
+                state["paper_cash"] = deps.broker.cash
+            save_state(state)
+            if once:
+                return
+            market = trading_day(now, cfg) and "08:25" <= _hm(now) <= "15:35"
+            stop.wait(interval if market else 300)
         save_state(state)
-        if once:
-            return
-        market = trading_day(now, cfg) and "08:25" <= _hm(now) <= "15:35"
-        time.sleep(interval if market else 300)
+        deps.notify_fn("⏹ Autopilot stopped", "Process band hua (SIGTERM/SIGINT). State save ho gaya; open positions ke "
+                       "stop-loss broker pe lage hain.")
