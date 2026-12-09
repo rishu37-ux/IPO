@@ -10,6 +10,7 @@ import hashlib
 import json
 import math
 import random
+import sys
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
@@ -27,6 +28,25 @@ INDEX_ALIASES = {
     "NASDAQ": "^IXIC",
     "DOW": "^DJI",
 }
+
+# NSE symbols that changed after a corporate action: old → new. The old ticker no longer
+# trades (Yahoo answers 404), so live sources fetch the new one and say so on stderr.
+RENAMED_SYMBOLS = {
+    "TATAMOTORS": "TMPV",  # Tata Motors demerger: passenger vehicles = TMPV (Oct 2025), commercial vehicles listed as TMCV
+}
+_rename_warned: set[str] = set()
+
+
+def resolve_renamed(symbol: str, market: str = "IN") -> str:
+    """Map a retired NSE ticker to its current one (warns once per symbol)."""
+    s = symbol.strip().upper()
+    new = RENAMED_SYMBOLS.get(s) if market.upper() == "IN" else None
+    if not new:
+        return symbol
+    if s not in _rename_warned:
+        _rename_warned.add(s)
+        print(f"ℹ {s} अब NSE पर {new} है (symbol बदल गया) — {new} का data ले रहे हैं।", file=sys.stderr)
+    return new
 
 INTERVAL_SECONDS = {"1m": 60, "2m": 120, "5m": 300, "15m": 900, "30m": 1800, "60m": 3600, "1h": 3600, "1d": 86400, "1wk": 604800}
 
@@ -204,6 +224,7 @@ def get_series(symbol: str, interval: str = "1d", range_: str = "6mo", source: s
         return s
     if source.startswith("csv:"):
         return load_csv(source[4:], symbol.upper(), interval)
+    symbol = resolve_renamed(symbol, market)
     if source in ("kite", "upstox"):
         from . import broker
 

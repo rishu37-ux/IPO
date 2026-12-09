@@ -452,7 +452,7 @@ def register(sub, data_args):
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_flows)
 
-    p = sub.add_parser("delivery", help="delivery % from NSE bhavcopy: fetch, show, top, import")
+    p = sub.add_parser("delivery", help="delivery %% from NSE bhavcopy: fetch, show, top, import")
     p.add_argument("action", choices=["show", "top", "fetch", "import"])
     p.add_argument("symbols", nargs="*")
     p.add_argument("--days", type=int, default=20)
