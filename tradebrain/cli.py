@@ -28,15 +28,37 @@ def _source(args, cfg: dict) -> str:
     return "auto" if src == "yahoo" else src
 
 
-def _series(args, symbol: str, cfg: dict):
-    source = _source(args, cfg)
+def _interval_range(args, cfg: dict) -> tuple[str, str]:
     interval = args.interval or cfg["default_interval"]
-    range_ = args.range or (cfg["default_range"] if interval not in ("1d", "1wk") else "1y")
+    return interval, args.range or (cfg["default_range"] if interval not in ("1d", "1wk") else "1y")
+
+
+def _series(args, symbol: str, cfg: dict):
     try:
-        return data.get_series(symbol, interval, range_, source, cfg["market"])
+        return data.get_series(symbol, *_interval_range(args, cfg), _source(args, cfg), cfg["market"])
     except data.DataError as exc:
         sys.exit(f"✕ {exc}\n  Live data नहीं मिला। Offline practice के लिए --demo, अपनी file के लिए --csv PATH, "
                  "या broker data के लिए --source kite|upstox दें।")
+
+
+def _series_many(args, symbols, cfg: dict) -> list:
+    """Fetch several symbols; one failing symbol is reported and skipped, not fatal."""
+    if getattr(args, "demo", False):
+        return [_series(args, sym, cfg) for sym in symbols]
+    out, failed = [], []
+    for sym in symbols:
+        try:
+            out.append(data.get_series(sym, *_interval_range(args, cfg), _source(args, cfg), cfg["market"]))
+        except data.DataError as exc:
+            failed.append(sym)
+            print(f"⚠ {sym} छोड़ा: {exc}", file=sys.stderr)
+    if symbols and not out:
+        sys.exit("✕ किसी भी symbol का live data नहीं मिला। Offline practice के लिए --demo, अपनी file के लिए --csv PATH, "
+                 "या broker data के लिए --source kite|upstox दें।")
+    if failed:
+        print(f"⚠ {len(failed)} symbol छोड़े: {', '.join(failed)}. Watchlist में symbol सही करें "
+              "(python -m tradebrain brain set watchlist …).", file=sys.stderr)
+    return out
 
 
 def _data_args(p):
@@ -58,7 +80,7 @@ def cmd_scan(args, cfg):
     symbols = args.symbols or cfg.get("watchlist") or []
     if not symbols:
         sys.exit("Watchlist खाली है — symbols दें या brain/config.local.json में watchlist भरें।")
-    rows = scanner.scan([_series(args, s, cfg) for s in symbols])
+    rows = scanner.scan(_series_many(args, symbols, cfg))
     lines = [f"{'SYMBOL':<14}{'LAST':>11}{'CHG%':>7}{'RSI':>6}{'SCORE':>7}  BIAS     SIGNALS"]
     for r in rows:
         if "error" in r:
@@ -283,7 +305,7 @@ def cmd_market(args, cfg):
     bench = _series(args, bench_sym, cfg)
     state = trends.trend_state(bench)
     stocks = [s for s in cfg.get("watchlist") or [] if not data.normalize_symbol(s, mkt).startswith("^")]  # breadth = stocks only
-    wl = [_series(args, s, cfg) for s in stocks]
+    wl = _series_many(args, stocks, cfg)
     br = trends.breadth(wl)
     vix = None
     if mkt == "IN" and not args.demo and not args.csv:
@@ -343,8 +365,7 @@ def cmd_trend(args, cfg):
     bench_sym = cfg.get("benchmark") or trends.BENCHMARK.get(cfg["market"].upper(), "^NSEI")
     bench = _series(args, bench_sym, cfg)
     states = []
-    for sym in symbols:
-        s = _series(args, sym, cfg)
+    for s in _series_many(args, symbols, cfg):
         st = trends.trend_state(s)
         if "error" not in st:
             rs = trends.relative_strength(s, bench)
@@ -365,8 +386,7 @@ def cmd_buzz(args, cfg):
     _daily(args)
     symbols = args.symbols or cfg.get("watchlist") or []
     rows = []
-    for sym in symbols:
-        s = _series(args, sym, cfg)
+    for s in _series_many(args, symbols, cfg):
         va = searchtrends.volume_attention(s)
         if "error" in va:
             rows.append(va)

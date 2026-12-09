@@ -58,7 +58,7 @@ Python 3.10+ चाहिए। Engine में कोई extra package नह�
 
 ```bash
 python -m tradebrain scan --demo                      # watchlist scan (demo data)
-python -m tradebrain plan TATAMOTORS --html reports/tm.html
+python -m tradebrain plan TMPV --html reports/tmpv.html
 python -m tradebrain levels NIFTY
 python -m tradebrain odds SBIN --entry 800 --stop 792 --target 816
 python -m tradebrain size --entry 1500 --stop 1485

@@ -14,7 +14,7 @@ description: Alerts on price, % change, RSI, 20-bar breakout or breakdown, unusu
 ```bash
 python -m tradebrain alert add RELIANCE --above 1500 --note "breakout level"
 python -m tradebrain alert add SBIN --below 780 --rsi-below 30
-python -m tradebrain alert add TATAMOTORS --breakout --interval 15m --repeat   # repeat = at most once a day
+python -m tradebrain alert add TMPV --breakout --interval 15m --repeat   # repeat = at most once a day
 python -m tradebrain alert add INFY --rvol 2.5 --change-above 3
 python -m tradebrain alert add "Green Energy" --gmp-above 50                  # IPO (name from docs/data/ipos.json)
 python -m tradebrain alert list

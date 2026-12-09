@@ -29,8 +29,14 @@ def _get(sym, iv):
     return data.get_series(sym, iv, "2y", "demo", "IN")
 
 
+# Pinned so these demo-data scenarios don't change when the default watchlist in
+# brain/config.json is edited (demo series are seeded by symbol name).
+TEST_WATCHLIST = ["RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "TCS", "SBIN", "TATAMOTORS", "BHARTIARTL", "NIFTY", "BANKNIFTY"]
+
+
 def _cfg(**kw):
     cfg = config.load()
+    cfg["watchlist"] = list(TEST_WATCHLIST)
     cfg.update(kw)
     return cfg
 
