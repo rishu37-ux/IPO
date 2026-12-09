@@ -128,3 +128,120 @@ def plan_html(series, plan: dict, currency: str = "₹") -> str:
 <p class="foot">Time Machine = इस stock के अपने पुराने returns से {o['runs']:,} random future replays (drift: {e(o['drift'])}). यह forecast नहीं है।
 Paper trading पहले। यह निवेश सलाह नहीं है।</p>
 </div></body></html>"""
+
+
+QUAD_COLORS = {"Leading": "#3ecf8e", "Weakening": "#ffb547", "Lagging": "#ff6b6b", "Improving": "#7c95ff"}
+
+
+def _rrg(sectors: list[dict], W: int = 900, H: int = 500) -> str:
+    """Relative Rotation Graph: x = RS-ratio, y = RS-momentum, 100/100 is the benchmark."""
+    if not sectors:
+        return '<p class="muted">Sector data नहीं मिला।</p>'
+    xs = [s["rs_ratio"] for s in sectors]
+    ys = [s["rs_momentum"] for s in sectors]
+    span = max(2.0, max(abs(v - 100) for v in xs + ys) * 1.35)  # scale on today's dots; tails get clipped
+    lo, hi = 100 - span, 100 + span
+    P = 36
+
+    def X(v):
+        return P + (v - lo) / (hi - lo) * (W - 2 * P)
+
+    def Y(v):
+        return H - P - (v - lo) / (hi - lo) * (H - 2 * P)
+
+    cx, cy = X(100), Y(100)
+    out = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Sector rotation graph">',
+           f'<defs><clipPath id="rrgclip"><rect x="{P}" y="{P}" width="{W - 2 * P}" height="{H - 2 * P}"/></clipPath></defs>']
+    quads = [("Improving", P, P, cx - P, cy - P), ("Leading", cx, P, W - P - cx, cy - P),
+             ("Lagging", P, cy, cx - P, H - P - cy), ("Weakening", cx, cy, W - P - cx, H - P - cy)]
+    for name, x, y, w, h in quads:
+        out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{QUAD_COLORS[name]}" opacity="0.07"/>')
+        tx = x + 8 if name in ("Improving", "Lagging") else x + w - 8
+        anchor = "start" if name in ("Improving", "Lagging") else "end"
+        ty = y + 18 if name in ("Improving", "Leading") else y + h - 8
+        out.append(f'<text x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}" fill="{QUAD_COLORS[name]}" font-size="13" font-weight="700">{name}</text>')
+    out.append(f'<line x1="{cx:.1f}" x2="{cx:.1f}" y1="{P}" y2="{H - P}" stroke="#3a4152"/>')
+    out.append(f'<line x1="{P}" x2="{W - P}" y1="{cy:.1f}" y2="{cy:.1f}" stroke="#3a4152"/>')
+    out.append(f'<text x="{W / 2:.0f}" y="{H - 8}" text-anchor="middle" fill="#6b7385" font-size="11">RS-Ratio (strength vs benchmark) →</text>')
+    out.append(f'<text x="12" y="{H / 2:.0f}" fill="#6b7385" font-size="11" transform="rotate(-90 12 {H / 2:.0f})" text-anchor="middle">RS-Momentum →</text>')
+    out.append('<g clip-path="url(#rrgclip)">')
+    for s in sectors:  # tails first so dots sit on top
+        pts = s.get("tail", [])[-3:] + [[s["rs_ratio"], s["rs_momentum"]]]
+        if len(pts) > 1:
+            col = QUAD_COLORS[s["quadrant"]]
+            line = " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in pts)
+            out.append(f'<polyline points="{line}" fill="none" stroke="{col}" stroke-width="1.2" opacity="0.35"/>')
+            out += [f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="1.8" fill="{col}" opacity="0.45"/>' for a, b in pts[:-1]]
+    out.append("</g>")
+    dots = [(X(s["rs_ratio"]), Y(s["rs_momentum"])) for s in sectors]
+    boxes: list[tuple[float, float, float, float]] = []
+
+    def free(x0, y0, w, h):
+        if x0 < P or x0 + w > W - P or y0 < P or y0 + h > H - P:
+            return False
+        if any(not (x0 + w < bx or bx + bw < x0 or y0 + h < by or by + bh < y0) for bx, by, bw, bh in boxes):
+            return False
+        return not any(x0 - 6 < dx < x0 + w + 6 and y0 - 6 < dy < y0 + h + 6 for dx, dy in dots)
+
+    for s, (x, y) in zip(sectors, dots):
+        col = QUAD_COLORS[s["quadrant"]]
+        name = html.escape(s["sector"])
+        w, h = len(s["sector"]) * 7 + 4, 14
+        spot = None
+        for dx, dy in ((11, -7), (-11 - w, -7), (-w / 2, -24), (-w / 2, 10), (11, -20), (11, 6), (-11 - w, -20), (-11 - w, 6)):
+            if free(x + dx, y + dy, w, h):
+                spot = (x + dx, y + dy)
+                break
+        if spot is None:
+            spot = (x + 11, y - 7)
+        boxes.append((spot[0], spot[1], w, h))
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{col}" stroke="#0f1218" stroke-width="2">'
+                   f'<title>{name}: RS {s["rs_ratio"]} · Mom {s["rs_momentum"]} · {s["quadrant"]}</title></circle>')
+        out.append(f'<text x="{spot[0] + 2:.1f}" y="{spot[1] + 11:.1f}" fill="#e8ebf2" font-size="12">{name}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
+def _bar(label: str, pct: float | None) -> str:
+    if pct is None:
+        return ""
+    col = "#3ecf8e" if pct >= 60 else "#ffb547" if pct >= 40 else "#ff6b6b"
+    return (f'<div style="display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;margin:6px 0">'
+            f'<span class="muted">{label}</span><div style="height:10px;background:#1f2430;border-radius:5px;overflow:hidden">'
+            f'<div style="width:{max(0, min(100, pct)):.0f}%;height:100%;background:{col}"></div></div><b>{pct:.0f}%</b></div>')
+
+
+def market_html(res: dict) -> str:
+    e = html.escape
+    b, br, rg = res["benchmark"], res["breadth"], res["regime"]
+    vcls = "go" if rg["verdict"] == "RISK-ON" else "no" if rg["verdict"] == "RISK-OFF" else "wait"
+    demo = '<div class="banner">⚠ DEMO data (synthetic) — असली market नहीं।</div>' if res.get("demo") else ""
+    pct = lambda x: "—" if x is None else f"{x:+.1f}%"
+    kv = lambda k, v: f'<div class="kv"><div class="k">{k}</div><div class="v">{v}</div></div>'
+    rows = "".join(
+        f'<tr><td><b>{e(s["sector"])}</b></td><td style="color:{QUAD_COLORS[s["quadrant"]]}">{s["quadrant"]}</td>'
+        f'<td>{s["rs_ratio"]:.1f}</td><td>{s["rs_momentum"]:.1f}</td><td>{pct(s["ret_1m"])}</td><td>{e(s["trend"])}</td></tr>'
+        for s in res["sectors"])
+    breadth_html = ""
+    if br.get("count"):
+        breadth_html = (f'<div class="card"><b>Breadth</b> <span class="muted">({br["count"]} watchlist stocks)</span>'
+                        + _bar("Advancers today", br["advancers"] / br["count"] * 100)
+                        + _bar("Above EMA20", br["pct_above_ema20"]) + _bar("Above EMA50", br["pct_above_ema50"])
+                        + f'<div class="muted">20-day highs {br["new_highs_20"]} · lows {br["new_lows_20"]} → <b style="color:var(--text)">{e(br["mood"])}</b></div></div>')
+    notes = "".join(f"<li>{e(n)}</li>" for n in rg["notes"]) or "<li>—</li>"
+    return f"""<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Trends — {e(b['symbol'])}</title><style>{CSS}</style></head><body><div class="wrap">
+{demo}
+<div class="card"><div class="row"><div><h1>🌐 Market Trends · {e(b['symbol'])}</h1>
+<div class="muted">{e(b['trend'])} · {e(b['regime'])}</div></div><div class="decision {vcls}">{e(rg['verdict'])}</div></div></div>
+<div class="card"><div class="grid">
+{kv("Last", f"{b['last']:,.2f}")}{kv("1 Week", pct(b['ret_1w']))}{kv("1 Month", pct(b['ret_1m']))}{kv("3 Months", pct(b['ret_3m']))}
+{kv("From 52W high", pct(b['from_52w_high_pct']))}{kv("ADX", "—" if b['adx'] is None else f"{b['adx']:.0f}")}
+{kv("India VIX", "—" if res.get('vix') is None else f"{res['vix']:.2f}")}{kv("Bias", e(rg['bias']))}{kv("Position size", e(rg['position_size']))}
+</div></div>
+{breadth_html}
+<div class="card"><b>Sector rotation</b> <span class="muted">— Leading → Weakening → Lagging → Improving (clockwise) · tail = पिछले 4 हफ़्ते</span>{_rrg(res['sectors'])}
+<table><tr class="muted"><td>Sector</td><td>Quadrant</td><td>RS</td><td>Mom</td><td>1M</td><td>Trend</td></tr>{rows}</table></div>
+<div class="card"><b>Game plan</b><ul><li>Preferred setups: {e(', '.join(rg['preferred_setups']))}</li>{notes}</ul></div>
+<p class="foot">Trend = EMA 20/50/200, ADX, swing structure. Sector rotation = relative strength vs benchmark (RRG style). यह निवेश सलाह नहीं है।</p>
+</div></body></html>"""

@@ -12,6 +12,21 @@
 - **F&O:** lot sizes और expiry days SEBI/NSE समय-समय पर बदलते हैं — हमेशा latest NSE circular देखें
 - **Big-event days:** RBI policy, Union Budget, quarterly results, US Fed, CPI data, expiry day
 
+## Sector indices (Yahoo symbols, verify they load)
+Bank `^NSEBANK` · IT `^CNXIT` · Auto `^CNXAUTO` · Pharma `^CNXPHARMA` · FMCG `^CNXFMCG` · Metal `^CNXMETAL` · Realty `^CNXREALTY` · Energy `^CNXENERGY` · PSU Bank `^CNXPSUBANK` · Media `^CNXMEDIA` · Infra `^CNXINFRA` · Fin Service `NIFTY_FIN_SERVICE.NS`.
+`brain/config.json` में `"sectors": {"Name": "SYMBOL"}` से बदल सकते हैं।
+
+## Market trends: पढ़ने का तरीका
+- **RRG quadrants** (relative strength vs Nifty): Improving → Leading → Weakening → Lagging (clockwise). Leading/Improving में longs, Lagging में shorts।
+- **Breadth**: watchlist का % EMA50 के ऊपर — 70%+ broad strength, 30%− broad weakness; index ऊपर और breadth नीचे = कमज़ोर rally।
+- **ADX** ≥ 25 trending, < 20 range-bound।
+
+## Search trends (Google Trends)
+- Values 0–100 relative हैं (उस window/region में peak = 100), absolute searches नहीं।
+- Granularity window पर निर्भर है: छोटी window (कुछ महीने) में daily, लंबी (5 साल तक) में weekly, उससे लंबी में monthly।
+- "Breakout" related query = search 5000%+ बढ़ी — नया theme।
+- Retail hype अक्सर late stage में आता है — price confirmation के बिना trade नहीं।
+
 ## IPO basics
 - **GMP (Grey Market Premium):** unofficial, unregulated indicator — listing price की guarantee नहीं
 - **Subscription:** QIB (institutions), NII/HNI, Retail; QIB demand को सबसे मज़बूत signal माना जाता है

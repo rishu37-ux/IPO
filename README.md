@@ -1,6 +1,6 @@
 # 📈 TradeBrain: Claude Day-Trader Skills + IPO GMP Tracker
 
-**15 Claude skills + a Python engine + a 🧠 brain (memory)** for day trading and IPOs in the Indian market (NSE/BSE), with US stocks supported too.
+**17 Claude skills + a Python engine + a 🧠 brain (memory)** for day trading and IPOs in the Indian market (NSE/BSE), with US stocks supported too.
 Paper trading by default. Free, no signup, no API key.
 
 > ⚠️ **Not financial advice.** यह tool सिर्फ सीखने और analysis के लिए है। Trading में पैसा डूब सकता है।
@@ -28,6 +28,8 @@ TRADE PLAN   ✓ SETUP   ✓ NEWS   ✓ ENTRY   ✓ TARGET   ✓ STOP   ✓ SIZE
 | 13 | `/trader-premarket` | Morning brief: global cues, Nifty/BankNifty CPR, VIX, game plan |
 | 14 | `/trader-review` | EOD/weekly review, which updates the brain |
 | 15 | `/trader-brain` | Onboarding, profile, capital/risk settings, health check |
+| 16 | `/trader-trends` | **Market trends**: index trend + regime (risk-on/off), breadth, **sector rotation (RRG)**, relative strength, momentum ranking |
+| 17 | `/trader-buzz` | **Search trends**: Google Trends spikes & hype phase, rising/breakout queries, unusual-volume attention, buzz-vs-price read |
 
 ### 🧠 Brain kya hai?
 `brain/` folder Claude की memory है: आपके **hard rules**, **profile**, **playbook (setups)**, **market knowledge** और **lessons**।
@@ -59,7 +61,15 @@ python -m tradebrain backtest HDFCBANK --interval 1d --range 2y
 python -m tradebrain options payoff --spot 24000 --legs "+1 call 24000 @120, -1 call 24200 @50" --lot 75
 python -m tradebrain ipo --active
 python -m tradebrain brain check
+python -m tradebrain market --html reports/market.html   # market regime + sector rotation chart
+python -m tradebrain trend RELIANCE TCS INFY             # trend, RS quadrant, momentum rank
+python -m tradebrain buzz                                # unusual volume leaders
+python -m tradebrain search --csv multiTimeline.csv --related relatedQueries.csv --symbol IRFC
 ```
+
+### 🔎 Search trends कैसे लाएँ
+[trends.google.com](https://trends.google.com) → Explore → terms डालें (जैसे `ipo gmp`, stock या IPO का नाम, `solar stocks`) → Region: India → हर chart के ऊपर **⬇ download**।
+`multiTimeline.csv` (interest over time) और `relatedQueries.csv` (rising/breakout searches) को `search` command में दें। Format के examples `tests/fixtures/` में हैं (synthetic)।
 
 - **Live data:** Yahoo Finance (`RELIANCE` → `RELIANCE.NS`, `NIFTY` → `^NSEI`, `BANKNIFTY` → `^NSEBANK`). US stocks के लिए `python -m tradebrain brain set market US`।
 - **Offline:** `--demo` (synthetic data, हमेशा "DEMO" label के साथ) या `--csv yourfile.csv` (Date, Open, High, Low, Close, Volume)।

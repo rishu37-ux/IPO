@@ -13,6 +13,7 @@ This skill runs all the others in order. Use it whenever the user names a stock 
 3. Reply in the user's language (default Hinglish), short and scannable.
 
 ## Steps
+0. **MARKET** (once per session): `python -m tradebrain market --no-sectors` (or `/trader-trends` for the full view). If the regime is RISK-OFF, a long plan needs an extra reason; if it says size half, pass that on. Also check `python -m tradebrain trend SYMBOL`: a stock in a **Lagging** RS quadrant is a weak long candidate.
 1. **SETUP**: `python -m tradebrain scan SYMBOL` (add `--interval 5m` for intraday or `--interval 1d` for swing). Note the bias and signals.
 2. **NEWS**: follow `/trader-news` for SYMBOL. Look for results, block deals, SEBI or RBI actions, rating changes and sector news from the last 24–48 h. A big event within the holding period means size half or skip (rule 7).
 3. **LEVELS**: `python -m tradebrain levels SYMBOL` for pivots, CPR and swing levels.
@@ -26,6 +27,7 @@ This skill runs all the others in order. Use it whenever the user names a stock 
 ## Output template
 ```
 📊 SYMBOL — LONG/SHORT (interval)          DECISION: GO (paper) / WAIT / NO-TRADE
+Market: RISK-ON / OFF / MIXED · stock trend … · RS quadrant …
 TRADE PLAN  ✓SETUP  ✓NEWS  ✓ENTRY  ✓TARGET  ✓STOP  ✓SIZE  ✓ODDS
 Entry ₹… | Stop ₹… | Target ₹… (T1 ₹…) | R:R … | Qty … | Max loss ₹…
 Time Machine: target …% · stop …% · expected …R (10,000 replays)

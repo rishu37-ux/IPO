@@ -16,7 +16,8 @@ description: Chart scanner. Scans the watchlist or given symbols for breakouts, 
 3. Show the top 5 by |score| as a table: Symbol, Last, Chg%, RSI, Score, Bias, Signals.
 4. Map each signal to a playbook setup (`brain/playbook.md`) and name it.
 5. Point out risks: RSI > 75 or < 25 (stretched), `near_resistance` on a long, wide CPR (choppy day).
-6. Offer `/trader` on the best 1–2 names. Don't give a plan for all of them; focus matters.
+6. **Filter by trend**: run `python -m tradebrain trend <top names>`. Prefer longs in Leading or Improving RS quadrants and shorts in Lagging ones. Mention the market regime if known.
+7. Offer `/trader` on the best 1–2 names. Don't give a plan for all of them; focus matters.
 
 ## Tips
 - No live data (offline, blocked)? Say so and offer `--demo` for practice or `--csv file.csv`.

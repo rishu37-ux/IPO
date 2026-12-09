@@ -4,6 +4,7 @@ This repo is a **day-trading copilot**. Claude runs the `/trader-*` skills, the 
 Talk to the user in **Hinglish** (Hindi + English) unless they write in another language.
 
 ## 🧠 Brain protocol (every trading task)
+0. **Big picture first:** for any trade idea, know the market regime (`python -m tradebrain market --no-sectors`) and the stock's RS quadrant (`trend SYMBOL`).
 1. **Read first:** `brain/rules.md` (hard rules), `brain/profile.md` (who the trader is), `brain/lessons.md` (past learnings), and `python -m tradebrain brain show` (numbers).
 2. **Do the work** with the matching skill below. Always run engine commands from the repo root.
 3. **Learn after:** closed trades go to the journal. A clear insight becomes one line via `python -m tradebrain journal lesson --text "…" --tag …`.
@@ -25,6 +26,8 @@ Talk to the user in **Hinglish** (Hindi + English) unless they write in another 
 | "option greeks", "spread payoff", "IV" | `/trader-options` |
 | "IPO", "GMP", "apply karein?" | `/trader-ipo` |
 | "pre-market", "aaj market kaisa" | `/trader-premarket` |
+| "market trend", "kaunsa sector chal raha", "sector rotation", "strong stocks" | `/trader-trends` |
+| "search trends", "trending stocks", "hype", "Google Trends", "buzz" | `/trader-buzz` |
 | "review", "aaj kaisa gaya" | `/trader-review` |
 | "setup", "profile", "capital change" | `/trader-brain` |
 
@@ -41,6 +44,10 @@ python -m tradebrain journal stats|add|lesson …
 python -m tradebrain backtest SYMBOL [--strategy all|ema_cross|breakout|rsi_reversion|supertrend]
 python -m tradebrain options price|iv|payoff …
 python -m tradebrain ipo [--active]
+python -m tradebrain market [--no-sectors] [--html reports/market.html]   # regime, breadth, sector rotation
+python -m tradebrain trend [SYMBOLS]                                     # trend + RS quadrant + momentum rank
+python -m tradebrain buzz [SYMBOLS]                                      # unusual volume (RVOL) attention
+python -m tradebrain search --csv multiTimeline.csv [--related relatedQueries.csv] [--symbol X --term "x"]
 python -m tradebrain brain show|check|set KEY VALUE
 ```
 Add `--json` to any command for machine-readable output.

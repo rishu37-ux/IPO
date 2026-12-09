@@ -7,7 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-from . import backtest, config, data, ipo, journal, levels, options, paper, plan, report, risk, scanner
+from . import backtest, config, data, ipo, journal, levels, options, paper, plan, report, risk, scanner, searchtrends, trends
+from . import indicators as ind
 from . import timemachine as tm
 
 
@@ -228,6 +229,176 @@ def cmd_brain(args, cfg):
     _out(args, cfg, json.dumps(cfg, indent=2, ensure_ascii=False))
 
 
+def _daily(args):
+    """Trend tools read daily bars unless the user asks otherwise."""
+    if not args.interval:
+        args.interval = "1d"
+    if not args.range:
+        args.range = "1y"
+    return args
+
+
+def _pct(x, d=1):
+    return "—" if x is None else f"{x:+.{d}f}%"
+
+
+def cmd_market(args, cfg):
+    _daily(args)
+    mkt = cfg["market"].upper()
+    bench_sym = cfg.get("benchmark") or trends.BENCHMARK.get(mkt, "^NSEI")
+    bench = _series(args, bench_sym, cfg)
+    state = trends.trend_state(bench)
+    stocks = [s for s in cfg.get("watchlist") or [] if not data.normalize_symbol(s, mkt).startswith("^")]  # breadth = stocks only
+    wl = [_series(args, s, cfg) for s in stocks]
+    br = trends.breadth(wl)
+    vix = None
+    if mkt == "IN" and not args.demo and not args.csv:
+        try:
+            vix = data.get_series("^INDIAVIX", "1d", "1mo", "auto", mkt).last.c
+        except data.DataError:
+            vix = None
+    sectors = []
+    if not args.no_sectors:
+        sec_map = cfg.get("sectors") or (trends.SECTORS_IN if mkt == "IN" else trends.SECTORS_US)
+        for name, sym in sec_map.items():
+            try:
+                ss = _series_soft(args, sym, cfg)
+            except data.DataError:
+                continue
+            rs = trends.relative_strength(ss, bench)
+            ts = trends.trend_state(ss)
+            if "error" in rs or "error" in ts:
+                continue
+            sectors.append({"sector": name, "symbol": sym, **rs, "trend": ts["trend"], "ret_1m": ts["ret_1m"]})
+        order = {"Leading": 0, "Improving": 1, "Weakening": 2, "Lagging": 3}
+        sectors.sort(key=lambda x: (order[x["quadrant"]], -x["rs_ratio"]))
+    regime = trends.market_regime(state, br if br.get("count") else None, vix)
+    res = {"benchmark": state, "breadth": br, "vix": vix, "sectors": sectors, "regime": regime, "demo": bench.is_demo}
+
+    lines = [("⚠ DEMO DATA\n" if bench.is_demo else "") + f"🌐 MARKET — {bench_sym}  {state['last']:,.2f}",
+             f"Trend: {state['trend']} (score {state['score']}) · {state['regime']} · ADX {state['adx'] or 0:.0f}",
+             f"Returns: 1W {_pct(state['ret_1w'])} · 1M {_pct(state['ret_1m'])} · 3M {_pct(state['ret_3m'])} · from 52W high {_pct(state['from_52w_high_pct'])}"]
+    if vix is not None:
+        lines.append(f"India VIX: {vix:.2f}")
+    if br.get("count"):
+        lines.append(f"Breadth ({br['count']} watchlist): A/D {br['advancers']}/{br['decliners']} · >EMA20 {br['pct_above_ema20']}% · "
+                     f">EMA50 {br['pct_above_ema50']}% · 20D highs {br['new_highs_20']} / lows {br['new_lows_20']} → {br['mood']}")
+    if sectors:
+        lines.append("\nSector rotation (vs benchmark):")
+        lines.append(f"  {'SECTOR':<13}{'QUADRANT':<11}{'RS':>7}{'MOM':>8}{'1M':>8}  TREND")
+        for x in sectors:
+            lines.append(f"  {x['sector']:<13}{x['quadrant']:<11}{x['rs_ratio']:>7.1f}{x['rs_momentum']:>8.1f}{_pct(x['ret_1m']):>8}  {x['trend']}")
+    lines += ["", f"REGIME: {regime['verdict']} · bias {regime['bias']} · size {regime['position_size']}",
+              "Setups: " + ", ".join(regime["preferred_setups"])] + [f"  • {n}" for n in regime["notes"]]
+    if args.html:
+        from pathlib import Path as _P
+        _P(args.html).parent.mkdir(parents=True, exist_ok=True)
+        _P(args.html).write_text(report.market_html(res), encoding="utf-8")
+        lines.append(f"\nHTML report: {args.html}")
+    _out(args, res, "\n".join(lines))
+
+
+def _series_soft(args, symbol, cfg):
+    """Like _series but raises instead of exiting (one bad sector shouldn't kill the report)."""
+    source = "demo" if args.demo else f"csv:{args.csv}" if args.csv else "auto"
+    return data.get_series(symbol, args.interval, args.range, source, cfg["market"])
+
+
+def cmd_trend(args, cfg):
+    _daily(args)
+    symbols = args.symbols or cfg.get("watchlist") or []
+    bench_sym = cfg.get("benchmark") or trends.BENCHMARK.get(cfg["market"].upper(), "^NSEI")
+    bench = _series(args, bench_sym, cfg)
+    states = []
+    for sym in symbols:
+        s = _series(args, sym, cfg)
+        st = trends.trend_state(s)
+        if "error" not in st:
+            rs = trends.relative_strength(s, bench)
+            if "error" not in rs:  # missing RS shouldn't drop the stock from the ranking
+                st.update({k: v for k, v in rs.items() if k != "symbol"})
+        states.append(st)
+    ranked = trends.rank_momentum(states)
+    lines = [f"{'SYMBOL':<14}{'TREND':<18}{'1M':>8}{'3M':>8}{'52WH':>8}{'ADX':>5}  {'RS QUAD':<10} REGIME"]
+    for r in ranked:
+        lines.append(f"{r['symbol']:<14}{r['trend']:<18}{_pct(r['ret_1m']):>8}{_pct(r['ret_3m']):>8}{_pct(r['from_52w_high_pct'], 0):>8}"
+                     f"{(r['adx'] or 0):>5.0f}  {r.get('quadrant', '—'):<10} {r['regime']}")
+    if any(r.get("demo") for r in ranked):
+        lines.append("\n⚠ DEMO data (synthetic)")
+    _out(args, ranked, "\n".join(lines))
+
+
+def cmd_buzz(args, cfg):
+    _daily(args)
+    symbols = args.symbols or cfg.get("watchlist") or []
+    rows = []
+    for sym in symbols:
+        s = _series(args, sym, cfg)
+        va = searchtrends.volume_attention(s)
+        if "error" in va:
+            rows.append(va)
+            continue
+        st = trends.trend_state(s)
+        r = ind.rsi(s.closes)[-1]
+        va.update({"trend": st.get("trend"), "rsi": r, **searchtrends.attention_vs_price(None, va, st, r)})
+        rows.append(va)
+    rows.sort(key=lambda x: -(x.get("rvol") or 0))
+    lines = [f"{'SYMBOL':<14}{'RVOL':>6}{'RVOL5':>7}{'CHG%':>7}  {'ATTENTION':<10}{'TREND':<18}READ"]
+    for r in rows:
+        if "error" in r:
+            lines.append(f"{r['symbol']:<14} {r['error']}")
+            continue
+        lines.append(f"{r['symbol']:<14}{r['rvol']:>6.2f}{r['rvol_5']:>7.2f}{r['change_pct']:>7.2f}  {r['attention']:<10}{r['trend']:<18}{r['read']}")
+    if any(r.get("demo") for r in rows):
+        lines.append("\n⚠ DEMO data (synthetic)")
+    lines.append("Search buzz (Google Trends) के लिए: python -m tradebrain search --csv multiTimeline.csv")
+    _out(args, rows, "\n".join(lines))
+
+
+def cmd_search(args, cfg):
+    res = {}
+    lines = []
+    if args.csv:
+        try:
+            parsed = searchtrends.parse_interest_csv(open(args.csv, encoding="utf-8-sig").read())
+        except (OSError, searchtrends.TrendsError) as exc:
+            sys.exit(f"✕ {exc}")
+        rows = searchtrends.analyze_interest(parsed)
+        res["interest"] = rows
+        lines.append(f"🔎 Search interest ({len(parsed['dates'])} points, {parsed['dates'][0]} → {parsed['dates'][-1]}{', ' + parsed['geo'] if parsed['geo'] else ''})")
+        for r in rows:
+            lines.append(f"  {r['term']:<24} {r['sparkline']}  now {r['latest']:>5.0f} · z {r['z_score']:+.1f} · mom {r['momentum_pct']:+.0f}% · "
+                         f"{r['pct_of_peak']:.0f}% of peak → {r['phase']}")
+            lines.append(f"  {'':<24} {r['hint']}")
+        if args.symbol and rows:
+            pargs = _daily(argparse.Namespace(**{**vars(args), "csv": None}))  # --csv here is the Trends file, not prices
+            s = _series(pargs, args.symbol, cfg)
+            st = trends.trend_state(s)
+            va = searchtrends.volume_attention(s)
+            rsi_now = ind.rsi(s.closes)[-1]
+            want = (args.term or args.symbol).lower()
+            pick = next((r for r in rows if r["term"].lower() == want), None) or next(
+                (r for r in rows if want in r["term"].lower() or r["term"].lower() in want), rows[0])
+            combo = searchtrends.attention_vs_price(pick["phase"], va if "error" not in va else None, st, rsi_now)
+            res["vs_price"] = {"symbol": s.symbol, "term": pick["term"], "trend": st.get("trend"), "rsi": rsi_now, **combo}
+            lines.append(f"\n{s.symbol}: price {st.get('trend')} · RSI {rsi_now or 0:.0f} · buzz '{pick['term']}' {pick['phase']}"
+                         f"\n→ {combo['read']}: {combo['action']}" + ("  ⚠ DEMO price data" if s.is_demo else ""))
+    if args.related:
+        try:
+            rel = searchtrends.parse_related_csv(open(args.related, encoding="utf-8-sig").read())
+        except OSError as exc:
+            sys.exit(f"✕ {exc}")
+        res["related"] = rel
+        lines.append("\n🚀 Rising searches:")
+        lines += [f"  {x['query']:<40} {x['label']}" for x in rel["rising"][:15]] or ["  —"]
+        lines.append("🏆 Top searches:")
+        lines += [f"  {x['query']:<40} {x['label']}" for x in rel["top"][:10]] or ["  —"]
+    if not res:
+        sys.exit("Google Trends CSV दें: --csv multiTimeline.csv और/या --related relatedQueries.csv\n"
+                 "(trends.google.com → Explore → chart के ऊपर ⬇ download)")
+    _out(args, res, "\n".join(lines))
+
+
 # ---------------- parser ----------------
 
 def build_parser() -> argparse.ArgumentParser:
@@ -350,6 +521,33 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("value", nargs="?")
     p.add_argument("--json", action="store_true")
     p.set_defaults(fn=cmd_brain)
+
+    p = sub.add_parser("market", help="market trend dashboard: index trend, breadth, sector rotation, regime")
+    p.add_argument("--no-sectors", action="store_true")
+    p.add_argument("--html", help="write a visual HTML market report")
+    _data_args(p)
+    p.set_defaults(fn=cmd_market)
+
+    p = sub.add_parser("trend", help="trend state + relative strength + momentum rank")
+    p.add_argument("symbols", nargs="*")
+    _data_args(p)
+    p.set_defaults(fn=cmd_trend)
+
+    p = sub.add_parser("buzz", help="volume attention (RVOL) leaders + attention-vs-price read")
+    p.add_argument("symbols", nargs="*")
+    _data_args(p)
+    p.set_defaults(fn=cmd_buzz)
+
+    p = sub.add_parser("search", help="analyse Google Trends CSV exports (interest over time, related queries)")
+    p.add_argument("--csv", help="multiTimeline.csv (interest over time)")
+    p.add_argument("--related", help="relatedQueries.csv")
+    p.add_argument("--symbol", help="compare a search term with this stock's price")
+    p.add_argument("--term", help="which search term to compare (default: one matching the symbol, else the hottest)")
+    p.add_argument("--interval")
+    p.add_argument("--range")
+    p.add_argument("--demo", action="store_true", help="demo price data for --symbol")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(fn=cmd_search)
     return ap
 
 

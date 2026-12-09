@@ -145,3 +145,36 @@ def supertrend(highs, lows, closes, n: int = 10, mult: float = 3.0):
 def returns(closes: Sequence[float]) -> list[float]:
     """Log returns."""
     return [math.log(closes[i] / closes[i - 1]) for i in range(1, len(closes)) if closes[i - 1] > 0 and closes[i] > 0]
+
+
+def adx(highs, lows, closes, n: int = 14):
+    """Wilder's ADX with +DI / -DI. Returns (adx, plus_di, minus_di)."""
+    size = len(closes)
+    adx_out: list[Num] = [None] * size
+    pdi_out: list[Num] = [None] * size
+    mdi_out: list[Num] = [None] * size
+    if size < 2 * n + 1:
+        return adx_out, pdi_out, mdi_out
+    tr = true_range(highs, lows, closes)
+    pdm = [0.0] * size
+    mdm = [0.0] * size
+    for i in range(1, size):
+        up, dn = highs[i] - highs[i - 1], lows[i - 1] - lows[i]
+        pdm[i] = up if up > dn and up > 0 else 0.0
+        mdm[i] = dn if dn > up and dn > 0 else 0.0
+    atr_s, p_s, m_s = sum(tr[1 : n + 1]), sum(pdm[1 : n + 1]), sum(mdm[1 : n + 1])
+    dxs = []
+    for i in range(n, size):
+        if i > n:
+            atr_s = atr_s - atr_s / n + tr[i]
+            p_s = p_s - p_s / n + pdm[i]
+            m_s = m_s - m_s / n + mdm[i]
+        pdi = 100 * p_s / atr_s if atr_s else 0.0
+        mdi = 100 * m_s / atr_s if atr_s else 0.0
+        pdi_out[i], mdi_out[i] = pdi, mdi
+        dxs.append(100 * abs(pdi - mdi) / (pdi + mdi) if pdi + mdi else 0.0)
+        if len(dxs) == n:
+            adx_out[i] = sum(dxs) / n
+        elif len(dxs) > n:
+            adx_out[i] = (adx_out[i - 1] * (n - 1) + dxs[-1]) / n
+    return adx_out, pdi_out, mdi_out

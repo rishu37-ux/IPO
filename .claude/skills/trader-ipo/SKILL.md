@@ -18,7 +18,8 @@ description: IPO analyst: scores open and upcoming IPOs from GMP, GMP trend, QIB
 2. `python -m tradebrain ipo --active` (or without `--active` for all).
 3. For each IPO: score, call (APPLY / small / WATCH / AVOID), est. listing gain, profit per minimum application, allotment chance (~1/retail x).
 4. Say clearly: GMP is unofficial and can change fast. QIB demand is the strongest signal. SME IPOs carry low liquidity.
-5. Listing day plan: watch the first 15 min; exit if it breaks below the listing price (save as a lesson if it happens).
+5. **Buzz**: if the user has a Google Trends export for the IPO name (or web search shows heavy retail chatter), run `/trader-buzz`. PEAK HYPE means very high retail oversubscription, so cut the allotment odds and beware listing-day selling.
+6. Listing day plan: watch the first 15 min; exit if it breaks below the listing price (save as a lesson if it happens).
 
 ## Safety
 - Paper trading is the default. Never call a plan a sure thing; odds are history-based estimates.

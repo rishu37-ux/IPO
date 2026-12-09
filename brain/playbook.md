@@ -1,5 +1,13 @@
 # 📘 Playbook — Setups
 
+## 0. Regime filter (हर setup से पहले)
+`python -m tradebrain market` का verdict:
+- **RISK-ON** → longs preferred (breakout, vwap_pullback, cpr_breakout); stocks **Leading/Improving** sectors से
+- **RISK-OFF** → shorts या cash; longs सिर्फ़ A+ setup पर, half size
+- **MIXED / CHOPPY** → ORB/levels पर quick trades, half size, कम trades
+- Stock का RS quadrant **Lagging** हो तो long मत लो (चाहे chart अच्छा दिखे)
+- Buzz **PEAK HYPE** + RSI > 70 → नया long नहीं (`/trader-buzz`)
+
 हर setup का नाम journal के `setup` field में use करें, ताकि `journal stats` बता सके कौन सा setup पैसा बनाता है।
 Scanner signals (`python -m tradebrain scan`) इन setups से map होते हैं।
 

@@ -255,3 +255,112 @@ def test_paper_flow(tmp_path):
     assert st["closed_count"] == 1 and st["realized_pnl"] > 0
     stats = json.loads(_cli(tmp_path, "journal", "stats", "--json"))
     assert stats["trades"] == 1 and stats["win_rate"] == 100.0
+
+
+# ---------- market trends ----------
+
+from tradebrain import searchtrends, trends  # noqa: E402
+from tradebrain.data import Candle, Series  # noqa: E402
+
+FIX = ROOT / "tests" / "fixtures"
+
+
+def _line_series(sym, prices, vols=None):
+    cs = [Candle(86400 * i, p, p * 1.01, p * 0.99, p, (vols or [1000] * len(prices))[i]) for i, p in enumerate(prices)]
+    return Series(sym, "1d", cs, "test")
+
+
+def test_adx_high_in_clean_trend():
+    c = [100 + i for i in range(80)]
+    a, pdi, mdi = ind.adx([x + 1 for x in c], [x - 1 for x in c], c)
+    assert a[-1] > 40 and pdi[-1] > mdi[-1]
+
+
+def test_trend_state_up_and_down():
+    up = trends.trend_state(_line_series("UP", [100 * 1.004 ** i for i in range(260)]))
+    dn = trends.trend_state(_line_series("DN", [100 * 0.996 ** i for i in range(260)]))
+    assert "UPTREND" in up["trend"] and "DOWNTREND" in dn["trend"]
+    assert up["from_52w_high_pct"] == pytest.approx(0, abs=1.1)
+
+
+def test_relative_strength_quadrants():
+    bench = _line_series("B", [100 * 1.001 ** i for i in range(200)])
+    # Accelerating out/under-performance: RS-ratio > 100 *and* still rising (or the mirror image).
+    leader = _line_series("L", [100 * 1.001 ** i * (1 + 0.00004 * max(0, i - 120) ** 2) for i in range(200)])
+    laggard = _line_series("G", [100 * 1.001 ** i * (1 - 0.00004 * max(0, i - 120) ** 2) for i in range(200)])
+    assert trends.relative_strength(leader, bench)["quadrant"] == "Leading"
+    assert trends.relative_strength(laggard, bench)["quadrant"] == "Lagging"
+    assert len(trends.relative_strength(leader, bench)["tail"]) == 4
+
+
+def test_breadth_and_regime():
+    ups = [_line_series(f"U{i}", [100 * 1.003 ** k for k in range(80)]) for i in range(7)]
+    dns = [_line_series(f"D{i}", [100 * 0.997 ** k for k in range(80)]) for i in range(3)]
+    br = trends.breadth(ups + dns)
+    assert br["count"] == 10 and br["pct_above_ema50"] == 70.0 and br["advancers"] == 7
+    rg = trends.market_regime({"trend": "UPTREND", "regime": "trending"}, br)
+    assert rg["verdict"] == "RISK-ON"
+    rg = trends.market_regime({"trend": "DOWNTREND", "regime": "trending, high volatility"}, {"pct_above_ema50": 20})
+    assert rg["verdict"] == "RISK-OFF" and rg["position_size"] == "half"
+
+
+def test_momentum_rank_order():
+    a = {"symbol": "A", "ret_1m": 10, "ret_3m": 20, "ret_6m": 30}
+    b = {"symbol": "B", "ret_1m": -5, "ret_3m": 0, "ret_6m": 5}
+    assert [x["symbol"] for x in trends.rank_momentum([b, a])] == ["A", "B"]
+
+
+# ---------- search trends ----------
+
+def test_parse_google_trends_interest():
+    parsed = searchtrends.parse_interest_csv((FIX / "multiTimeline.csv").read_text())
+    assert list(parsed["series"]) == ["ipo gmp", "nifty", "solar stocks"] and parsed["geo"] == "India"
+    assert parsed["series"]["solar stocks"][-1] == 0.5  # "<1"
+    rows = {r["term"]: r for r in searchtrends.analyze_interest(parsed)}
+    assert "PEAK" in rows["ipo gmp"]["phase"]
+    assert "FADING" in rows["solar stocks"]["phase"]
+    assert "NORMAL" in rows["nifty"]["phase"]
+
+
+def test_rising_phase():
+    vals = [20.0] * 40 + [22, 30, 38, 46]
+    r = searchtrends.analyze_term([str(i) for i in range(len(vals))], vals)
+    assert "RISING" in r["phase"] or "PEAK" in r["phase"]
+    assert r["momentum_pct"] > 30
+
+
+def test_parse_related_queries():
+    rel = searchtrends.parse_related_csv((FIX / "relatedQueries.csv").read_text())
+    assert rel["rising"][0]["query"] == "xyz energy ipo gmp" and rel["rising"][0]["label"].startswith("Breakout")
+    assert any(x["label"] == "+3,250%" for x in rel["rising"])
+    assert rel["top"][0]["query"] == "ipo gmp today"
+
+
+def test_bad_trends_csv():
+    with pytest.raises(searchtrends.TrendsError):
+        searchtrends.parse_interest_csv("hello,world\n1,2\n")
+
+
+def test_volume_attention():
+    vols = [1000] * 30 + [4000]
+    s = _line_series("V", [100 + i * 0.1 for i in range(31)], vols)
+    va = searchtrends.volume_attention(s)
+    assert va["rvol"] == pytest.approx(4.0) and va["attention"] == "EXTREME"
+
+
+def test_attention_vs_price_reads():
+    assert searchtrends.attention_vs_price("🔥 PEAK HYPE", None, {"trend": "UPTREND"}, 78)["read"] == "CROWDED"
+    assert searchtrends.attention_vs_price("📈 RISING", None, {"trend": "SIDEWAYS"})["read"] == "EARLY INTEREST"
+    assert searchtrends.attention_vs_price("📈 RISING", None, {"trend": "STRONG UPTREND"})["read"] == "MOMENTUM CONFIRMED"
+    assert searchtrends.attention_vs_price(None, {"attention": "HIGH"}, {"trend": "UPTREND"})["read"].startswith("SMART-MONEY")
+
+
+def test_cli_market_trend_buzz_search(tmp_path):
+    html = tmp_path / "m.html"
+    out = _cli(tmp_path, "market", "--demo", "--html", str(html))
+    assert "REGIME" in out and "Sector rotation" in out and "<svg" in html.read_text()
+    assert "RS QUAD" in _cli(tmp_path, "trend", "RELIANCE", "TCS", "--demo")
+    assert "RVOL" in _cli(tmp_path, "buzz", "RELIANCE", "TCS", "--demo")
+    out = _cli(tmp_path, "search", "--csv", str(FIX / "multiTimeline.csv"), "--related", str(FIX / "relatedQueries.csv"),
+               "--symbol", "NIFTY", "--demo")
+    assert "PEAK HYPE" in out and "Rising searches" in out and "buzz 'nifty'" in out
