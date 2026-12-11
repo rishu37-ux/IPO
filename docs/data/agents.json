@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-10T23:30+05:30",
- "today": "2026-12-10",
+ "generatedAt": "2026-12-12T00:53+05:30",
+ "today": "2026-12-11",
  "demo": false,
  "ipo_demo": true,
  "market": {
@@ -38,8 +38,8 @@
   },
   "reviews": [
    {
-    "date": "2026-12-10",
-    "target": "Sample Green Energy Ltd",
+    "date": "2026-12-11",
+    "target": "Sample Fintech Services Ltd",
     "what": "allotment check"
    },
    {
@@ -49,41 +49,31 @@
    },
    {
     "date": "2026-12-15",
-    "target": "Sample Precision Tools (SME)",
-    "what": "IPO close (last din apply)"
+    "target": "Sample Fintech Services Ltd",
+    "what": "listing — exit plan lagao"
    },
    {
-    "date": "2026-12-16",
-    "target": "Sample Precision Tools (SME)",
-    "what": "allotment check"
-   },
-   {
-    "date": "2026-12-17",
+    "date": "2026-12-18",
     "target": "INFY",
     "what": "WATCH review (Swing)"
    },
    {
-    "date": "2026-12-18",
-    "target": "Sample Precision Tools (SME)",
-    "what": "listing — exit plan lagao"
-   },
-   {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "target": "HDFCBANK",
     "what": "BUY review (Positional)"
    },
    {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "target": "ICICIBANK",
     "what": "BUY review (Positional)"
    },
    {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "target": "TCS",
     "what": "BUY review (Positional)"
    },
    {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "target": "SBIN",
     "what": "WATCH review (Positional)"
    }
@@ -108,14 +98,14 @@
    "target": "sample-precision-sme",
    "name": "Sample Precision Tools (SME)",
    "type": "SME",
-   "status": "upcoming",
-   "action": "WATCH",
-   "conviction": 0.215,
+   "status": "open",
+   "action": "SKIP",
+   "conviction": 0.237,
    "agreement": 0.7,
-   "confidence": 26,
+   "confidence": 28,
    "horizon": "listing-day",
    "horizon_text": "Listing day (allotment → listing, ~1 week)",
-   "exit_plan": "WATCH — subscription ke Day 2 tak ruko (QIB demand dekho), phir faisla · SME: liquidity kam, listing day hi nikal jao",
+   "exit_plan": "Listing day pe poora exit. Agar open estimate se upar ho to 2–3% trailing stop lagao, warna opening pe becho · SME: liquidity kam, listing day hi nikal jao",
    "lots": "2 lots (SME minimum)",
    "score": 81,
    "est_gain_pct": 31.25,
@@ -136,7 +126,8 @@
    },
    "pros": [
     "score 81/100 · GMP से est. listing gain +31.2%; GMP trend ↑ बढ़ रहा (22 → 30); SME IPO — कम liquidity, ज़्यादा risk",
-    "market RISK-ON — listing ka mood accha"
+    "market RISK-ON — listing ka mood accha",
+    "est. gain +31.2% · subscription nahi · sector ? · market RISK-ON · flows: FII बेच रहे, DII पूरा absorb कर रहे"
    ],
    "cons": [
     "SME IPO — liquidity kam, GMP aasani se manipulate hota hai | Subscription data nahi — sirf GMP pe bharosa risky | RHP/fundamentals check nahi hue — sirf listing gain ke liye socho"
@@ -168,8 +159,8 @@
     },
     {
      "agent": "listing",
-     "stance": 0.05,
-     "word": "neutral",
+     "stance": 0.15,
+     "word": "yes",
      "weight": 1.0,
      "reason": "est. gain +31.2% · subscription nahi · sector ? · market RISK-ON · flows: FII बेच रहे, DII पूरा absorb कर रहे",
      "horizon": "listing-day"
@@ -184,7 +175,8 @@
     }
    ],
    "notes": [],
-   "headline": "Sample Precision Tools (SME): est. +31.2% · Listing day (allotment → listing, ~1 week)"
+   "headline": "Sample Precision Tools (SME): est. +31.2% · Listing day (allotment → listing, ~1 week)",
+   "vetoed": "1 application ₹230,400 = capital ka 230% (limit 30%)"
   },
   {
    "kind": "ipo",
@@ -269,88 +261,6 @@
    ],
    "notes": [],
    "headline": "Sample Healthcare Ltd: est. +0.0% · Listing day (allotment → listing, ~1 week)"
-  },
-  {
-   "kind": "ipo",
-   "target": "sample-fintech",
-   "name": "Sample Fintech Services Ltd",
-   "type": "Mainboard",
-   "status": "open",
-   "action": "SKIP",
-   "conviction": -0.12,
-   "agreement": 0.69,
-   "confidence": 14,
-   "horizon": "listing-day",
-   "horizon_text": "Listing day (allotment → listing, ~1 week)",
-   "exit_plan": "Gain chhota aur GMP gir raha — apply karna ho to sirf 1 lot, listing pe turant exit",
-   "lots": "1 lot — retail oversubscribed hai, allotment lottery se hoti hai; zyada lots se chance nahi badhta (family ke alag PAN se apply karo)",
-   "score": 42,
-   "est_gain_pct": 3.33,
-   "est_listing": 558,
-   "gmp": 18,
-   "price_band": [
-    510,
-    540
-   ],
-   "min_investment": 14580,
-   "est_profit_per_lot": 486,
-   "allotment_chance_pct": 76.9,
-   "dates": {
-    "open": "2026-12-08",
-    "close": "2026-12-10",
-    "allotment": "2026-12-11",
-    "listing": "2026-12-15"
-   },
-   "pros": [
-    "market RISK-ON — listing ka mood accha"
-   ],
-   "cons": [
-    "score 42/100 · GMP से est. listing gain +3.3%; QIB सिर्फ 0.4x — institutions कमज़ोर; GMP trend ↓ गिर रहा (35 → 18)"
-   ],
-   "votes": [
-    {
-     "agent": "ipo",
-     "stance": -0.433,
-     "word": "no",
-     "weight": 1.3,
-     "reason": "score 42/100 · GMP से est. listing gain +3.3%; QIB सिर्फ 0.4x — institutions कमज़ोर; GMP trend ↓ गिर रहा (35 → 18)",
-     "horizon": null
-    },
-    {
-     "agent": "regime",
-     "stance": 0.2,
-     "word": "yes",
-     "weight": 1.0,
-     "reason": "market RISK-ON — listing ka mood accha",
-     "horizon": null
-    },
-    {
-     "agent": "listing",
-     "stance": -0.1,
-     "word": "neutral",
-     "weight": 1.0,
-     "reason": "est. gain +3.3% · QIB 0.4x · sector Fin Service Weakening · market RISK-ON · flows: FII बेच रहे, DII पूरा absorb कर रहे",
-     "horizon": "listing-day"
-    },
-    {
-     "agent": "sector",
-     "stance": -0.1,
-     "word": "neutral",
-     "weight": 0.9,
-     "reason": "sector Fin Service Weakening quadrant me",
-     "horizon": null
-    },
-    {
-     "agent": "flows",
-     "stance": 0.0,
-     "word": "neutral",
-     "weight": 0.42,
-     "reason": "secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
-     "horizon": null
-    }
-   ],
-   "notes": [],
-   "headline": "Sample Fintech Services Ltd: est. +3.3% · Listing day (allotment → listing, ~1 week)"
   },
   {
    "kind": "ipo",
@@ -445,6 +355,88 @@
    "headline": "Sample Green Energy Ltd: est. +20.7% · Listing day (allotment → listing, ~1 week)"
   },
   {
+   "kind": "ipo",
+   "target": "sample-fintech",
+   "name": "Sample Fintech Services Ltd",
+   "type": "Mainboard",
+   "status": "closed",
+   "action": "LISTING PLAN",
+   "conviction": -0.12,
+   "agreement": 0.69,
+   "confidence": 14,
+   "horizon": "listing-day",
+   "horizon_text": "Listing day (allotment → listing, ~1 week)",
+   "exit_plan": "Bidding band. Gain chhota aur GMP gir raha — apply karna ho to sirf 1 lot, listing pe turant exit",
+   "lots": "1 lot — retail oversubscribed hai, allotment lottery se hoti hai; zyada lots se chance nahi badhta (family ke alag PAN se apply karo)",
+   "score": 42,
+   "est_gain_pct": 3.33,
+   "est_listing": 558,
+   "gmp": 18,
+   "price_band": [
+    510,
+    540
+   ],
+   "min_investment": 14580,
+   "est_profit_per_lot": 486,
+   "allotment_chance_pct": 76.9,
+   "dates": {
+    "open": "2026-12-08",
+    "close": "2026-12-10",
+    "allotment": "2026-12-11",
+    "listing": "2026-12-15"
+   },
+   "pros": [
+    "market RISK-ON — listing ka mood accha"
+   ],
+   "cons": [
+    "score 42/100 · GMP से est. listing gain +3.3%; QIB सिर्फ 0.4x — institutions कमज़ोर; GMP trend ↓ गिर रहा (35 → 18)"
+   ],
+   "votes": [
+    {
+     "agent": "ipo",
+     "stance": -0.433,
+     "word": "no",
+     "weight": 1.3,
+     "reason": "score 42/100 · GMP से est. listing gain +3.3%; QIB सिर्फ 0.4x — institutions कमज़ोर; GMP trend ↓ गिर रहा (35 → 18)",
+     "horizon": null
+    },
+    {
+     "agent": "regime",
+     "stance": 0.2,
+     "word": "yes",
+     "weight": 1.0,
+     "reason": "market RISK-ON — listing ka mood accha",
+     "horizon": null
+    },
+    {
+     "agent": "listing",
+     "stance": -0.1,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "est. gain +3.3% · QIB 0.4x · sector Fin Service Weakening · market RISK-ON · flows: FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": "listing-day"
+    },
+    {
+     "agent": "sector",
+     "stance": -0.1,
+     "word": "neutral",
+     "weight": 0.9,
+     "reason": "sector Fin Service Weakening quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.42,
+     "reason": "secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "headline": "Sample Fintech Services Ltd: est. +3.3% · Listing day (allotment → listing, ~1 week)"
+  },
+  {
    "kind": "stock",
    "target": "TCS",
    "name": "TCS",
@@ -457,15 +449,15 @@
    "hold_bars_hint": 50,
    "price": 2670.1,
    "plan": {
-    "text": "entry 2670.1 · stop 2585.28 · target 2839.75 · R:R 2.0 · target-pehle 28% · MARGINAL",
+    "text": "entry 2670.1 · stop 2585.28 · target 2839.75 · R:R 2.0 · target-pehle 27% · MARGINAL",
     "entry": 2670.1,
     "stop": 2585.28,
     "target": 2839.75,
     "t1": null,
     "rr": 2.0,
-    "p_target": 0.282,
-    "p_stop": 0.549,
-    "expected_r": 0.095,
+    "p_target": 0.273,
+    "p_stop": 0.548,
+    "expected_r": 0.079,
     "verdict": "MARGINAL",
     "decision": "GO (paper)",
     "days_to_target": 10.0
@@ -530,7 +522,7 @@
      "stance": 0.0,
      "word": "neutral",
      "weight": 0.9,
-     "reason": "MARGINAL: target-pehle 28% vs stop 55% (R:R 2.0 pe breakeven 33%) · exp +0.09R",
+     "reason": "MARGINAL: target-pehle 27% vs stop 55% (R:R 2.0 pe breakeven 33%) · exp +0.08R",
      "horizon": null
     }
    ],
@@ -538,7 +530,7 @@
     "ek stock me max 25% capital (concentration limit)",
     "paper mode: pehle paper me test karo (rule 1)"
    ],
-   "review_on": "2026-12-31",
+   "review_on": "2027-01-01",
    "alert": "python -m tradebrain alert add TCS --below 2585.28 --note stop",
    "headline": "TCS: Positional: 3–8 weeks · entry 2670.1 / stop 2585.28 / target 2839.75",
    "alloc_pct": 24.0
@@ -562,9 +554,9 @@
     "target": 1740.26,
     "t1": 1685.1,
     "rr": 2.0,
-    "p_target": 0.279,
-    "p_stop": 0.538,
-    "expected_r": 0.084,
+    "p_target": 0.276,
+    "p_stop": 0.541,
+    "expected_r": 0.081,
     "verdict": "MARGINAL",
     "decision": "GO (paper)",
     "days_to_target": 9.0
@@ -637,7 +629,7 @@
     "ek stock me max 25% capital (concentration limit)",
     "paper mode: pehle paper me test karo (rule 1)"
    ],
-   "review_on": "2026-12-31",
+   "review_on": "2027-01-01",
    "alert": "python -m tradebrain alert add ICICIBANK --below 1619.87 --note stop",
    "headline": "ICICIBANK: Positional: 3–8 weeks · entry 1660.0 / stop 1619.87 / target 1740.26",
    "alloc_pct": 24.9
@@ -655,15 +647,15 @@
    "hold_bars_hint": 20,
    "price": 854.0,
    "plan": {
-    "text": "entry 854.0 · stop 827.28 · target 907.44 · R:R 2.0 · target-pehle 21% · MARGINAL",
+    "text": "entry 854.0 · stop 827.28 · target 907.44 · R:R 2.0 · target-pehle 20% · MARGINAL",
     "entry": 854.0,
     "stop": 827.28,
     "target": 907.44,
     "t1": 876.33,
     "rr": 2.0,
-    "p_target": 0.212,
-    "p_stop": 0.445,
-    "expected_r": 0.109,
+    "p_target": 0.203,
+    "p_stop": 0.449,
+    "expected_r": 0.108,
     "verdict": "MARGINAL",
     "decision": "GO (paper)",
     "days_to_target": 11.0
@@ -728,7 +720,7 @@
      "stance": 0.0,
      "word": "neutral",
      "weight": 0.9,
-     "reason": "MARGINAL: target-pehle 21% vs stop 44% (R:R 2.0 pe breakeven 33%) · exp +0.11R",
+     "reason": "MARGINAL: target-pehle 20% vs stop 45% (R:R 2.0 pe breakeven 33%) · exp +0.11R",
      "horizon": null
     }
    ],
@@ -736,7 +728,7 @@
     "ek stock me max 25% capital (concentration limit)",
     "paper mode: pehle paper me test karo (rule 1)"
    ],
-   "review_on": "2026-12-31",
+   "review_on": "2027-01-01",
    "alert": "python -m tradebrain alert add HDFCBANK --below 827.28 --note stop",
    "headline": "HDFCBANK: Positional: 3–8 weeks · entry 854.0 / stop 827.28 / target 907.44",
    "alloc_pct": 24.8
@@ -754,18 +746,18 @@
    "hold_bars_hint": 20,
    "price": 1228.0,
    "plan": {
-    "text": "entry 1228.0 · stop 1196.37 · target 1291.26 · R:R 2.0 · target-pehle 35% · MARGINAL",
+    "text": "entry 1228.0 · stop 1196.37 · target 1291.26 · R:R 2.0 · target-pehle 34% · MARGINAL",
     "entry": 1228.0,
     "stop": 1196.37,
     "target": 1291.26,
     "t1": 1282.25,
     "rr": 2.0,
-    "p_target": 0.348,
-    "p_stop": 0.584,
-    "expected_r": 0.139,
+    "p_target": 0.34,
+    "p_stop": 0.591,
+    "expected_r": 0.123,
     "verdict": "MARGINAL",
     "decision": "GO (paper)",
-    "days_to_target": 8.0
+    "days_to_target": 7.0
    },
    "pros": [
     "STRONG UPTREND · scanner +2 (uptrend, nr7_squeeze)",
@@ -811,7 +803,7 @@
      "stance": 0.18,
      "word": "yes",
      "weight": 0.8,
-     "reason": "best: rsi_reversion ROBUST · OOS +0.50R/trade · 6 trades · hold ≤20 din",
+     "reason": "best: rsi_reversion ROBUST · OOS +0.39R/trade · 6 trades · hold ≤20 din",
      "horizon": "positional"
     },
     {
@@ -827,12 +819,12 @@
      "stance": 0.0,
      "word": "neutral",
      "weight": 0.9,
-     "reason": "MARGINAL: target-pehle 35% vs stop 58% (R:R 2.0 pe breakeven 33%) · exp +0.14R",
+     "reason": "MARGINAL: target-pehle 34% vs stop 59% (R:R 2.0 pe breakeven 33%) · exp +0.12R",
      "horizon": null
     }
    ],
    "notes": [],
-   "review_on": "2026-12-17",
+   "review_on": "2026-12-18",
    "alert": "python -m tradebrain alert add INFY --below 1196.37 --note stop",
    "headline": "INFY: Swing: 3–10 trading days · entry 1228.0 / stop 1196.37 / target 1291.26",
    "vetoed": "max 3 open positions (rule 6) — slot khali nahi"
@@ -850,15 +842,15 @@
    "hold_bars_hint": 50,
    "price": 1130.5,
    "plan": {
-    "text": "entry 1130.5 · stop 1095.01 · target 1201.48 · R:R 2.0 · target-pehle 22% · MARGINAL",
+    "text": "entry 1130.5 · stop 1095.01 · target 1201.48 · R:R 2.0 · target-pehle 24% · MARGINAL",
     "entry": 1130.5,
     "stop": 1095.01,
     "target": 1201.48,
     "t1": 1164.5,
     "rr": 2.0,
-    "p_target": 0.224,
-    "p_stop": 0.51,
-    "expected_r": 0.066,
+    "p_target": 0.239,
+    "p_stop": 0.5,
+    "expected_r": 0.084,
     "verdict": "MARGINAL",
     "decision": "GO (paper)",
     "days_to_target": 11.0
@@ -899,7 +891,7 @@
      "stance": 0.18,
      "word": "yes",
      "weight": 0.8,
-     "reason": "best: supertrend ROBUST · OOS +1.33R/trade · 6 trades · hold ≤50 din",
+     "reason": "best: ema_cross ROBUST · OOS +1.09R/trade · 7 trades · hold ≤50 din",
      "horizon": "positional"
     },
     {
@@ -923,12 +915,12 @@
      "stance": 0.0,
      "word": "neutral",
      "weight": 0.9,
-     "reason": "MARGINAL: target-pehle 22% vs stop 51% (R:R 2.0 pe breakeven 33%) · exp +0.07R",
+     "reason": "MARGINAL: target-pehle 24% vs stop 50% (R:R 2.0 pe breakeven 33%) · exp +0.08R",
      "horizon": null
     }
    ],
    "notes": [],
-   "review_on": "2026-12-31",
+   "review_on": "2027-01-01",
    "alert": "python -m tradebrain alert add SBIN --above 1130.5",
    "headline": "SBIN: Positional: 3–8 weeks · entry 1130.5 / stop 1095.01 / target 1201.48"
   },
@@ -1086,11 +1078,11 @@
    "target": "TMPV",
    "name": "TMPV",
    "action": "WAIT",
-   "conviction": -0.242,
-   "agreement": 0.7,
-   "confidence": 29,
-   "horizon": "swing",
-   "horizon_text": "Swing: 3–10 trading days",
+   "conviction": -0.223,
+   "agreement": 0.55,
+   "confidence": 24,
+   "horizon": "positional",
+   "horizon_text": "Positional: 3–8 weeks",
    "hold_bars_hint": 20,
    "price": 258.0,
    "plan": null,
@@ -1137,10 +1129,10 @@
     },
     {
      "agent": "quant",
-     "stance": -0.09,
+     "stance": 0.048,
      "word": "neutral",
      "weight": 0.8,
-     "reason": "best: rsi_reversion OVERFIT · OOS +0.00R/trade · 8 trades · hold ≤20 din",
+     "reason": "best: rsi_reversion FRAGILE · OOS +0.06R/trade · 8 trades · hold ≤20 din",
      "horizon": "positional"
     },
     {
@@ -1153,7 +1145,7 @@
     }
    ],
    "notes": [],
-   "headline": "TMPV: Swing: 3–10 trading days"
+   "headline": "TMPV: Positional: 3–8 weeks"
   }
  ],
  "agents": [
@@ -1342,7 +1334,7 @@
    "trust": 1.0,
    "weight": 0.8,
    "findings": [
-    "8 stocks test kiye · ROBUST edge: RELIANCE:supertrend, HDFCBANK:supertrend, ICICIBANK:supertrend, INFY:rsi_reversion, TCS:rsi_reversion, SBIN:supertrend"
+    "8 stocks test kiye · ROBUST edge: RELIANCE:supertrend, HDFCBANK:supertrend, ICICIBANK:supertrend, INFY:rsi_reversion, TCS:rsi_reversion, SBIN:ema_cross"
    ],
    "sent": 9,
    "received": 0
@@ -1452,7 +1444,7 @@
    "findings": [
     "Mode paper · risk/trade 1.0% · min R:R 2.0 · max positions 3"
    ],
-   "sent": 4,
+   "sent": 5,
    "received": 3
   },
   {
@@ -1473,7 +1465,7 @@
     "Shares (paper): BUY TCS – Positional: 3–8 weeks; BUY ICICIBANK – Positional: 3–8 weeks; BUY HDFCBANK – Positional: 3–8 weeks."
    ],
    "sent": 20,
-   "received": 81
+   "received": 82
   }
  ],
  "relations": [
@@ -2217,7 +2209,7 @@
    "to": "chief",
    "type": "vetoes",
    "note": "hard rules toote to NO",
-   "messages": 1
+   "messages": 2
   }
  ],
  "relation_types": {
@@ -2325,7 +2317,7 @@
    "sender": "quant",
    "to": "*",
    "kind": "finding",
-   "text": "8 stocks test kiye · ROBUST edge: RELIANCE:supertrend, HDFCBANK:supertrend, ICICIBANK:supertrend, INFY:rsi_reversion, TCS:rsi_reversion, SBIN:supertrend",
+   "text": "8 stocks test kiye · ROBUST edge: RELIANCE:supertrend, HDFCBANK:supertrend, ICICIBANK:supertrend, INFY:rsi_reversion, TCS:rsi_reversion, SBIN:ema_cross",
    "target": null,
    "data": {}
   },
@@ -3344,7 +3336,7 @@
    "sender": "quant",
    "to": "chief",
    "kind": "vote",
-   "text": "yes (+0.18): best: rsi_reversion ROBUST · OOS +0.50R/trade · 6 trades · hold ≤20 din",
+   "text": "yes (+0.18): best: rsi_reversion ROBUST · OOS +0.39R/trade · 6 trades · hold ≤20 din",
    "target": "INFY",
    "data": {
     "stance": 0.18,
@@ -3372,7 +3364,7 @@
    "sender": "quant",
    "to": "chief",
    "kind": "vote",
-   "text": "yes (+0.18): best: supertrend ROBUST · OOS +1.33R/trade · 6 trades · hold ≤50 din",
+   "text": "yes (+0.18): best: ema_cross ROBUST · OOS +1.09R/trade · 7 trades · hold ≤50 din",
    "target": "SBIN",
    "data": {
     "stance": 0.18,
@@ -3386,10 +3378,10 @@
    "sender": "quant",
    "to": "chief",
    "kind": "vote",
-   "text": "neutral (-0.09): best: rsi_reversion OVERFIT · OOS +0.00R/trade · 8 trades · hold ≤20 din",
+   "text": "neutral (+0.05): best: rsi_reversion FRAGILE · OOS +0.06R/trade · 8 trades · hold ≤20 din",
    "target": "TMPV",
    "data": {
-    "stance": -0.09,
+    "stance": 0.048,
     "weight": 0.8,
     "horizon": "positional"
    }
@@ -3645,10 +3637,10 @@
    "sender": "listing",
    "to": "chief",
    "kind": "vote",
-   "text": "neutral (+0.05): est. gain +31.2% · subscription nahi · sector ? · market RISK-ON · flows: FII बेच रहे, DII पूरा absorb कर रहे",
+   "text": "yes (+0.15): est. gain +31.2% · subscription nahi · sector ? · market RISK-ON · flows: FII बेच रहे, DII पूरा absorb कर रहे",
    "target": "sample-precision-sme",
    "data": {
-    "stance": 0.05,
+    "stance": 0.15,
     "weight": 1.0,
     "horizon": "listing-day"
    }
@@ -3713,7 +3705,7 @@
    "sender": "odds",
    "to": "chief",
    "kind": "vote",
-   "text": "neutral (+0.00): MARGINAL: target-pehle 28% vs stop 55% (R:R 2.0 pe breakeven 33%) · exp +0.09R",
+   "text": "neutral (+0.00): MARGINAL: target-pehle 27% vs stop 55% (R:R 2.0 pe breakeven 33%) · exp +0.08R",
    "target": "TCS",
    "data": {
     "stance": 0.0,
@@ -3727,7 +3719,7 @@
    "sender": "odds",
    "to": "chief",
    "kind": "reply",
-   "text": "entry 2670.1 · stop 2585.28 · target 2839.75 · R:R 2.0 · target-pehle 28% · MARGINAL",
+   "text": "entry 2670.1 · stop 2585.28 · target 2839.75 · R:R 2.0 · target-pehle 27% · MARGINAL",
    "target": "TCS",
    "data": {
     "topic": "plan",
@@ -3737,9 +3729,9 @@
      "target": 2839.75,
      "t1": null,
      "rr": 2.0,
-     "p_target": 0.282,
-     "p_stop": 0.549,
-     "expected_r": 0.095,
+     "p_target": 0.273,
+     "p_stop": 0.548,
+     "expected_r": 0.079,
      "verdict": "MARGINAL",
      "decision": "GO (paper)",
      "days_to_target": 10.0
@@ -3788,9 +3780,9 @@
      "target": 1740.26,
      "t1": 1685.1,
      "rr": 2.0,
-     "p_target": 0.279,
-     "p_stop": 0.538,
-     "expected_r": 0.084,
+     "p_target": 0.276,
+     "p_stop": 0.541,
+     "expected_r": 0.081,
      "verdict": "MARGINAL",
      "decision": "GO (paper)",
      "days_to_target": 9.0
@@ -3815,7 +3807,7 @@
    "sender": "odds",
    "to": "chief",
    "kind": "vote",
-   "text": "neutral (+0.00): MARGINAL: target-pehle 21% vs stop 44% (R:R 2.0 pe breakeven 33%) · exp +0.11R",
+   "text": "neutral (+0.00): MARGINAL: target-pehle 20% vs stop 45% (R:R 2.0 pe breakeven 33%) · exp +0.11R",
    "target": "HDFCBANK",
    "data": {
     "stance": 0.0,
@@ -3829,7 +3821,7 @@
    "sender": "odds",
    "to": "chief",
    "kind": "reply",
-   "text": "entry 854.0 · stop 827.28 · target 907.44 · R:R 2.0 · target-pehle 21% · MARGINAL",
+   "text": "entry 854.0 · stop 827.28 · target 907.44 · R:R 2.0 · target-pehle 20% · MARGINAL",
    "target": "HDFCBANK",
    "data": {
     "topic": "plan",
@@ -3839,9 +3831,9 @@
      "target": 907.44,
      "t1": 876.33,
      "rr": 2.0,
-     "p_target": 0.212,
-     "p_stop": 0.445,
-     "expected_r": 0.109,
+     "p_target": 0.203,
+     "p_stop": 0.449,
+     "expected_r": 0.108,
      "verdict": "MARGINAL",
      "decision": "GO (paper)",
      "days_to_target": 11.0
@@ -3866,7 +3858,7 @@
    "sender": "odds",
    "to": "chief",
    "kind": "vote",
-   "text": "neutral (+0.00): MARGINAL: target-pehle 35% vs stop 58% (R:R 2.0 pe breakeven 33%) · exp +0.14R",
+   "text": "neutral (+0.00): MARGINAL: target-pehle 34% vs stop 59% (R:R 2.0 pe breakeven 33%) · exp +0.12R",
    "target": "INFY",
    "data": {
     "stance": 0.0,
@@ -3880,7 +3872,7 @@
    "sender": "odds",
    "to": "chief",
    "kind": "reply",
-   "text": "entry 1228.0 · stop 1196.37 · target 1291.26 · R:R 2.0 · target-pehle 35% · MARGINAL",
+   "text": "entry 1228.0 · stop 1196.37 · target 1291.26 · R:R 2.0 · target-pehle 34% · MARGINAL",
    "target": "INFY",
    "data": {
     "topic": "plan",
@@ -3890,12 +3882,12 @@
      "target": 1291.26,
      "t1": 1282.25,
      "rr": 2.0,
-     "p_target": 0.348,
-     "p_stop": 0.584,
-     "expected_r": 0.139,
+     "p_target": 0.34,
+     "p_stop": 0.591,
+     "expected_r": 0.123,
      "verdict": "MARGINAL",
      "decision": "GO (paper)",
-     "days_to_target": 8.0
+     "days_to_target": 7.0
     }
    }
   },
@@ -3917,7 +3909,7 @@
    "sender": "odds",
    "to": "chief",
    "kind": "vote",
-   "text": "neutral (+0.00): MARGINAL: target-pehle 22% vs stop 51% (R:R 2.0 pe breakeven 33%) · exp +0.07R",
+   "text": "neutral (+0.00): MARGINAL: target-pehle 24% vs stop 50% (R:R 2.0 pe breakeven 33%) · exp +0.08R",
    "target": "SBIN",
    "data": {
     "stance": 0.0,
@@ -3931,7 +3923,7 @@
    "sender": "odds",
    "to": "chief",
    "kind": "reply",
-   "text": "entry 1130.5 · stop 1095.01 · target 1201.48 · R:R 2.0 · target-pehle 22% · MARGINAL",
+   "text": "entry 1130.5 · stop 1095.01 · target 1201.48 · R:R 2.0 · target-pehle 24% · MARGINAL",
    "target": "SBIN",
    "data": {
     "topic": "plan",
@@ -3941,9 +3933,9 @@
      "target": 1201.48,
      "t1": 1164.5,
      "rr": 2.0,
-     "p_target": 0.224,
-     "p_stop": 0.51,
-     "expected_r": 0.066,
+     "p_target": 0.239,
+     "p_stop": 0.5,
+     "expected_r": 0.084,
      "verdict": "MARGINAL",
      "decision": "GO (paper)",
      "days_to_target": 11.0
@@ -4173,6 +4165,16 @@
   {
    "seq": 142,
    "round": 4,
+   "sender": "risk",
+   "to": "chief",
+   "kind": "veto",
+   "text": "VETO Sample Precision Tools (SME): 1 application ₹230,400 = capital ka 230% (limit 30%)",
+   "target": "sample-precision-sme",
+   "data": {}
+  },
+  {
+   "seq": 143,
+   "round": 4,
    "sender": "chief",
    "to": "*",
    "kind": "decision",
@@ -4184,7 +4186,7 @@
    }
   },
   {
-   "seq": 143,
+   "seq": 144,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -4197,7 +4199,7 @@
    }
   },
   {
-   "seq": 144,
+   "seq": 145,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -4210,7 +4212,7 @@
    }
   },
   {
-   "seq": 145,
+   "seq": 146,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -4223,7 +4225,7 @@
    }
   },
   {
-   "seq": 146,
+   "seq": 147,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -4236,7 +4238,7 @@
    }
   },
   {
-   "seq": 147,
+   "seq": 148,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -4249,20 +4251,20 @@
    }
   },
   {
-   "seq": 148,
+   "seq": 149,
    "round": 4,
    "sender": "chief",
    "to": "*",
    "kind": "decision",
-   "text": "WAIT — TMPV: Swing: 3–10 trading days",
+   "text": "WAIT — TMPV: Positional: 3–8 weeks",
    "target": "TMPV",
    "data": {
     "action": "WAIT",
-    "conviction": -0.242
+    "conviction": -0.223
    }
   },
   {
-   "seq": 149,
+   "seq": 150,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -4275,7 +4277,7 @@
    }
   },
   {
-   "seq": 150,
+   "seq": 151,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -4288,33 +4290,33 @@
    }
   },
   {
-   "seq": 151,
-   "round": 4,
-   "sender": "chief",
-   "to": "*",
-   "kind": "decision",
-   "text": "SKIP — Sample Fintech Services Ltd: est. +3.3% · Listing day (allotment → listing, ~1 week)",
-   "target": "sample-fintech",
-   "data": {
-    "action": "SKIP",
-    "conviction": -0.12
-   }
-  },
-  {
    "seq": 152,
    "round": 4,
    "sender": "chief",
    "to": "*",
    "kind": "decision",
-   "text": "WATCH — Sample Precision Tools (SME): est. +31.2% · Listing day (allotment → listing, ~1 week)",
-   "target": "sample-precision-sme",
+   "text": "LISTING PLAN — Sample Fintech Services Ltd: est. +3.3% · Listing day (allotment → listing, ~1 week)",
+   "target": "sample-fintech",
    "data": {
-    "action": "WATCH",
-    "conviction": 0.215
+    "action": "LISTING PLAN",
+    "conviction": -0.12
    }
   },
   {
    "seq": 153,
+   "round": 4,
+   "sender": "chief",
+   "to": "*",
+   "kind": "decision",
+   "text": "SKIP — Sample Precision Tools (SME): est. +31.2% · Listing day (allotment → listing, ~1 week)",
+   "target": "sample-precision-sme",
+   "data": {
+    "action": "SKIP",
+    "conviction": 0.237
+   }
+  },
+  {
+   "seq": 154,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -4327,7 +4329,7 @@
    }
   },
   {
-   "seq": 154,
+   "seq": 155,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -4337,7 +4339,7 @@
    "data": {}
   },
   {
-   "seq": 155,
+   "seq": 156,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -4347,7 +4349,7 @@
    "data": {}
   },
   {
-   "seq": 156,
+   "seq": 157,
    "round": 4,
    "sender": "chief",
    "to": "*",
