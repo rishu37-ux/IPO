@@ -1,30 +1,30 @@
 {
- "generatedAt": "2026-12-12T00:53+05:30",
+ "generatedAt": "2026-12-15T00:29+05:30",
  "demo": false,
  "benchmark": {
   "symbol": "^NSEI",
-  "last": 25719.45,
+  "last": 25921.8,
   "trend": "STRONG UPTREND",
-  "score": 5,
+  "score": 4,
   "regime": "trending, high volatility",
-  "adx": 42.96,
-  "ret_1w": 0.28,
-  "ret_1m": 2.69,
-  "ret_3m": 8.16,
+  "adx": 41.22,
+  "ret_1w": 0.87,
+  "ret_1m": 2.64,
+  "ret_3m": 9.68,
   "ret_6m": null,
-  "from_52w_high_pct": -1.65,
-  "volatility_rank": 83.04
+  "from_52w_high_pct": -0.87,
+  "volatility_rank": 83.78
  },
  "breadth": {
   "count": 8,
-  "advancers": 0,
-  "decliners": 8,
-  "ad_ratio": 0.0,
-  "pct_above_ema20": 62.5,
-  "pct_above_ema50": 62.5,
+  "advancers": 6,
+  "decliners": 2,
+  "ad_ratio": 3.0,
+  "pct_above_ema20": 75.0,
+  "pct_above_ema50": 75.0,
   "new_highs_20": 0,
   "new_lows_20": 0,
-  "mood": "Healthy but selective"
+  "mood": "Broad strength (risk-on)"
  },
  "regime": {
   "verdict": "RISK-ON",
@@ -43,438 +43,438 @@
   {
    "sector": "Bank",
    "symbol": "^NSEBANK",
-   "rs_ratio": 102.35,
-   "rs_momentum": 100.06,
+   "rs_ratio": 102.45,
+   "rs_momentum": 100.24,
    "quadrant": "Leading",
    "tail": [
     [
-     99.29,
-     99.25
+     99.99,
+     100.02
     ],
     [
-     101.57,
-     103.07
+     101.97,
+     103.83
     ],
     [
-     102.29,
-     103.0
+     102.21,
+     102.22
     ],
     [
-     102.37,
-     100.8
+     102.62,
+     100.64
     ]
    ],
    "trend": "STRONG UPTREND",
-   "ret_1m": 6.91
+   "ret_1m": 6.19
   },
   {
    "sector": "IT",
    "symbol": "^CNXIT",
-   "rs_ratio": 102.95,
-   "rs_momentum": 105.28,
+   "rs_ratio": 102.64,
+   "rs_momentum": 104.45,
    "quadrant": "Leading",
    "tail": [
     [
-     101.66,
-     91.19
+     100.58,
+     90.8
     ],
     [
-     97.56,
-     89.67
+     96.37,
+     89.88
     ],
     [
-     97.67,
-     96.01
+     98.2,
+     97.62
     ],
     [
-     98.38,
-     100.82
+     98.73,
+     102.36
     ]
    ],
    "trend": "STRONG UPTREND",
-   "ret_1m": 6.24
+   "ret_1m": 5.87
   },
   {
    "sector": "Auto",
    "symbol": "^CNXAUTO",
-   "rs_ratio": 97.24,
-   "rs_momentum": 99.66,
-   "quadrant": "Lagging",
+   "rs_ratio": 97.75,
+   "rs_momentum": 100.35,
+   "quadrant": "Improving",
    "tail": [
     [
-     96.91,
-     101.77
+     96.94,
+     101.02
     ],
     [
-     95.66,
-     100.36
+     96.49,
+     101.07
     ],
     [
-     97.58,
-     100.67
+     97.4,
+     100.46
     ],
     [
-     97.07,
-     101.42
+     96.9,
+     100.41
     ]
    ],
    "trend": "STRONG UPTREND",
-   "ret_1m": 1.11
+   "ret_1m": 0.62
   },
   {
    "sector": "Pharma",
    "symbol": "^CNXPHARMA",
-   "rs_ratio": 102.25,
-   "rs_momentum": 103.83,
+   "rs_ratio": 102.11,
+   "rs_momentum": 103.36,
    "quadrant": "Leading",
    "tail": [
     [
-     100.76,
-     99.35
+     100.5,
+     98.2
     ],
     [
-     98.77,
-     96.31
+     98.48,
+     96.51
     ],
     [
-     98.43,
-     97.66
+     98.76,
+     98.25
     ],
     [
-     100.79,
-     102.02
+     101.11,
+     102.63
     ]
    ],
    "trend": "STRONG UPTREND",
-   "ret_1m": 4.72
+   "ret_1m": 5.03
   },
   {
    "sector": "FMCG",
    "symbol": "^CNXFMCG",
-   "rs_ratio": 99.02,
-   "rs_momentum": 100.02,
-   "quadrant": "Improving",
-   "tail": [
-    [
-     96.42,
-     99.94
-    ],
-    [
-     96.91,
-     99.91
-    ],
-    [
-     99.0,
-     102.58
-    ],
-    [
-     98.94,
-     102.03
-    ]
-   ],
-   "trend": "STRONG UPTREND",
-   "ret_1m": 5.09
-  },
-  {
-   "sector": "Metal",
-   "symbol": "^CNXMETAL",
-   "rs_ratio": 88.49,
-   "rs_momentum": 101.67,
-   "quadrant": "Improving",
-   "tail": [
-    [
-     94.02,
-     98.63
-    ],
-    [
-     91.73,
-     96.93
-    ],
-    [
-     86.82,
-     92.8
-    ],
-    [
-     87.67,
-     95.94
-    ]
-   ],
-   "trend": "STRONG DOWNTREND",
-   "ret_1m": -7.26
-  },
-  {
-   "sector": "Realty",
-   "symbol": "^CNXREALTY",
-   "rs_ratio": 100.42,
-   "rs_momentum": 99.32,
-   "quadrant": "Weakening",
-   "tail": [
-    [
-     97.61,
-     102.0
-    ],
-    [
-     99.38,
-     103.08
-    ],
-    [
-     101.1,
-     103.49
-    ],
-    [
-     102.23,
-     102.85
-    ]
-   ],
-   "trend": "STRONG UPTREND",
-   "ret_1m": 4.27
-  },
-  {
-   "sector": "Energy",
-   "symbol": "^CNXENERGY",
-   "rs_ratio": 92.78,
-   "rs_momentum": 100.89,
-   "quadrant": "Improving",
-   "tail": [
-    [
-     94.48,
-     97.3
-    ],
-    [
-     93.53,
-     96.94
-    ],
-    [
-     91.89,
-     97.41
-    ],
-    [
-     93.03,
-     99.5
-    ]
-   ],
-   "trend": "SIDEWAYS",
-   "ret_1m": -1.16
-  },
-  {
-   "sector": "PSU Bank",
-   "symbol": "^CNXPSUBANK",
-   "rs_ratio": 104.29,
-   "rs_momentum": 100.14,
-   "quadrant": "Leading",
-   "tail": [
-    [
-     99.69,
-     98.84
-    ],
-    [
-     104.0,
-     104.5
-    ],
-    [
-     104.15,
-     104.45
-    ],
-    [
-     103.12,
-     99.12
-    ]
-   ],
-   "trend": "STRONG UPTREND",
-   "ret_1m": 9.94
-  },
-  {
-   "sector": "Infra",
-   "symbol": "^CNXINFRA",
-   "rs_ratio": 95.82,
-   "rs_momentum": 98.21,
+   "rs_ratio": 98.85,
+   "rs_momentum": 99.63,
    "quadrant": "Lagging",
    "tail": [
     [
-     98.91,
-     99.92
+     96.07,
+     99.65
     ],
     [
-     98.4,
-     98.11
+     97.43,
+     99.79
     ],
     [
-     97.61,
-     98.7
+     99.21,
+     103.14
     ],
     [
-     96.88,
-     98.48
-    ]
-   ],
-   "trend": "UPTREND",
-   "ret_1m": -1.6
-  },
-  {
-   "sector": "Fin Service",
-   "symbol": "NIFTY_FIN_SERVICE.NS",
-   "rs_ratio": 101.43,
-   "rs_momentum": 99.53,
-   "quadrant": "Weakening",
-   "tail": [
-    [
-     100.11,
-     101.04
-    ],
-    [
-     101.68,
-     103.35
-    ],
-    [
-     101.9,
-     101.78
-    ],
-    [
-     101.91,
-     100.23
+     99.09,
+     101.66
     ]
    ],
    "trend": "STRONG UPTREND",
    "ret_1m": 4.16
+  },
+  {
+   "sector": "Metal",
+   "symbol": "^CNXMETAL",
+   "rs_ratio": 88.08,
+   "rs_momentum": 101.02,
+   "quadrant": "Improving",
+   "tail": [
+    [
+     93.84,
+     98.42
+    ],
+    [
+     91.11,
+     95.88
+    ],
+    [
+     87.07,
+     93.22
+    ],
+    [
+     87.75,
+     96.64
+    ]
+   ],
+   "trend": "STRONG DOWNTREND",
+   "ret_1m": -8.95
+  },
+  {
+   "sector": "Realty",
+   "symbol": "^CNXREALTY",
+   "rs_ratio": 100.43,
+   "rs_momentum": 98.81,
+   "quadrant": "Weakening",
+   "tail": [
+    [
+     98.74,
+     103.07
+    ],
+    [
+     99.28,
+     102.16
+    ],
+    [
+     101.62,
+     102.88
+    ],
+    [
+     102.12,
+     102.84
+    ]
+   ],
+   "trend": "STRONG UPTREND",
+   "ret_1m": 5.88
+  },
+  {
+   "sector": "Energy",
+   "symbol": "^CNXENERGY",
+   "rs_ratio": 92.61,
+   "rs_momentum": 100.5,
+   "quadrant": "Improving",
+   "tail": [
+    [
+     94.18,
+     97.11
+    ],
+    [
+     93.48,
+     96.57
+    ],
+    [
+     92.1,
+     97.92
+    ],
+    [
+     93.04,
+     99.56
+    ]
+   ],
+   "trend": "DOWNTREND",
+   "ret_1m": -2.25
+  },
+  {
+   "sector": "PSU Bank",
+   "symbol": "^CNXPSUBANK",
+   "rs_ratio": 104.52,
+   "rs_momentum": 100.68,
+   "quadrant": "Leading",
+   "tail": [
+    [
+     100.87,
+     100.01
+    ],
+    [
+     105.01,
+     106.23
+    ],
+    [
+     103.84,
+     102.97
+    ],
+    [
+     103.3,
+     98.3
+    ]
+   ],
+   "trend": "STRONG UPTREND",
+   "ret_1m": 7.43
+  },
+  {
+   "sector": "Infra",
+   "symbol": "^CNXINFRA",
+   "rs_ratio": 95.66,
+   "rs_momentum": 98.12,
+   "quadrant": "Lagging",
+   "tail": [
+    [
+     98.59,
+     99.38
+    ],
+    [
+     98.43,
+     97.86
+    ],
+    [
+     97.54,
+     98.95
+    ],
+    [
+     96.66,
+     98.23
+    ]
+   ],
+   "trend": "UPTREND",
+   "ret_1m": -1.84
+  },
+  {
+   "sector": "Fin Service",
+   "symbol": "NIFTY_FIN_SERVICE.NS",
+   "rs_ratio": 101.55,
+   "rs_momentum": 99.84,
+   "quadrant": "Weakening",
+   "tail": [
+    [
+     100.75,
+     101.73
+    ],
+    [
+     101.72,
+     103.41
+    ],
+    [
+     101.71,
+     100.96
+    ],
+    [
+     102.01,
+     100.28
+    ]
+   ],
+   "trend": "STRONG UPTREND",
+   "ret_1m": 4.54
   }
  ],
  "leaders": [
   {
    "symbol": "HDFCBANK.NS",
-   "last": 854.0,
+   "last": 867.65,
    "trend": "STRONG UPTREND",
-   "ret_1m": 7.0,
-   "ret_3m": 20.2,
-   "from_52w_high": -2.73,
-   "quadrant": "Leading",
-   "momentum": 13.6
-  },
-  {
-   "symbol": "TCS.NS",
-   "last": 2670.1,
-   "trend": "STRONG UPTREND",
-   "ret_1m": 7.87,
-   "ret_3m": 17.63,
-   "from_52w_high": -2.66,
-   "quadrant": "Leading",
-   "momentum": 12.75
-  },
-  {
-   "symbol": "SBIN.NS",
-   "last": 1130.5,
-   "trend": "STRONG UPTREND",
-   "ret_1m": 8.49,
-   "ret_3m": 12.39,
-   "from_52w_high": -4.32,
+   "ret_1m": 7.57,
+   "ret_3m": 23.42,
+   "from_52w_high": -1.17,
    "quadrant": "Weakening",
-   "momentum": 10.44
+   "momentum": 15.49
   },
   {
    "symbol": "ICICIBANK.NS",
-   "last": 1660.0,
+   "last": 1674.0,
    "trend": "STRONG UPTREND",
-   "ret_1m": 4.47,
-   "ret_3m": 16.29,
-   "from_52w_high": -1.49,
+   "ret_1m": 6.52,
+   "ret_3m": 19.62,
+   "from_52w_high": -0.66,
    "quadrant": "Leading",
-   "momentum": 10.38
+   "momentum": 13.07
+  },
+  {
+   "symbol": "TCS.NS",
+   "last": 2646.6,
+   "trend": "STRONG UPTREND",
+   "ret_1m": 7.06,
+   "ret_3m": 17.34,
+   "from_52w_high": -3.51,
+   "quadrant": "Leading",
+   "momentum": 12.2
+  },
+  {
+   "symbol": "SBIN.NS",
+   "last": 1141.0,
+   "trend": "STRONG UPTREND",
+   "ret_1m": 7.52,
+   "ret_3m": 13.19,
+   "from_52w_high": -3.44,
+   "quadrant": "Weakening",
+   "momentum": 10.36
   },
   {
    "symbol": "INFY.NS",
-   "last": 1228.0,
+   "last": 1204.0,
    "trend": "STRONG UPTREND",
-   "ret_1m": 6.4,
-   "ret_3m": 12.92,
-   "from_52w_high": -2.66,
+   "ret_1m": 4.24,
+   "ret_3m": 11.28,
+   "from_52w_high": -4.56,
    "quadrant": "Leading",
-   "momentum": 9.66
+   "momentum": 7.76
   },
   {
    "symbol": "BHARTIARTL.NS",
-   "last": 2000.0,
-   "trend": "SIDEWAYS",
-   "ret_1m": -3.48,
-   "ret_3m": 7.87,
-   "from_52w_high": -7.96,
+   "last": 2024.0,
+   "trend": "UPTREND",
+   "ret_1m": -4.03,
+   "ret_3m": 9.76,
+   "from_52w_high": -6.85,
    "quadrant": "Lagging",
-   "momentum": 2.2
+   "momentum": 2.87
   },
   {
    "symbol": "RELIANCE.NS",
-   "last": 1278.8,
+   "last": 1284.7,
    "trend": "SIDEWAYS",
-   "ret_1m": -3.44,
-   "ret_3m": -2.34,
-   "from_52w_high": -8.77,
+   "ret_1m": -3.8,
+   "ret_3m": -0.79,
+   "from_52w_high": -8.35,
    "quadrant": "Lagging",
-   "momentum": -2.89
+   "momentum": -2.29
   },
   {
    "symbol": "TMPV.NS",
-   "last": 258.0,
-   "trend": "STRONG DOWNTREND",
-   "ret_1m": -12.54,
-   "ret_3m": -15.96,
-   "from_52w_high": -36.73,
+   "last": 266.65,
+   "trend": "DOWNTREND",
+   "ret_1m": -10.89,
+   "ret_3m": -12.99,
+   "from_52w_high": -34.61,
    "quadrant": "Improving",
-   "momentum": -14.25
+   "momentum": -11.94
   }
  ],
  "buzz": [
   {
-   "symbol": "BHARTIARTL.NS",
-   "rvol": 1.25,
-   "rvol_5": 0.91,
-   "change_pct": -1.52,
+   "symbol": "TMPV.NS",
+   "rvol": 1.91,
+   "rvol_5": 0.9,
+   "change_pct": 3.35,
+   "attention": "HIGH"
+  },
+  {
+   "symbol": "INFY.NS",
+   "rvol": 1.59,
+   "rvol_5": 1.34,
+   "change_pct": -1.95,
    "attention": "NORMAL"
   },
   {
    "symbol": "RELIANCE.NS",
-   "rvol": 1.23,
-   "rvol_5": 1.2,
-   "change_pct": -3.48,
-   "attention": "NORMAL"
-  },
-  {
-   "symbol": "TMPV.NS",
-   "rvol": 0.94,
-   "rvol_5": 0.65,
-   "change_pct": -1.05,
-   "attention": "NORMAL"
-  },
-  {
-   "symbol": "TCS.NS",
-   "rvol": 0.83,
-   "rvol_5": 1.19,
-   "change_pct": -0.85,
-   "attention": "NORMAL"
-  },
-  {
-   "symbol": "SBIN.NS",
-   "rvol": 0.77,
-   "rvol_5": 0.68,
-   "change_pct": -0.18,
-   "attention": "NORMAL"
-  },
-  {
-   "symbol": "INFY.NS",
-   "rvol": 0.74,
-   "rvol_5": 1.19,
-   "change_pct": -1.98,
-   "attention": "NORMAL"
-  },
-  {
-   "symbol": "ICICIBANK.NS",
-   "rvol": 0.73,
-   "rvol_5": 0.78,
-   "change_pct": -0.32,
+   "rvol": 0.8,
+   "rvol_5": 1.16,
+   "change_pct": 0.46,
    "attention": "NORMAL"
   },
   {
    "symbol": "HDFCBANK.NS",
-   "rvol": 0.64,
-   "rvol_5": 0.69,
-   "change_pct": -1.44,
+   "rvol": 0.75,
+   "rvol_5": 0.7,
+   "change_pct": 1.6,
+   "attention": "NORMAL"
+  },
+  {
+   "symbol": "TCS.NS",
+   "rvol": 0.72,
+   "rvol_5": 1.14,
+   "change_pct": -0.88,
+   "attention": "NORMAL"
+  },
+  {
+   "symbol": "BHARTIARTL.NS",
+   "rvol": 0.63,
+   "rvol_5": 0.93,
+   "change_pct": 1.2,
+   "attention": "NORMAL"
+  },
+  {
+   "symbol": "ICICIBANK.NS",
+   "rvol": 0.55,
+   "rvol_5": 0.78,
+   "change_pct": 0.84,
+   "attention": "NORMAL"
+  },
+  {
+   "symbol": "SBIN.NS",
+   "rvol": 0.45,
+   "rvol_5": 0.64,
+   "change_pct": 0.93,
    "attention": "NORMAL"
   }
  ],

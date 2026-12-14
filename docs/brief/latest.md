@@ -1,30 +1,30 @@
-# ☀️ Pre-market brief — 2026-12-11
+# ☀️ Pre-market brief — 2026-12-14
 
 ## 🌐 Market
 
-- ^NSEI 25,719.45 · STRONG UPTREND · trending, high volatility
-- 1W +0.3% · 1M +2.7% · from 52W high -1.6%
-- Breadth: 62.5% > EMA50 · A/D 0/8 → Healthy but selective
-- Sectors ↑ PSU Bank, IT, Bank, Pharma · ↓ Infra, Auto
+- ^NSEI 25,921.80 · STRONG UPTREND · trending, high volatility
+- 1W +0.9% · 1M +2.6% · from 52W high -0.9%
+- Breadth: 75.0% > EMA50 · A/D 6/2 → Broad strength (risk-on)
+- Sectors ↑ PSU Bank, IT, Bank, Pharma · ↓ Infra, FMCG
 - REGIME: RISK-ON · bias long · size half
 - • Volatility top 20% में — size आधा, stops चौड़े
 
 ## 📐 Index levels
 
-- NIFTY: S1 25,613 · P 25,811 · R1 25,917 · CPR 25,765–25,856 (normal)
-- BANKNIFTY: S1 63,638 · P 64,065 · R1 64,297 · CPR 63,967–64,163 (normal)
+- NIFTY: S1 25,663 · P 25,809 · R1 26,067 · CPR 25,752–25,865 (normal)
+- BANKNIFTY: S1 63,782 · P 64,211 · R1 64,982 · CPR 64,040–64,382 (normal)
 
 ## 🎯 Top setups (daily)
 
-- RELIANCE.NS: SHORT (score -7) — breakdown_20, ema_bear_cross, supertrend_sell, near_support
-- BHARTIARTL.NS: SHORT (score -7) — breakdown_20, ema_bear_cross, supertrend_sell, near_resistance
-- HDFCBANK.NS: LONG (score 2) — uptrend, near_support
-- ICICIBANK.NS: LONG (score 2) — uptrend, inside_bar
-- INFY.NS: LONG (score 2) — uptrend, nr7_squeeze
+- RELIANCE.NS: SHORT (score -4) — ema_bear_cross, supertrend_sell, near_support, near_resistance
+- BHARTIARTL.NS: SHORT (score -4) — ema_bear_cross, supertrend_sell, near_support
+- HDFCBANK.NS: LONG (score 2) — uptrend, near_resistance
+- ICICIBANK.NS: LONG (score 2) — uptrend, near_resistance
+- INFY.NS: LONG (score 2) — uptrend, near_support
 
 ## 🔊 Buzz (unusual volume)
 
-- कोई unusual volume नहीं
+- TMPV.NS: RVOL 1.91× · +3.35% · HIGH
 
 ## 💰 FII / DII
 
@@ -34,17 +34,17 @@
 ## 🆕 IPOs
 
 - Sample Precision Tools (SME) (open): WATCH — GMP अच्छा है, subscription data आने दें · est +31.2%
-- Sample Healthcare Ltd (upcoming): AVOID / SKIP · est +0.0%
+- Sample Healthcare Ltd (open): AVOID / SKIP · est +0.0%
 - ⚠ IPO data demo है
 
 ## 🤖 Agents council (Chief Advisor)
 
 - Market RISK-ON (^NSEI STRONG UPTREND) → Aggressive-ish: trend ke saath long, normal size.
 - IPO: abhi koi strong APPLY nahi.
-- Shares (paper): BUY HDFCBANK – Positional: 3–8 weeks.
-- Watchlist (trigger ka wait): TCS > 2670.1, INFY > 1228.0, SBIN > 1130.5, ICICIBANK > 1660.0.
-- Paisa: stocks ~24.8% · IPO ~0% · cash ~75.2% (cash kam se kam 20%).
-- News/fundamentals 12 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.
+- Shares (paper): BUY TCS – Positional: 3–8 weeks.
+- Watchlist (trigger ka wait): HDFCBANK > 867.65, ICICIBANK > 1674.0, INFY > 1204.0, SBIN > 1141.0.
+- Paisa: stocks ~10.6% · IPO ~0% · cash ~89.4% (cash kam se kam 20%).
+- News/fundamentals 11 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.
 
 ## 🧠 Lesson of the day
 
