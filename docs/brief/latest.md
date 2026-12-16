@@ -1,25 +1,25 @@
-# ☀️ Pre-market brief — 2026-12-15
+# ☀️ Pre-market brief — 2026-12-16
 
 ## 🌐 Market
 
-- ^NSEI 25,931.50 · STRONG UPTREND · trending
-- 1W +0.0% · 1M +2.5% · from 52W high -0.8%
-- Breadth: 75.0% > EMA50 · A/D 2/6 → Broad strength (risk-on)
-- Sectors ↑ Pharma, Bank, IT, Auto · ↓ Infra, FMCG
+- ^NSEI 25,666.70 · STRONG UPTREND · trending
+- 1W -1.1% · 1M +1.5% · from 52W high -1.9%
+- Breadth: 62.5% > EMA50 · A/D 1/7 → Healthy but selective
+- Sectors ↑ Pharma, IT, Auto, Metal · ↓ Energy, Infra, FMCG
 - REGIME: RISK-ON · bias long · size normal
 
 ## 📐 Index levels
 
-- NIFTY: S1 25,804 · P 25,925 · R1 26,053 · CPR 25,922–25,928 (narrow)
-- BANKNIFTY: S1 63,967 · P 64,325 · R1 64,750 · CPR 64,291–64,358 (narrow)
+- NIFTY: S1 25,576 · P 25,728 · R1 25,819 · CPR 25,697–25,759 (narrow)
+- BANKNIFTY: S1 62,878 · P 63,444 · R1 63,816 · CPR 63,347–63,540 (normal)
 
 ## 🎯 Top setups (daily)
 
-- RELIANCE.NS: SHORT (score -2) — ema_bear_cross, nr7_squeeze, near_support, near_resistance
-- HDFCBANK.NS: LONG (score 2) — uptrend, near_resistance
-- ICICIBANK.NS: LONG (score 2) — uptrend, nr7_squeeze, near_resistance
-- INFY.NS: LONG (score 2) — uptrend, near_resistance
-- TCS.NS: LONG (score 2) — uptrend, near_resistance
+- SBIN.NS: SHORT (score -5) — breakdown_20, supertrend_sell, near_support
+- RELIANCE.NS: SHORT (score -3) — breakdown_20, near_support, near_resistance
+- INFY.NS: SHORT (score -3) — supertrend_sell, macd_bear, near_support
+- HDFCBANK.NS: LONG (score 2) — uptrend, near_support
+- ICICIBANK.NS: LONG (score 2) — uptrend, near_support
 
 ## 🔊 Buzz (unusual volume)
 
@@ -32,7 +32,6 @@
 
 ## 🆕 IPOs
 
-- Sample Precision Tools (SME) (open): WATCH — GMP अच्छा है, subscription data आने दें · est +31.2%
 - Sample Healthcare Ltd (open): AVOID / SKIP · est +0.0%
 - ⚠ IPO data demo है
 
@@ -40,12 +39,12 @@
 
 - Market RISK-ON (^NSEI STRONG UPTREND) → Aggressive-ish: trend ke saath long, normal size.
 - IPO: abhi koi strong APPLY nahi.
-- Watchlist (trigger ka wait): HDFCBANK > 875.0, INFY > 1189.2, ICICIBANK > 1678.4, TCS > 2614.5.
+- Watchlist (trigger ka wait): HDFCBANK > 879.0, TCS > 2562.1, ICICIBANK > 1633.3.
 - Paisa: stocks ~0% · IPO ~0% · cash ~100% (cash kam se kam 20%).
 - News/fundamentals 10 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.
 
 ## 🧠 Lesson of the day
 
-- 2026-12-08 [risk] Stop-loss हमेशा structure (swing low/high) के पीछे, लेकिन 0.5–3 ATR के अंदर — बहुत tight stop noise में hit होता है।
+- 2026-12-08 [psychology] लगातार 2 loss के बाद break — revenge trade सबसे महँगा trade है।
 
 _Not financial advice._
