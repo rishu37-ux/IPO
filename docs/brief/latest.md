@@ -1,25 +1,25 @@
-# ☀️ Pre-market brief — 2026-12-16
+# ☀️ Pre-market brief — 2026-12-17
 
 ## 🌐 Market
 
-- ^NSEI 25,666.70 · STRONG UPTREND · trending
-- 1W -1.1% · 1M +1.5% · from 52W high -1.9%
-- Breadth: 62.5% > EMA50 · A/D 1/7 → Healthy but selective
+- ^NSEI 25,629.25 · STRONG UPTREND · trending
+- 1W -0.4% · 1M +1.0% · from 52W high -2.0%
+- Breadth: 62.5% > EMA50 · A/D 3/5 → Healthy but selective
 - Sectors ↑ Pharma, IT, Auto, Metal · ↓ Energy, Infra, FMCG
 - REGIME: RISK-ON · bias long · size normal
 
 ## 📐 Index levels
 
-- NIFTY: S1 25,576 · P 25,728 · R1 25,819 · CPR 25,697–25,759 (narrow)
-- BANKNIFTY: S1 62,878 · P 63,444 · R1 63,816 · CPR 63,347–63,540 (normal)
+- NIFTY: S1 25,503 · P 25,586 · R1 25,716 · CPR 25,563–25,609 (narrow)
+- BANKNIFTY: S1 63,033 · P 63,368 · R1 63,875 · CPR 63,281–63,454 (normal)
 
 ## 🎯 Top setups (daily)
 
-- SBIN.NS: SHORT (score -5) — breakdown_20, supertrend_sell, near_support
+- INFY.NS: SHORT (score -5) — ema_bear_cross, supertrend_sell, gap_down, near_resistance
 - RELIANCE.NS: SHORT (score -3) — breakdown_20, near_support, near_resistance
-- INFY.NS: SHORT (score -3) — supertrend_sell, macd_bear, near_support
-- HDFCBANK.NS: LONG (score 2) — uptrend, near_support
-- ICICIBANK.NS: LONG (score 2) — uptrend, near_support
+- HDFCBANK.NS: LONG (score 2) — uptrend, near_resistance
+- ICICIBANK.NS: LONG (score 2) — uptrend
+- SBIN.NS: SHORT (score -2) — supertrend_sell
 
 ## 🔊 Buzz (unusual volume)
 
@@ -32,19 +32,19 @@
 
 ## 🆕 IPOs
 
-- Sample Healthcare Ltd (open): AVOID / SKIP · est +0.0%
+- कोई open/upcoming IPO नहीं
 - ⚠ IPO data demo है
 
 ## 🤖 Agents council (Chief Advisor)
 
 - Market RISK-ON (^NSEI STRONG UPTREND) → Aggressive-ish: trend ke saath long, normal size.
 - IPO: abhi koi strong APPLY nahi.
-- Watchlist (trigger ka wait): HDFCBANK > 879.0, TCS > 2562.1, ICICIBANK > 1633.3.
+- Watchlist (trigger ka wait): HDFCBANK > 875.05, TCS > 2490.9, ICICIBANK > 1654.4.
 - Paisa: stocks ~0% · IPO ~0% · cash ~100% (cash kam se kam 20%).
 - News/fundamentals 10 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.
 
 ## 🧠 Lesson of the day
 
-- 2026-12-08 [psychology] लगातार 2 loss के बाद break — revenge trade सबसे महँगा trade है।
+- 2026-12-08 [ipo] GMP अकेले काफ़ी नहीं — QIB subscription कमज़ोर हो और GMP गिर रहा हो तो skip।
 
 _Not financial advice._
