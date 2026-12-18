@@ -1,29 +1,28 @@
-# ☀️ Pre-market brief — 2026-12-17
+# ☀️ Pre-market brief — 2026-12-18
 
 ## 🌐 Market
 
-- ^NSEI 25,629.25 · STRONG UPTREND · trending
-- 1W -0.4% · 1M +1.0% · from 52W high -2.0%
-- Breadth: 62.5% > EMA50 · A/D 3/5 → Healthy but selective
-- Sectors ↑ Pharma, IT, Auto, Metal · ↓ Energy, Infra, FMCG
+- ^NSEI 25,767.90 · STRONG UPTREND · trending
+- 1W -0.6% · 1M +2.1% · from 52W high -1.5%
+- Breadth: 62.5% > EMA50 · A/D 6/2 → Healthy but selective
+- Sectors ↑ Pharma, Auto, IT, Metal · ↓ Energy, Infra, FMCG
 - REGIME: RISK-ON · bias long · size normal
 
 ## 📐 Index levels
 
-- NIFTY: S1 25,503 · P 25,586 · R1 25,716 · CPR 25,563–25,609 (narrow)
-- BANKNIFTY: S1 63,033 · P 63,368 · R1 63,875 · CPR 63,281–63,454 (normal)
+- NIFTY: S1 25,608 · P 25,702 · R1 25,860 · CPR 25,669–25,734 (normal)
+- BANKNIFTY: S1 63,442 · P 63,724 · R1 64,218 · CPR 63,617–63,830 (normal)
 
 ## 🎯 Top setups (daily)
 
-- INFY.NS: SHORT (score -5) — ema_bear_cross, supertrend_sell, gap_down, near_resistance
-- RELIANCE.NS: SHORT (score -3) — breakdown_20, near_support, near_resistance
-- HDFCBANK.NS: LONG (score 2) — uptrend, near_resistance
-- ICICIBANK.NS: LONG (score 2) — uptrend
-- SBIN.NS: SHORT (score -2) — supertrend_sell
+- HDFCBANK.NS: LONG (score 2) — uptrend, near_support
+- ICICIBANK.NS: LONG (score 2) — uptrend, nr7_squeeze, inside_bar
+- INFY.NS: SHORT (score -2) — ema_bear_cross, near_resistance
+- TMPV.NS: SHORT (score -2) — downtrend, nr7_squeeze, near_support
 
 ## 🔊 Buzz (unusual volume)
 
-- कोई unusual volume नहीं
+- BHARTIARTL.NS: RVOL 2.01× · -1.22% · HIGH
 
 ## 💰 FII / DII
 
@@ -39,9 +38,9 @@
 
 - Market RISK-ON (^NSEI STRONG UPTREND) → Aggressive-ish: trend ke saath long, normal size.
 - IPO: abhi koi strong APPLY nahi.
-- Watchlist (trigger ka wait): HDFCBANK > 875.05, TCS > 2490.9, ICICIBANK > 1654.4.
+- Watchlist (trigger ka wait): HDFCBANK > 881.5, ICICIBANK > 1643.8, TCS > 2507.7.
 - Paisa: stocks ~0% · IPO ~0% · cash ~100% (cash kam se kam 20%).
-- News/fundamentals 10 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.
+- News/fundamentals 9 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.
 
 ## 🧠 Lesson of the day
 
