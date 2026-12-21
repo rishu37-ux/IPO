@@ -1,28 +1,28 @@
-# ☀️ Pre-market brief — 2026-12-18
+# ☀️ Pre-market brief — 2026-12-21
 
 ## 🌐 Market
 
-- ^NSEI 25,767.90 · STRONG UPTREND · trending
-- 1W -0.6% · 1M +2.1% · from 52W high -1.5%
-- Breadth: 62.5% > EMA50 · A/D 6/2 → Healthy but selective
-- Sectors ↑ Pharma, Auto, IT, Metal · ↓ Energy, Infra, FMCG
+- ^NSEI 25,562.55 · UPTREND · trending
+- 1W -1.4% · 1M +0.2% · from 52W high -2.2%
+- Breadth: 62.5% > EMA50 · A/D 2/6 → Healthy but selective
+- Sectors ↑ Pharma, Auto, Energy, Metal · ↓ Infra, FMCG, IT
 - REGIME: RISK-ON · bias long · size normal
 
 ## 📐 Index levels
 
-- NIFTY: S1 25,608 · P 25,702 · R1 25,860 · CPR 25,669–25,734 (normal)
-- BANKNIFTY: S1 63,442 · P 63,724 · R1 64,218 · CPR 63,617–63,830 (normal)
+- NIFTY: S1 25,477 · P 25,619 · R1 25,705 · CPR 25,591–25,647 (narrow)
+- BANKNIFTY: S1 62,549 · P 63,234 · R1 63,591 · CPR 63,070–63,397 (normal)
 
 ## 🎯 Top setups (daily)
 
-- HDFCBANK.NS: LONG (score 2) — uptrend, near_support
-- ICICIBANK.NS: LONG (score 2) — uptrend, nr7_squeeze, inside_bar
-- INFY.NS: SHORT (score -2) — ema_bear_cross, near_resistance
-- TMPV.NS: SHORT (score -2) — downtrend, nr7_squeeze, near_support
+- TMPV.NS: SHORT (score -6) — downtrend, breakdown_20, macd_bear, near_resistance
+- HDFCBANK.NS: LONG (score 2) — uptrend, nr7_squeeze, inside_bar
+- INFY.NS: SHORT (score -2) — ema_bear_cross, near_support
+- SBIN.NS: SHORT (score -2) — ema_bear_cross, inside_bar
 
 ## 🔊 Buzz (unusual volume)
 
-- BHARTIARTL.NS: RVOL 2.01× · -1.22% · HIGH
+- कोई unusual volume नहीं
 
 ## 💰 FII / DII
 
@@ -36,14 +36,14 @@
 
 ## 🤖 Agents council (Chief Advisor)
 
-- Market RISK-ON (^NSEI STRONG UPTREND) → Aggressive-ish: trend ke saath long, normal size.
+- Market RISK-ON (^NSEI UPTREND) → Aggressive-ish: trend ke saath long, normal size.
 - IPO: abhi koi strong APPLY nahi.
-- Watchlist (trigger ka wait): HDFCBANK > 881.5, ICICIBANK > 1643.8, TCS > 2507.7.
+- Watchlist (trigger ka wait): HDFCBANK > 868.45.
 - Paisa: stocks ~0% · IPO ~0% · cash ~100% (cash kam se kam 20%).
-- News/fundamentals 9 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.
+- News/fundamentals 8 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.
 
 ## 🧠 Lesson of the day
 
-- 2026-12-08 [ipo] GMP अकेले काफ़ी नहीं — QIB subscription कमज़ोर हो और GMP गिर रहा हो तो skip।
+- 2026-12-08 [risk] Stop-loss हमेशा structure (swing low/high) के पीछे, लेकिन 0.5–3 ATR के अंदर — बहुत tight stop noise में hit होता है।
 
 _Not financial advice._

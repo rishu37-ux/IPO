@@ -1,14 +1,14 @@
 {
- "generatedAt": "2026-12-18T14:58+05:30",
- "today": "2026-12-18",
+ "generatedAt": "2026-12-21T15:54+05:30",
+ "today": "2026-12-21",
  "demo": false,
  "ipo_demo": true,
  "market": {
   "benchmark": "^NSEI",
-  "trend": "STRONG UPTREND",
-  "last": 25766.30078125,
-  "adx": 31.955139077982036,
-  "ret_1m": 2.1339489699776504,
+  "trend": "UPTREND",
+  "last": 25562.55078125,
+  "adx": 30.223297533107104,
+  "ret_1m": 0.18910963076619325,
   "verdict": "RISK-ON",
   "bias": "long",
   "position_size": "normal",
@@ -22,11 +22,11 @@
  "summary": {
   "stance": "Aggressive-ish: trend ke saath long, normal size",
   "lines": [
-   "Market RISK-ON (^NSEI STRONG UPTREND) → Aggressive-ish: trend ke saath long, normal size.",
+   "Market RISK-ON (^NSEI UPTREND) → Aggressive-ish: trend ke saath long, normal size.",
    "IPO: abhi koi strong APPLY nahi.",
-   "Watchlist (trigger ka wait): HDFCBANK > 881.3, TCS > 2507.4, ICICIBANK > 1643.8.",
+   "Watchlist (trigger ka wait): HDFCBANK > 868.45, ICICIBANK > 1624.4.",
    "Paisa: stocks ~0% · IPO ~0% · cash ~100% (cash kam se kam 20%).",
-   "News/fundamentals 9 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.",
+   "News/fundamentals 8 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.",
    "⚠ DEMO data — ye calls sirf practice ke liye hain."
   ],
   "allocation": {
@@ -37,152 +37,57 @@
   },
   "reviews": [
    {
-    "date": "2026-12-19",
-    "target": "Sample Healthcare Ltd",
-    "what": "listing — exit plan lagao"
+    "date": "2026-12-28",
+    "target": "HDFCBANK",
+    "what": "WATCH review (Swing)"
    },
    {
-    "date": "2026-12-25",
+    "date": "2026-12-28",
     "target": "ICICIBANK",
     "what": "WATCH review (Swing)"
-   },
-   {
-    "date": "2026-12-25",
-    "target": "TCS",
-    "what": "WATCH review (Swing)"
-   },
-   {
-    "date": "2027-01-08",
-    "target": "HDFCBANK",
-    "what": "WATCH review (Positional)"
    }
   ],
   "alerts": [
-   "python -m tradebrain alert add HDFCBANK --above 881.3",
-   "python -m tradebrain alert add ICICIBANK --above 1643.8",
-   "python -m tradebrain alert add TCS --above 2507.4"
+   "python -m tradebrain alert add HDFCBANK --above 868.45",
+   "python -m tradebrain alert add ICICIBANK --above 1624.4"
   ],
   "counts": {
    "buy": 0,
-   "watch": 3,
+   "watch": 2,
    "avoid": 0,
    "ipo_apply": 0
   }
  },
  "decisions": [
   {
-   "kind": "ipo",
-   "target": "sample-healthcare",
-   "name": "Sample Healthcare Ltd",
-   "type": "Mainboard",
-   "status": "closed",
-   "action": "LISTING PLAN",
-   "conviction": -0.002,
-   "agreement": 0.5,
-   "confidence": 0,
-   "horizon": "listing-day",
-   "horizon_text": "Listing day (allotment → listing, ~1 week)",
-   "exit_plan": "Bidding band. GMP zero/negative — skip. Allot ho jaye to listing pe exit, average mat karo",
-   "lots": "1–2 lot (retail me demand kam, allotment aasaan par risk bhi)",
-   "score": 50,
-   "est_gain_pct": 0.0,
-   "est_listing": 168,
-   "gmp": 0,
-   "price_band": [
-    160,
-    168
-   ],
-   "min_investment": 14784,
-   "est_profit_per_lot": 0,
-   "allotment_chance_pct": null,
-   "dates": {
-    "open": "2026-12-14",
-    "close": "2026-12-16",
-    "allotment": "2026-12-17",
-    "listing": "2026-12-19"
-   },
-   "pros": [
-    "sector Pharma Leading quadrant me",
-    "market RISK-ON — listing ka mood accha"
-   ],
-   "cons": [
-    "est. gain +0.0% · subscription nahi · sector Pharma Leading · market RISK-ON · flows: FII बेच रहे, DII पूरा absorb कर रहे",
-    "score 50/100 · GMP से est. listing gain +0.0%"
-   ],
-   "votes": [
-    {
-     "agent": "sector",
-     "stance": 0.4,
-     "word": "yes",
-     "weight": 0.9,
-     "reason": "sector Pharma Leading quadrant me",
-     "horizon": null
-    },
-    {
-     "agent": "listing",
-     "stance": -0.35,
-     "word": "no",
-     "weight": 1.0,
-     "reason": "est. gain +0.0% · subscription nahi · sector Pharma Leading · market RISK-ON · flows: FII बेच रहे, DII पूरा absorb कर रहे",
-     "horizon": "listing-day"
-    },
-    {
-     "agent": "ipo",
-     "stance": -0.167,
-     "word": "no",
-     "weight": 1.3,
-     "reason": "score 50/100 · GMP से est. listing gain +0.0%",
-     "horizon": null
-    },
-    {
-     "agent": "regime",
-     "stance": 0.2,
-     "word": "yes",
-     "weight": 1.0,
-     "reason": "market RISK-ON — listing ka mood accha",
-     "horizon": null
-    },
-    {
-     "agent": "flows",
-     "stance": 0.0,
-     "word": "neutral",
-     "weight": 0.42,
-     "reason": "secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
-     "horizon": null
-    }
-   ],
-   "notes": [],
-   "headline": "Sample Healthcare Ltd: est. +0.0% · Listing day (allotment → listing, ~1 week)"
-  },
-  {
    "kind": "stock",
    "target": "HDFCBANK",
    "name": "HDFCBANK",
    "action": "WATCH",
-   "conviction": 0.267,
-   "agreement": 0.62,
-   "confidence": 30,
-   "horizon": "positional",
-   "horizon_text": "Positional: 3–8 weeks",
+   "conviction": 0.201,
+   "agreement": 0.53,
+   "confidence": 22,
+   "horizon": "swing",
+   "horizon_text": "Swing: 3–10 trading days",
    "hold_bars_hint": 20,
-   "price": 881.3,
+   "price": 868.45,
    "plan": {
-    "text": "entry 881.3 · stop 854.99 · target 933.91 · R:R 2.0 · target-pehle 21% · MARGINAL",
-    "entry": 881.3,
-    "stop": 854.99,
-    "target": 933.91,
-    "t1": 905.7,
+    "text": "entry 868.45 · stop 828.56 · target 948.24 · R:R 2.0 · target-pehle 11% · MARGINAL",
+    "entry": 868.45,
+    "stop": 828.56,
+    "target": 948.24,
+    "t1": 876.88,
     "rr": 2.0,
-    "p_target": 0.205,
-    "p_stop": 0.484,
-    "expected_r": 0.063,
+    "p_target": 0.105,
+    "p_stop": 0.309,
+    "expected_r": 0.057,
     "verdict": "MARGINAL",
     "decision": "GO (paper)",
-    "days_to_target": 11.0
+    "days_to_target": 13.0
    },
    "pros": [
-    "STRONG UPTREND · scanner +2 (uptrend, near_support)",
-    "momentum rank 1/8 · RS Weakening",
+    "STRONG UPTREND · scanner +2 (uptrend, nr7_squeeze, inside_bar)",
+    "momentum rank 2/8 · RS Weakening",
     "market RISK-ON — trend ke saath long"
    ],
    "cons": [],
@@ -192,15 +97,15 @@
      "stance": 0.775,
      "word": "strong yes",
      "weight": 1.2,
-     "reason": "STRONG UPTREND · scanner +2 (uptrend, near_support)",
-     "horizon": "positional"
+     "reason": "STRONG UPTREND · scanner +2 (uptrend, nr7_squeeze, inside_bar)",
+     "horizon": "swing"
     },
     {
      "agent": "momentum",
-     "stance": 0.45,
+     "stance": 0.307,
      "word": "yes",
      "weight": 1.0,
-     "reason": "momentum rank 1/8 · RS Weakening",
+     "reason": "momentum rank 2/8 · RS Weakening",
      "horizon": "positional"
     },
     {
@@ -228,6 +133,14 @@
      "horizon": null
     },
     {
+     "agent": "skeptic",
+     "stance": -0.08,
+     "word": "neutral",
+     "weight": 1.0,
+     "reason": "Resistance ke bilkul neeche — breakout confirm hone do",
+     "horizon": null
+    },
+    {
      "agent": "flows",
      "stance": 0.0,
      "word": "neutral",
@@ -240,55 +153,73 @@
      "stance": 0.0,
      "word": "neutral",
      "weight": 0.9,
-     "reason": "MARGINAL: target-pehle 21% vs stop 48% (R:R 2.0 pe breakeven 33%) · exp +0.06R",
+     "reason": "MARGINAL: target-pehle 11% vs stop 31% (R:R 2.0 pe breakeven 33%) · exp +0.06R",
      "horizon": null
     }
    ],
    "notes": [],
-   "review_on": "2027-01-08",
-   "alert": "python -m tradebrain alert add HDFCBANK --above 881.3",
-   "headline": "HDFCBANK: Positional: 3–8 weeks · entry 881.3 / stop 854.99 / target 933.91"
+   "review_on": "2026-12-28",
+   "alert": "python -m tradebrain alert add HDFCBANK --above 868.45",
+   "headline": "HDFCBANK: Swing: 3–10 trading days · entry 868.45 / stop 828.56 / target 948.24"
   },
   {
    "kind": "stock",
-   "target": "TCS",
-   "name": "TCS",
+   "target": "ICICIBANK",
+   "name": "ICICIBANK",
    "action": "WATCH",
-   "conviction": 0.193,
-   "agreement": 0.75,
-   "confidence": 24,
+   "conviction": 0.162,
+   "agreement": 0.62,
+   "confidence": 18,
    "horizon": "swing",
    "horizon_text": "Swing: 3–10 trading days",
-   "hold_bars_hint": 50,
-   "price": 2507.4,
+   "hold_bars_hint": 10,
+   "price": 1624.4,
    "plan": {
-    "text": "entry 2507.4 · stop 2361.07 · target 2800.07 · R:R 2.0 · target-pehle 12% · MARGINAL",
-    "entry": 2507.4,
-    "stop": 2361.07,
-    "target": 2800.07,
-    "t1": 2593.19,
+    "text": "entry 1624.4 · stop 1576.52 · target 1720.16 · R:R 2.0 · target-pehle 21% · UNFAVOURABLE",
+    "entry": 1624.4,
+    "stop": 1576.52,
+    "target": 1720.16,
+    "t1": 1683.23,
     "rr": 2.0,
-    "p_target": 0.119,
-    "p_stop": 0.34,
-    "expected_r": 0.077,
-    "verdict": "MARGINAL",
+    "p_target": 0.211,
+    "p_stop": 0.512,
+    "expected_r": -0.004,
+    "verdict": "UNFAVOURABLE",
     "decision": "WAIT",
-    "days_to_target": 13.0
+    "days_to_target": 10.0
    },
    "pros": [
-    "UPTREND · scanner +0 (koi signal nahi)",
-    "market RISK-ON — trend ke saath long",
-    "sector IT Improving quadrant me"
+    "UPTREND · scanner +0 (near_support)",
+    "momentum rank 1/8 · RS Weakening",
+    "market RISK-ON — trend ke saath long"
    ],
-   "cons": [],
+   "cons": [
+    "UNFAVOURABLE: target-pehle 21% vs stop 51% (R:R 2.0 pe breakeven 33%) · exp -0.00R"
+   ],
    "votes": [
     {
      "agent": "technical",
      "stance": 0.388,
      "word": "yes",
      "weight": 1.2,
-     "reason": "UPTREND · scanner +0 (koi signal nahi)",
+     "reason": "UPTREND · scanner +0 (near_support)",
      "horizon": "swing"
+    },
+    {
+     "agent": "momentum",
+     "stance": 0.45,
+     "word": "yes",
+     "weight": 1.0,
+     "reason": "momentum rank 1/8 · RS Weakening",
+     "horizon": "positional"
+    },
+    {
+     "agent": "odds",
+     "stance": -0.35,
+     "word": "no",
+     "weight": 0.9,
+     "reason": "UNFAVOURABLE: target-pehle 21% vs stop 51% (R:R 2.0 pe breakeven 33%) · exp -0.00R",
+     "horizon": null
     },
     {
      "agent": "regime",
@@ -299,11 +230,92 @@
      "horizon": null
     },
     {
-     "agent": "sector",
-     "stance": 0.2,
+     "agent": "quant",
+     "stance": 0.3,
      "word": "yes",
+     "weight": 0.8,
+     "reason": "best: supertrend ROBUST · OOS +0.54R/trade · 10 trades · hold ≤10 din",
+     "horizon": "swing"
+    },
+    {
+     "agent": "sector",
+     "stance": -0.1,
+     "word": "neutral",
      "weight": 0.9,
-     "reason": "sector IT Improving quadrant me",
+     "reason": "sector Bank Weakening quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.7,
+     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "review_on": "2026-12-28",
+   "alert": "python -m tradebrain alert add ICICIBANK --above 1624.4",
+   "headline": "ICICIBANK: Swing: 3–10 trading days · entry 1624.4 / stop 1576.52 / target 1720.16"
+  },
+  {
+   "kind": "stock",
+   "target": "TCS",
+   "name": "TCS",
+   "action": "WAIT",
+   "conviction": 0.117,
+   "agreement": 0.62,
+   "confidence": 13,
+   "horizon": "swing",
+   "horizon_text": "Swing: 3–10 trading days",
+   "hold_bars_hint": 50,
+   "price": 2513.7,
+   "plan": {
+    "text": "entry 2513.7 · stop 2361.19 · target 2818.72 · R:R 2.0 · target-pehle 9% · MARGINAL",
+    "entry": 2513.7,
+    "stop": 2361.19,
+    "target": 2818.72,
+    "t1": 2593.19,
+    "rr": 2.0,
+    "p_target": 0.09,
+    "p_stop": 0.328,
+    "expected_r": 0.018,
+    "verdict": "MARGINAL",
+    "decision": "WAIT",
+    "days_to_target": 13.0
+   },
+   "pros": [
+    "UPTREND · scanner +0 (inside_bar)",
+    "market RISK-ON — trend ke saath long",
+    "momentum rank 3/8 · RS Weakening"
+   ],
+   "cons": [
+    "sector IT Lagging quadrant me"
+   ],
+   "votes": [
+    {
+     "agent": "technical",
+     "stance": 0.388,
+     "word": "yes",
+     "weight": 1.2,
+     "reason": "UPTREND · scanner +0 (inside_bar)",
+     "horizon": "swing"
+    },
+    {
+     "agent": "sector",
+     "stance": -0.35,
+     "word": "no",
+     "weight": 0.9,
+     "reason": "sector IT Lagging quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "regime",
+     "stance": 0.3,
+     "word": "yes",
+     "weight": 1.0,
+     "reason": "market RISK-ON — trend ke saath long",
      "horizon": null
     },
     {
@@ -335,236 +347,33 @@
      "stance": 0.0,
      "word": "neutral",
      "weight": 0.9,
-     "reason": "MARGINAL: target-pehle 12% vs stop 34% (R:R 2.0 pe breakeven 33%) · exp +0.08R",
+     "reason": "MARGINAL: target-pehle 9% vs stop 33% (R:R 2.0 pe breakeven 33%) · exp +0.02R",
      "horizon": null
     }
    ],
    "notes": [],
-   "review_on": "2026-12-25",
-   "alert": "python -m tradebrain alert add TCS --above 2507.4",
-   "headline": "TCS: Swing: 3–10 trading days · entry 2507.4 / stop 2361.07 / target 2800.07"
-  },
-  {
-   "kind": "stock",
-   "target": "ICICIBANK",
-   "name": "ICICIBANK",
-   "action": "WATCH",
-   "conviction": 0.18,
-   "agreement": 0.49,
-   "confidence": 19,
-   "horizon": "swing",
-   "horizon_text": "Swing: 3–10 trading days",
-   "hold_bars_hint": 10,
-   "price": 1643.8,
-   "plan": {
-    "text": "entry 1643.8 · stop 1620.14 · target 1691.13 · R:R 2.0 · target-pehle 32% · UNFAVOURABLE",
-    "entry": 1643.8,
-    "stop": 1620.14,
-    "target": 1691.13,
-    "t1": 1683.23,
-    "rr": 2.0,
-    "p_target": 0.318,
-    "p_stop": 0.655,
-    "expected_r": -0.011,
-    "verdict": "UNFAVOURABLE",
-    "decision": "WAIT",
-    "days_to_target": 6.0
-   },
-   "pros": [
-    "STRONG UPTREND · scanner +2 (uptrend, nr7_squeeze, inside_bar)",
-    "momentum rank 2/8 · RS Weakening",
-    "market RISK-ON — trend ke saath long"
-   ],
-   "cons": [
-    "UNFAVOURABLE: target-pehle 32% vs stop 66% (R:R 2.0 pe breakeven 33%) · exp -0.01R"
-   ],
-   "votes": [
-    {
-     "agent": "technical",
-     "stance": 0.775,
-     "word": "strong yes",
-     "weight": 1.2,
-     "reason": "STRONG UPTREND · scanner +2 (uptrend, nr7_squeeze, inside_bar)",
-     "horizon": "swing"
-    },
-    {
-     "agent": "odds",
-     "stance": -0.35,
-     "word": "no",
-     "weight": 0.9,
-     "reason": "UNFAVOURABLE: target-pehle 32% vs stop 66% (R:R 2.0 pe breakeven 33%) · exp -0.01R",
-     "horizon": null
-    },
-    {
-     "agent": "momentum",
-     "stance": 0.307,
-     "word": "yes",
-     "weight": 1.0,
-     "reason": "momentum rank 2/8 · RS Weakening",
-     "horizon": "positional"
-    },
-    {
-     "agent": "regime",
-     "stance": 0.3,
-     "word": "yes",
-     "weight": 1.0,
-     "reason": "market RISK-ON — trend ke saath long",
-     "horizon": null
-    },
-    {
-     "agent": "sector",
-     "stance": -0.1,
-     "word": "neutral",
-     "weight": 0.9,
-     "reason": "sector Bank Weakening quadrant me",
-     "horizon": null
-    },
-    {
-     "agent": "quant",
-     "stance": 0.048,
-     "word": "neutral",
-     "weight": 0.8,
-     "reason": "best: supertrend FRAGILE · OOS +0.04R/trade · 9 trades · hold ≤10 din",
-     "horizon": "swing"
-    },
-    {
-     "agent": "flows",
-     "stance": 0.0,
-     "word": "neutral",
-     "weight": 0.7,
-     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
-     "horizon": null
-    }
-   ],
-   "notes": [],
-   "review_on": "2026-12-25",
-   "alert": "python -m tradebrain alert add ICICIBANK --above 1643.8",
-   "headline": "ICICIBANK: Swing: 3–10 trading days · entry 1643.8 / stop 1620.14 / target 1691.13"
-  },
-  {
-   "kind": "stock",
-   "target": "SBIN",
-   "name": "SBIN",
-   "action": "WAIT",
-   "conviction": 0.081,
-   "agreement": 0.4,
-   "confidence": 8,
-   "horizon": "swing",
-   "horizon_text": "Swing: 3–10 trading days",
-   "hold_bars_hint": 50,
-   "price": 1099.6,
-   "plan": {
-    "text": "entry 1099.6 · stop 1062.3 · target 1174.21 · R:R 2.0 · target-pehle 21% · MARGINAL",
-    "entry": 1099.6,
-    "stop": 1062.3,
-    "target": 1174.21,
-    "t1": 1107.4,
-    "rr": 2.0,
-    "p_target": 0.211,
-    "p_stop": 0.481,
-    "expected_r": 0.08,
-    "verdict": "MARGINAL",
-    "decision": "WAIT",
-    "days_to_target": 11.0
-   },
-   "pros": [
-    "UPTREND · scanner +0 (near_resistance)",
-    "market RISK-ON — trend ke saath long",
-    "best: ema_cross ROBUST · OOS +1.09R/trade · 7 trades · hold ≤50 din"
-   ],
-   "cons": [
-    "momentum rank 4/8 · RS Lagging"
-   ],
-   "votes": [
-    {
-     "agent": "technical",
-     "stance": 0.388,
-     "word": "yes",
-     "weight": 1.2,
-     "reason": "UPTREND · scanner +0 (near_resistance)",
-     "horizon": "swing"
-    },
-    {
-     "agent": "regime",
-     "stance": 0.3,
-     "word": "yes",
-     "weight": 1.0,
-     "reason": "market RISK-ON — trend ke saath long",
-     "horizon": null
-    },
-    {
-     "agent": "quant",
-     "stance": 0.18,
-     "word": "yes",
-     "weight": 0.8,
-     "reason": "best: ema_cross ROBUST · OOS +1.09R/trade · 7 trades · hold ≤50 din",
-     "horizon": "positional"
-    },
-    {
-     "agent": "momentum",
-     "stance": -0.129,
-     "word": "neutral",
-     "weight": 1.0,
-     "reason": "momentum rank 4/8 · RS Lagging",
-     "horizon": "positional"
-    },
-    {
-     "agent": "sector",
-     "stance": -0.1,
-     "word": "neutral",
-     "weight": 0.9,
-     "reason": "sector PSU Bank Weakening quadrant me",
-     "horizon": null
-    },
-    {
-     "agent": "skeptic",
-     "stance": -0.08,
-     "word": "neutral",
-     "weight": 1.0,
-     "reason": "Resistance ke bilkul neeche — breakout confirm hone do",
-     "horizon": null
-    },
-    {
-     "agent": "flows",
-     "stance": 0.0,
-     "word": "neutral",
-     "weight": 0.7,
-     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
-     "horizon": null
-    },
-    {
-     "agent": "odds",
-     "stance": 0.0,
-     "word": "neutral",
-     "weight": 0.9,
-     "reason": "MARGINAL: target-pehle 21% vs stop 48% (R:R 2.0 pe breakeven 33%) · exp +0.08R",
-     "horizon": null
-    }
-   ],
-   "notes": [],
-   "headline": "SBIN: Swing: 3–10 trading days"
+   "headline": "TCS: Swing: 3–10 trading days"
   },
   {
    "kind": "stock",
    "target": "BHARTIARTL",
    "name": "BHARTIARTL",
    "action": "WAIT",
-   "conviction": -0.016,
-   "agreement": 0.4,
-   "confidence": 2,
+   "conviction": 0.04,
+   "agreement": 0.39,
+   "confidence": 4,
    "horizon": "swing",
    "horizon_text": "Swing: 3–10 trading days",
    "hold_bars_hint": 10,
-   "price": 2013.1,
+   "price": 2016.9,
    "plan": null,
    "pros": [
-    "UPTREND · scanner +0 (volume_spike)",
+    "UPTREND · scanner +0 (inside_bar)",
     "market RISK-ON — trend ke saath long"
    ],
    "cons": [
     "sector Infra Lagging quadrant me",
-    "momentum rank 5/8 · RS Lagging",
-    "RVOL 2.0× (HIGH) bikwali ke saath -1.2%"
+    "momentum rank 4/8 · RS Lagging"
    ],
    "votes": [
     {
@@ -572,7 +381,7 @@
      "stance": 0.275,
      "word": "yes",
      "weight": 1.2,
-     "reason": "UPTREND · scanner +0 (volume_spike)",
+     "reason": "UPTREND · scanner +0 (inside_bar)",
      "horizon": "swing"
     },
     {
@@ -593,19 +402,11 @@
     },
     {
      "agent": "momentum",
-     "stance": -0.271,
-     "word": "no",
+     "stance": -0.129,
+     "word": "neutral",
      "weight": 1.0,
-     "reason": "momentum rank 5/8 · RS Lagging",
+     "reason": "momentum rank 4/8 · RS Lagging",
      "horizon": "positional"
-    },
-    {
-     "agent": "buzz",
-     "stance": -0.3,
-     "word": "no",
-     "weight": 0.6,
-     "reason": "RVOL 2.0× (HIGH) bikwali ke saath -1.2%",
-     "horizon": "swing"
     },
     {
      "agent": "quant",
@@ -629,35 +430,26 @@
   },
   {
    "kind": "stock",
-   "target": "INFY",
-   "name": "INFY",
+   "target": "SBIN",
+   "name": "SBIN",
    "action": "WAIT",
-   "conviction": -0.046,
-   "agreement": 0.39,
-   "confidence": 4,
+   "conviction": 0.013,
+   "agreement": 0.54,
+   "confidence": 1,
    "horizon": "positional",
    "horizon_text": "Positional: 3–8 weeks",
-   "hold_bars_hint": 20,
-   "price": 1099.0,
+   "hold_bars_hint": 50,
+   "price": 1083.0,
    "plan": null,
    "pros": [
     "market RISK-ON — trend ke saath long",
-    "sector IT Improving quadrant me",
-    "best: rsi_reversion ROBUST · OOS +0.50R/trade · 6 trades · hold ≤20 din"
+    "best: ema_cross ROBUST · OOS +1.09R/trade · 7 trades · hold ≤50 din",
+    "UPTREND · scanner -2 (ema_bear_cross, inside_bar)"
    ],
    "cons": [
-    "SIDEWAYS · scanner -2 (ema_bear_cross, near_resistance)",
     "momentum rank 6/8 · RS Lagging"
    ],
    "votes": [
-    {
-     "agent": "technical",
-     "stance": -0.388,
-     "word": "no",
-     "weight": 1.2,
-     "reason": "SIDEWAYS · scanner -2 (ema_bear_cross, near_resistance)",
-     "horizon": "swing"
-    },
     {
      "agent": "momentum",
      "stance": -0.414,
@@ -675,11 +467,94 @@
      "horizon": null
     },
     {
+     "agent": "quant",
+     "stance": 0.18,
+     "word": "yes",
+     "weight": 0.8,
+     "reason": "best: ema_cross ROBUST · OOS +1.09R/trade · 7 trades · hold ≤50 din",
+     "horizon": "positional"
+    },
+    {
+     "agent": "technical",
+     "stance": 0.113,
+     "word": "neutral",
+     "weight": 1.2,
+     "reason": "UPTREND · scanner -2 (ema_bear_cross, inside_bar)",
+     "horizon": "swing"
+    },
+    {
+     "agent": "sector",
+     "stance": -0.1,
+     "word": "neutral",
+     "weight": 0.9,
+     "reason": "sector PSU Bank Weakening quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.7,
+     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "headline": "SBIN: Positional: 3–8 weeks"
+  },
+  {
+   "kind": "stock",
+   "target": "RELIANCE",
+   "name": "RELIANCE",
+   "action": "WAIT",
+   "conviction": -0.06,
+   "agreement": 0.39,
+   "confidence": 6,
+   "horizon": "positional",
+   "horizon_text": "Positional: 3–8 weeks",
+   "hold_bars_hint": 50,
+   "price": 1235.5,
+   "plan": null,
+   "pros": [
+    "market RISK-ON — trend ke saath long",
+    "sector Energy Improving quadrant me",
+    "best: rsi_reversion ROBUST · OOS +1.42R/trade · 4 trades · hold ≤50 din"
+   ],
+   "cons": [
+    "momentum rank 7/8 · RS Lagging",
+    "DOWNTREND · scanner +0 (near_resistance)"
+   ],
+   "votes": [
+    {
+     "agent": "momentum",
+     "stance": -0.557,
+     "word": "strong no",
+     "weight": 1.0,
+     "reason": "momentum rank 7/8 · RS Lagging",
+     "horizon": "positional"
+    },
+    {
+     "agent": "technical",
+     "stance": -0.338,
+     "word": "no",
+     "weight": 1.2,
+     "reason": "DOWNTREND · scanner +0 (near_resistance)",
+     "horizon": "swing"
+    },
+    {
+     "agent": "regime",
+     "stance": 0.3,
+     "word": "yes",
+     "weight": 1.0,
+     "reason": "market RISK-ON — trend ke saath long",
+     "horizon": null
+    },
+    {
      "agent": "sector",
      "stance": 0.2,
      "word": "yes",
      "weight": 0.9,
-     "reason": "sector IT Improving quadrant me",
+     "reason": "sector Energy Improving quadrant me",
      "horizon": null
     },
     {
@@ -687,7 +562,82 @@
      "stance": 0.18,
      "word": "yes",
      "weight": 0.8,
-     "reason": "best: rsi_reversion ROBUST · OOS +0.50R/trade · 6 trades · hold ≤20 din",
+     "reason": "best: rsi_reversion ROBUST · OOS +1.42R/trade · 4 trades · hold ≤50 din",
+     "horizon": "positional"
+    },
+    {
+     "agent": "flows",
+     "stance": 0.0,
+     "word": "neutral",
+     "weight": 0.7,
+     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
+     "horizon": null
+    }
+   ],
+   "notes": [],
+   "headline": "RELIANCE: Positional: 3–8 weeks"
+  },
+  {
+   "kind": "stock",
+   "target": "INFY",
+   "name": "INFY",
+   "action": "WAIT",
+   "conviction": -0.109,
+   "agreement": 0.55,
+   "confidence": 12,
+   "horizon": "positional",
+   "horizon_text": "Positional: 3–8 weeks",
+   "hold_bars_hint": 20,
+   "price": 1115.0,
+   "plan": null,
+   "pros": [
+    "market RISK-ON — trend ke saath long",
+    "best: rsi_reversion ROBUST · OOS +0.33R/trade · 6 trades · hold ≤20 din"
+   ],
+   "cons": [
+    "SIDEWAYS · scanner -2 (ema_bear_cross, near_support)",
+    "sector IT Lagging quadrant me",
+    "momentum rank 5/8 · RS Lagging"
+   ],
+   "votes": [
+    {
+     "agent": "technical",
+     "stance": -0.388,
+     "word": "no",
+     "weight": 1.2,
+     "reason": "SIDEWAYS · scanner -2 (ema_bear_cross, near_support)",
+     "horizon": "swing"
+    },
+    {
+     "agent": "sector",
+     "stance": -0.35,
+     "word": "no",
+     "weight": 0.9,
+     "reason": "sector IT Lagging quadrant me",
+     "horizon": null
+    },
+    {
+     "agent": "regime",
+     "stance": 0.3,
+     "word": "yes",
+     "weight": 1.0,
+     "reason": "market RISK-ON — trend ke saath long",
+     "horizon": null
+    },
+    {
+     "agent": "momentum",
+     "stance": -0.271,
+     "word": "no",
+     "weight": 1.0,
+     "reason": "momentum rank 5/8 · RS Lagging",
+     "horizon": "positional"
+    },
+    {
+     "agent": "quant",
+     "stance": 0.18,
+     "word": "yes",
+     "weight": 0.8,
+     "reason": "best: rsi_reversion ROBUST · OOS +0.33R/trade · 6 trades · hold ≤20 din",
      "horizon": "positional"
     },
     {
@@ -707,30 +657,30 @@
    "target": "TMPV",
    "name": "TMPV",
    "action": "WAIT",
-   "conviction": -0.116,
+   "conviction": -0.175,
    "agreement": 0.39,
-   "confidence": 11,
+   "confidence": 17,
    "horizon": "positional",
    "horizon_text": "Positional: 3–8 weeks",
-   "hold_bars_hint": 20,
-   "price": 255.05,
+   "hold_bars_hint": 50,
+   "price": 251.15,
    "plan": null,
    "pros": [
     "market RISK-ON — trend ke saath long",
     "sector Auto Improving quadrant me"
    ],
    "cons": [
-    "STRONG DOWNTREND · scanner -2 (downtrend, nr7_squeeze, near_resistance)",
+    "STRONG DOWNTREND · scanner -6 (downtrend, breakdown_20, macd_bear)",
     "momentum rank 8/8 · RS Improving · sector Auto bhi Improving (double confirm)"
    ],
    "votes": [
     {
      "agent": "technical",
-     "stance": -0.725,
+     "stance": -1.0,
      "word": "strong no",
      "weight": 1.2,
-     "reason": "STRONG DOWNTREND · scanner -2 (downtrend, nr7_squeeze, near_resistance)",
-     "horizon": "swing"
+     "reason": "STRONG DOWNTREND · scanner -6 (downtrend, breakdown_20, macd_bear)",
+     "horizon": "positional"
     },
     {
      "agent": "regime",
@@ -761,7 +711,7 @@
      "stance": 0.048,
      "word": "neutral",
      "weight": 0.8,
-     "reason": "best: rsi_reversion FRAGILE · OOS +0.06R/trade · 8 trades · hold ≤20 din",
+     "reason": "best: supertrend FRAGILE · OOS +0.11R/trade · 9 trades · hold ≤50 din",
      "horizon": "positional"
     },
     {
@@ -775,81 +725,6 @@
    ],
    "notes": [],
    "headline": "TMPV: Positional: 3–8 weeks"
-  },
-  {
-   "kind": "stock",
-   "target": "RELIANCE",
-   "name": "RELIANCE",
-   "action": "WAIT",
-   "conviction": -0.149,
-   "agreement": 0.55,
-   "confidence": 16,
-   "horizon": "positional",
-   "horizon_text": "Positional: 3–8 weeks",
-   "hold_bars_hint": 50,
-   "price": 1255.4,
-   "plan": null,
-   "pros": [
-    "market RISK-ON — trend ke saath long",
-    "best: supertrend ROBUST · OOS +0.60R/trade · 6 trades · hold ≤50 din"
-   ],
-   "cons": [
-    "momentum rank 7/8 · RS Lagging",
-    "DOWNTREND · scanner +0 (near_support)",
-    "sector Energy Lagging quadrant me"
-   ],
-   "votes": [
-    {
-     "agent": "momentum",
-     "stance": -0.557,
-     "word": "strong no",
-     "weight": 1.0,
-     "reason": "momentum rank 7/8 · RS Lagging",
-     "horizon": "positional"
-    },
-    {
-     "agent": "technical",
-     "stance": -0.338,
-     "word": "no",
-     "weight": 1.2,
-     "reason": "DOWNTREND · scanner +0 (near_support)",
-     "horizon": "swing"
-    },
-    {
-     "agent": "sector",
-     "stance": -0.35,
-     "word": "no",
-     "weight": 0.9,
-     "reason": "sector Energy Lagging quadrant me",
-     "horizon": null
-    },
-    {
-     "agent": "regime",
-     "stance": 0.3,
-     "word": "yes",
-     "weight": 1.0,
-     "reason": "market RISK-ON — trend ke saath long",
-     "horizon": null
-    },
-    {
-     "agent": "quant",
-     "stance": 0.18,
-     "word": "yes",
-     "weight": 0.8,
-     "reason": "best: supertrend ROBUST · OOS +0.60R/trade · 6 trades · hold ≤50 din",
-     "horizon": "positional"
-    },
-    {
-     "agent": "flows",
-     "stance": 0.0,
-     "word": "neutral",
-     "weight": 0.7,
-     "reason": "FII बेच रहे, DII पूरा absorb कर रहे",
-     "horizon": null
-    }
-   ],
-   "notes": [],
-   "headline": "RELIANCE: Positional: 3–8 weeks"
   }
  ],
  "agents": [
@@ -870,10 +745,10 @@
    "trust": 1.0,
    "weight": 1.0,
    "findings": [
-    "RISK-ON · ^NSEI STRONG UPTREND · bias long · size normal",
+    "RISK-ON · ^NSEI UPTREND · bias long · size normal",
     "Flows aur trend alag disha me (FII बेच रहे, DII पूरा absorb कर रहे) — regime pe kam bharosa"
    ],
-   "sent": 15,
+   "sent": 14,
    "received": 4
   },
   {
@@ -893,10 +768,10 @@
    "trust": 1.0,
    "weight": 0.9,
    "findings": [
-    "Leading: Pharma · Lagging: FMCG, Energy, Infra"
+    "Leading: Pharma · Lagging: IT, FMCG, Infra"
    ],
-   "sent": 12,
-   "received": 2
+   "sent": 10,
+   "received": 1
   },
   {
    "name": "flows",
@@ -917,7 +792,7 @@
    "findings": [
     "FII 5D -1,128 cr · DII 5D +3,979 cr → FII बेच रहे, DII पूरा absorb कर रहे (demo data)"
    ],
-   "sent": 12,
+   "sent": 11,
    "received": 2
   },
   {
@@ -936,7 +811,7 @@
    "trust": 1.0,
    "weight": 1.0,
    "findings": [
-    "0 research notes · not checked: 9 targets"
+    "0 research notes · not checked: 8 targets"
    ],
    "sent": 1,
    "received": 0
@@ -998,7 +873,7 @@
    "trust": 1.0,
    "weight": 1.0,
    "findings": [
-    "Momentum top 3: HDFCBANK, ICICIBANK, TCS"
+    "Momentum top 3: ICICIBANK, HDFCBANK, TCS"
    ],
    "sent": 10,
    "received": 1
@@ -1018,9 +893,9 @@
    "trust": 1.0,
    "weight": 0.6,
    "findings": [
-    "Unusual volume: BHARTIARTL 2.0×"
+    "Unusual volume: koi nahi"
    ],
-   "sent": 2,
+   "sent": 1,
    "received": 0
   },
   {
@@ -1038,7 +913,7 @@
    "trust": 1.0,
    "weight": 0.8,
    "findings": [
-    "8 stocks test kiye · ROBUST edge: RELIANCE:supertrend, HDFCBANK:supertrend, INFY:rsi_reversion, TCS:rsi_reversion, SBIN:ema_cross"
+    "8 stocks test kiye · ROBUST edge: RELIANCE:rsi_reversion, HDFCBANK:supertrend, ICICIBANK:supertrend, INFY:rsi_reversion, TCS:rsi_reversion, SBIN:ema_cross"
    ],
    "sent": 9,
    "received": 0
@@ -1058,9 +933,9 @@
    "trust": 1.0,
    "weight": 1.3,
    "findings": [
-    "1 active IPO (open/upcoming/closed) · GMP calibration: listed IPOs me actual − estimate = -5.6% avg (2 IPO) · ⚠ demo IPO data"
+    "0 active IPO (open/upcoming/closed) · GMP calibration: listed IPOs me actual − estimate = -5.6% avg (2 IPO) · ⚠ demo IPO data"
    ],
-   "sent": 2,
+   "sent": 1,
    "received": 0
   },
   {
@@ -1081,8 +956,8 @@
    "trust": 1.0,
    "weight": 1.0,
    "findings": [],
-   "sent": 4,
-   "received": 3
+   "sent": 2,
+   "received": 2
   },
   {
    "name": "odds",
@@ -1102,8 +977,8 @@
    "findings": [
     "Ready — Chief jin stocks ke liye poochega unka plan + odds banaunga"
    ],
-   "sent": 9,
-   "received": 4
+   "sent": 7,
+   "received": 3
   },
   {
    "name": "skeptic",
@@ -1164,12 +1039,12 @@
    "trust": 1.0,
    "weight": 0.0,
    "findings": [
-    "Market RISK-ON (^NSEI STRONG UPTREND) → Aggressive-ish: trend ke saath long, normal size.",
+    "Market RISK-ON (^NSEI UPTREND) → Aggressive-ish: trend ke saath long, normal size.",
     "IPO: abhi koi strong APPLY nahi.",
-    "Watchlist (trigger ka wait): HDFCBANK > 881.3, TCS > 2507.4, ICICIBANK > 1643.8."
+    "Watchlist (trigger ka wait): HDFCBANK > 868.45, ICICIBANK > 1624.4."
    ],
-   "sent": 16,
-   "received": 64
+   "sent": 14,
+   "received": 56
   }
  ],
  "relations": [
@@ -1269,7 +1144,7 @@
    "to": "chief",
    "type": "advises",
    "note": "market ka mood final faisle ka base",
-   "messages": 10
+   "messages": 9
   },
   {
    "from": "sector",
@@ -1332,7 +1207,7 @@
    "to": "listing",
    "type": "feeds",
    "note": "IPO ka sector hot hai ya thanda",
-   "messages": 2
+   "messages": 0
   },
   {
    "from": "sector",
@@ -1360,7 +1235,7 @@
    "to": "chief",
    "type": "peer",
    "note": "zarurat pe seedha pooch sakta hai",
-   "messages": 9
+   "messages": 8
   },
   {
    "from": "flows",
@@ -1444,7 +1319,7 @@
    "to": "chief",
    "type": "peer",
    "note": "zarurat pe seedha pooch sakta hai",
-   "messages": 9
+   "messages": 8
   },
   {
    "from": "research",
@@ -1759,7 +1634,7 @@
    "to": "chief",
    "type": "peer",
    "note": "zarurat pe seedha pooch sakta hai",
-   "messages": 1
+   "messages": 0
   },
   {
    "from": "quant",
@@ -1836,7 +1711,7 @@
    "to": "chief",
    "type": "advises",
    "note": "IPO score",
-   "messages": 1
+   "messages": 0
   },
   {
    "from": "listing",
@@ -1864,7 +1739,7 @@
    "to": "chief",
    "type": "advises",
    "note": "IPO me kitne time ke liye (exit plan)",
-   "messages": 1
+   "messages": 0
   },
   {
    "from": "odds",
@@ -1892,7 +1767,7 @@
    "to": "chief",
    "type": "advises",
    "note": "odds",
-   "messages": 12
+   "messages": 9
   },
   {
    "from": "skeptic",
@@ -1931,7 +1806,7 @@
    "sender": "regime",
    "to": "*",
    "kind": "finding",
-   "text": "RISK-ON · ^NSEI STRONG UPTREND · bias long · size normal",
+   "text": "RISK-ON · ^NSEI UPTREND · bias long · size normal",
    "target": null,
    "data": {}
   },
@@ -1941,7 +1816,7 @@
    "sender": "sector",
    "to": "*",
    "kind": "finding",
-   "text": "Leading: Pharma · Lagging: FMCG, Energy, Infra",
+   "text": "Leading: Pharma · Lagging: IT, FMCG, Infra",
    "target": null,
    "data": {}
   },
@@ -1961,7 +1836,7 @@
    "sender": "research",
    "to": "*",
    "kind": "finding",
-   "text": "0 research notes · not checked: 9 targets",
+   "text": "0 research notes · not checked: 8 targets",
    "target": null,
    "data": {}
   },
@@ -2001,7 +1876,7 @@
    "sender": "momentum",
    "to": "*",
    "kind": "finding",
-   "text": "Momentum top 3: HDFCBANK, ICICIBANK, TCS",
+   "text": "Momentum top 3: ICICIBANK, HDFCBANK, TCS",
    "target": null,
    "data": {}
   },
@@ -2011,7 +1886,7 @@
    "sender": "buzz",
    "to": "*",
    "kind": "finding",
-   "text": "Unusual volume: BHARTIARTL 2.0×",
+   "text": "Unusual volume: koi nahi",
    "target": null,
    "data": {}
   },
@@ -2021,7 +1896,7 @@
    "sender": "quant",
    "to": "*",
    "kind": "finding",
-   "text": "8 stocks test kiye · ROBUST edge: RELIANCE:supertrend, HDFCBANK:supertrend, INFY:rsi_reversion, TCS:rsi_reversion, SBIN:ema_cross",
+   "text": "8 stocks test kiye · ROBUST edge: RELIANCE:rsi_reversion, HDFCBANK:supertrend, ICICIBANK:supertrend, INFY:rsi_reversion, TCS:rsi_reversion, SBIN:ema_cross",
    "target": null,
    "data": {}
   },
@@ -2031,7 +1906,7 @@
    "sender": "ipo",
    "to": "*",
    "kind": "finding",
-   "text": "1 active IPO (open/upcoming/closed) · GMP calibration: listed IPOs me actual − estimate = -5.6% avg (2 IPO) · ⚠ demo IPO data",
+   "text": "0 active IPO (open/upcoming/closed) · GMP calibration: listed IPOs me actual − estimate = -5.6% avg (2 IPO) · ⚠ demo IPO data",
    "target": null,
    "data": {}
   },
@@ -2208,33 +2083,19 @@
   {
    "seq": 25,
    "round": 2,
-   "sender": "regime",
-   "to": "chief",
-   "kind": "vote",
-   "text": "yes (+0.20): market RISK-ON — listing ka mood accha",
-   "target": "sample-healthcare",
-   "data": {
-    "stance": 0.2,
-    "weight": 1.0,
-    "horizon": null
-   }
-  },
-  {
-   "seq": 26,
-   "round": 2,
    "sender": "sector",
    "to": "chief",
    "kind": "vote",
-   "text": "no (-0.35): sector Energy Lagging quadrant me",
+   "text": "yes (+0.20): sector Energy Improving quadrant me",
    "target": "RELIANCE",
    "data": {
-    "stance": -0.35,
+    "stance": 0.2,
     "weight": 0.9,
     "horizon": null
    }
   },
   {
-   "seq": 27,
+   "seq": 26,
    "round": 2,
    "sender": "sector",
    "to": "chief",
@@ -2248,7 +2109,7 @@
    }
   },
   {
-   "seq": 28,
+   "seq": 27,
    "round": 2,
    "sender": "sector",
    "to": "chief",
@@ -2262,35 +2123,35 @@
    }
   },
   {
+   "seq": 28,
+   "round": 2,
+   "sender": "sector",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.35): sector IT Lagging quadrant me",
+   "target": "INFY",
+   "data": {
+    "stance": -0.35,
+    "weight": 0.9,
+    "horizon": null
+   }
+  },
+  {
    "seq": 29,
    "round": 2,
    "sender": "sector",
    "to": "chief",
    "kind": "vote",
-   "text": "yes (+0.20): sector IT Improving quadrant me",
-   "target": "INFY",
+   "text": "no (-0.35): sector IT Lagging quadrant me",
+   "target": "TCS",
    "data": {
-    "stance": 0.2,
+    "stance": -0.35,
     "weight": 0.9,
     "horizon": null
    }
   },
   {
    "seq": 30,
-   "round": 2,
-   "sender": "sector",
-   "to": "chief",
-   "kind": "vote",
-   "text": "yes (+0.20): sector IT Improving quadrant me",
-   "target": "TCS",
-   "data": {
-    "stance": 0.2,
-    "weight": 0.9,
-    "horizon": null
-   }
-  },
-  {
-   "seq": 31,
    "round": 2,
    "sender": "sector",
    "to": "chief",
@@ -2304,7 +2165,7 @@
    }
   },
   {
-   "seq": 32,
+   "seq": 31,
    "round": 2,
    "sender": "sector",
    "to": "chief",
@@ -2318,7 +2179,7 @@
    }
   },
   {
-   "seq": 33,
+   "seq": 32,
    "round": 2,
    "sender": "sector",
    "to": "chief",
@@ -2332,21 +2193,7 @@
    }
   },
   {
-   "seq": 34,
-   "round": 2,
-   "sender": "sector",
-   "to": "chief",
-   "kind": "vote",
-   "text": "yes (+0.40): sector Pharma Leading quadrant me",
-   "target": "sample-healthcare",
-   "data": {
-    "stance": 0.4,
-    "weight": 0.9,
-    "horizon": null
-   }
-  },
-  {
-   "seq": 35,
+   "seq": 33,
    "round": 2,
    "sender": "flows",
    "to": "chief",
@@ -2360,7 +2207,7 @@
    }
   },
   {
-   "seq": 36,
+   "seq": 34,
    "round": 2,
    "sender": "flows",
    "to": "chief",
@@ -2374,7 +2221,7 @@
    }
   },
   {
-   "seq": 37,
+   "seq": 35,
    "round": 2,
    "sender": "flows",
    "to": "chief",
@@ -2388,7 +2235,7 @@
    }
   },
   {
-   "seq": 38,
+   "seq": 36,
    "round": 2,
    "sender": "flows",
    "to": "chief",
@@ -2402,7 +2249,7 @@
    }
   },
   {
-   "seq": 39,
+   "seq": 37,
    "round": 2,
    "sender": "flows",
    "to": "chief",
@@ -2416,7 +2263,7 @@
    }
   },
   {
-   "seq": 40,
+   "seq": 38,
    "round": 2,
    "sender": "flows",
    "to": "chief",
@@ -2430,7 +2277,7 @@
    }
   },
   {
-   "seq": 41,
+   "seq": 39,
    "round": 2,
    "sender": "flows",
    "to": "chief",
@@ -2444,7 +2291,7 @@
    }
   },
   {
-   "seq": 42,
+   "seq": 40,
    "round": 2,
    "sender": "flows",
    "to": "chief",
@@ -2458,21 +2305,7 @@
    }
   },
   {
-   "seq": 43,
-   "round": 2,
-   "sender": "flows",
-   "to": "chief",
-   "kind": "vote",
-   "text": "neutral (+0.00): secondary market flows: FII बेच रहे, DII पूरा absorb कर रहे",
-   "target": "sample-healthcare",
-   "data": {
-    "stance": 0.0,
-    "weight": 0.42,
-    "horizon": null
-   }
-  },
-  {
-   "seq": 44,
+   "seq": 41,
    "round": 2,
    "sender": "coach",
    "to": "risk",
@@ -2482,7 +2315,7 @@
    "data": {}
   },
   {
-   "seq": 45,
+   "seq": 42,
    "round": 2,
    "sender": "technical",
    "to": "regime",
@@ -2494,12 +2327,12 @@
    }
   },
   {
-   "seq": 46,
+   "seq": 43,
    "round": 2,
    "sender": "regime",
    "to": "technical",
    "kind": "reply",
-   "text": "RISK-ON · ^NSEI STRONG UPTREND · bias long · size normal",
+   "text": "RISK-ON · ^NSEI UPTREND · bias long · size normal",
    "target": null,
    "data": {
     "topic": "regime",
@@ -2517,15 +2350,57 @@
    }
   },
   {
+   "seq": 44,
+   "round": 2,
+   "sender": "technical",
+   "to": "chief",
+   "kind": "vote",
+   "text": "no (-0.34): DOWNTREND · scanner +0 (near_resistance)",
+   "target": "RELIANCE",
+   "data": {
+    "stance": -0.338,
+    "weight": 1.2,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 45,
+   "round": 2,
+   "sender": "technical",
+   "to": "chief",
+   "kind": "vote",
+   "text": "strong yes (+0.78): STRONG UPTREND · scanner +2 (uptrend, nr7_squeeze, inside_bar)",
+   "target": "HDFCBANK",
+   "data": {
+    "stance": 0.775,
+    "weight": 1.2,
+    "horizon": "swing"
+   }
+  },
+  {
+   "seq": 46,
+   "round": 2,
+   "sender": "technical",
+   "to": "chief",
+   "kind": "vote",
+   "text": "yes (+0.39): UPTREND · scanner +0 (near_support)",
+   "target": "ICICIBANK",
+   "data": {
+    "stance": 0.388,
+    "weight": 1.2,
+    "horizon": "swing"
+   }
+  },
+  {
    "seq": 47,
    "round": 2,
    "sender": "technical",
    "to": "chief",
    "kind": "vote",
-   "text": "no (-0.34): DOWNTREND · scanner +0 (near_support)",
-   "target": "RELIANCE",
+   "text": "no (-0.39): SIDEWAYS · scanner -2 (ema_bear_cross, near_support)",
+   "target": "INFY",
    "data": {
-    "stance": -0.338,
+    "stance": -0.388,
     "weight": 1.2,
     "horizon": "swing"
    }
@@ -2536,12 +2411,12 @@
    "sender": "technical",
    "to": "chief",
    "kind": "vote",
-   "text": "strong yes (+0.78): STRONG UPTREND · scanner +2 (uptrend, near_support)",
-   "target": "HDFCBANK",
+   "text": "yes (+0.39): UPTREND · scanner +0 (inside_bar)",
+   "target": "TCS",
    "data": {
-    "stance": 0.775,
+    "stance": 0.388,
     "weight": 1.2,
-    "horizon": "positional"
+    "horizon": "swing"
    }
   },
   {
@@ -2550,10 +2425,10 @@
    "sender": "technical",
    "to": "chief",
    "kind": "vote",
-   "text": "strong yes (+0.78): STRONG UPTREND · scanner +2 (uptrend, nr7_squeeze, inside_bar)",
-   "target": "ICICIBANK",
+   "text": "neutral (+0.11): UPTREND · scanner -2 (ema_bear_cross, inside_bar)",
+   "target": "SBIN",
    "data": {
-    "stance": 0.775,
+    "stance": 0.113,
     "weight": 1.2,
     "horizon": "swing"
    }
@@ -2564,12 +2439,12 @@
    "sender": "technical",
    "to": "chief",
    "kind": "vote",
-   "text": "no (-0.39): SIDEWAYS · scanner -2 (ema_bear_cross, near_resistance)",
-   "target": "INFY",
+   "text": "strong no (-1.00): STRONG DOWNTREND · scanner -6 (downtrend, breakdown_20, macd_bear)",
+   "target": "TMPV",
    "data": {
-    "stance": -0.388,
+    "stance": -1.0,
     "weight": 1.2,
-    "horizon": "swing"
+    "horizon": "positional"
    }
   },
   {
@@ -2578,49 +2453,7 @@
    "sender": "technical",
    "to": "chief",
    "kind": "vote",
-   "text": "yes (+0.39): UPTREND · scanner +0 (koi signal nahi)",
-   "target": "TCS",
-   "data": {
-    "stance": 0.388,
-    "weight": 1.2,
-    "horizon": "swing"
-   }
-  },
-  {
-   "seq": 52,
-   "round": 2,
-   "sender": "technical",
-   "to": "chief",
-   "kind": "vote",
-   "text": "yes (+0.39): UPTREND · scanner +0 (near_resistance)",
-   "target": "SBIN",
-   "data": {
-    "stance": 0.388,
-    "weight": 1.2,
-    "horizon": "swing"
-   }
-  },
-  {
-   "seq": 53,
-   "round": 2,
-   "sender": "technical",
-   "to": "chief",
-   "kind": "vote",
-   "text": "strong no (-0.73): STRONG DOWNTREND · scanner -2 (downtrend, nr7_squeeze, near_resistance)",
-   "target": "TMPV",
-   "data": {
-    "stance": -0.725,
-    "weight": 1.2,
-    "horizon": "swing"
-   }
-  },
-  {
-   "seq": 54,
-   "round": 2,
-   "sender": "technical",
-   "to": "chief",
-   "kind": "vote",
-   "text": "yes (+0.28): UPTREND · scanner +0 (volume_spike)",
+   "text": "yes (+0.28): UPTREND · scanner +0 (inside_bar)",
    "target": "BHARTIARTL",
    "data": {
     "stance": 0.275,
@@ -2629,13 +2462,13 @@
    }
   },
   {
-   "seq": 55,
+   "seq": 52,
    "round": 2,
    "sender": "momentum",
    "to": "chief",
    "kind": "vote",
    "text": "yes (+0.45): momentum rank 1/8 · RS Weakening",
-   "target": "HDFCBANK",
+   "target": "ICICIBANK",
    "data": {
     "stance": 0.45,
     "weight": 1.0,
@@ -2643,13 +2476,13 @@
    }
   },
   {
-   "seq": 56,
+   "seq": 53,
    "round": 2,
    "sender": "momentum",
    "to": "chief",
    "kind": "vote",
    "text": "yes (+0.31): momentum rank 2/8 · RS Weakening",
-   "target": "ICICIBANK",
+   "target": "HDFCBANK",
    "data": {
     "stance": 0.307,
     "weight": 1.0,
@@ -2657,7 +2490,7 @@
    }
   },
   {
-   "seq": 57,
+   "seq": 54,
    "round": 2,
    "sender": "momentum",
    "to": "chief",
@@ -2671,13 +2504,13 @@
    }
   },
   {
-   "seq": 58,
+   "seq": 55,
    "round": 2,
    "sender": "momentum",
    "to": "chief",
    "kind": "vote",
    "text": "neutral (-0.13): momentum rank 4/8 · RS Lagging",
-   "target": "SBIN",
+   "target": "BHARTIARTL",
    "data": {
     "stance": -0.129,
     "weight": 1.0,
@@ -2685,13 +2518,13 @@
    }
   },
   {
-   "seq": 59,
+   "seq": 56,
    "round": 2,
    "sender": "momentum",
    "to": "chief",
    "kind": "vote",
    "text": "no (-0.27): momentum rank 5/8 · RS Lagging",
-   "target": "BHARTIARTL",
+   "target": "INFY",
    "data": {
     "stance": -0.271,
     "weight": 1.0,
@@ -2699,13 +2532,13 @@
    }
   },
   {
-   "seq": 60,
+   "seq": 57,
    "round": 2,
    "sender": "momentum",
    "to": "chief",
    "kind": "vote",
    "text": "no (-0.41): momentum rank 6/8 · RS Lagging",
-   "target": "INFY",
+   "target": "SBIN",
    "data": {
     "stance": -0.414,
     "weight": 1.0,
@@ -2713,7 +2546,7 @@
    }
   },
   {
-   "seq": 61,
+   "seq": 58,
    "round": 2,
    "sender": "momentum",
    "to": "chief",
@@ -2727,7 +2560,7 @@
    }
   },
   {
-   "seq": 62,
+   "seq": 59,
    "round": 2,
    "sender": "momentum",
    "to": "sector",
@@ -2739,7 +2572,7 @@
    }
   },
   {
-   "seq": 63,
+   "seq": 60,
    "round": 2,
    "sender": "sector",
    "to": "momentum",
@@ -2755,7 +2588,7 @@
    }
   },
   {
-   "seq": 64,
+   "seq": 61,
    "round": 2,
    "sender": "momentum",
    "to": "chief",
@@ -2769,26 +2602,12 @@
    }
   },
   {
-   "seq": 65,
-   "round": 2,
-   "sender": "buzz",
-   "to": "chief",
-   "kind": "vote",
-   "text": "no (-0.30): RVOL 2.0× (HIGH) bikwali ke saath -1.2%",
-   "target": "BHARTIARTL",
-   "data": {
-    "stance": -0.3,
-    "weight": 0.6,
-    "horizon": "swing"
-   }
-  },
-  {
-   "seq": 66,
+   "seq": 62,
    "round": 2,
    "sender": "quant",
    "to": "chief",
    "kind": "vote",
-   "text": "yes (+0.18): best: supertrend ROBUST · OOS +0.60R/trade · 6 trades · hold ≤50 din",
+   "text": "yes (+0.18): best: rsi_reversion ROBUST · OOS +1.42R/trade · 4 trades · hold ≤50 din",
    "target": "RELIANCE",
    "data": {
     "stance": 0.18,
@@ -2797,7 +2616,7 @@
    }
   },
   {
-   "seq": 67,
+   "seq": 63,
    "round": 2,
    "sender": "quant",
    "to": "chief",
@@ -2811,26 +2630,26 @@
    }
   },
   {
-   "seq": 68,
+   "seq": 64,
    "round": 2,
    "sender": "quant",
    "to": "chief",
    "kind": "vote",
-   "text": "neutral (+0.05): best: supertrend FRAGILE · OOS +0.04R/trade · 9 trades · hold ≤10 din",
+   "text": "yes (+0.30): best: supertrend ROBUST · OOS +0.54R/trade · 10 trades · hold ≤10 din",
    "target": "ICICIBANK",
    "data": {
-    "stance": 0.048,
+    "stance": 0.3,
     "weight": 0.8,
     "horizon": "swing"
    }
   },
   {
-   "seq": 69,
+   "seq": 65,
    "round": 2,
    "sender": "quant",
    "to": "chief",
    "kind": "vote",
-   "text": "yes (+0.18): best: rsi_reversion ROBUST · OOS +0.50R/trade · 6 trades · hold ≤20 din",
+   "text": "yes (+0.18): best: rsi_reversion ROBUST · OOS +0.33R/trade · 6 trades · hold ≤20 din",
    "target": "INFY",
    "data": {
     "stance": 0.18,
@@ -2839,7 +2658,7 @@
    }
   },
   {
-   "seq": 70,
+   "seq": 66,
    "round": 2,
    "sender": "quant",
    "to": "chief",
@@ -2853,7 +2672,7 @@
    }
   },
   {
-   "seq": 71,
+   "seq": 67,
    "round": 2,
    "sender": "quant",
    "to": "chief",
@@ -2867,12 +2686,12 @@
    }
   },
   {
-   "seq": 72,
+   "seq": 68,
    "round": 2,
    "sender": "quant",
    "to": "chief",
    "kind": "vote",
-   "text": "neutral (+0.05): best: rsi_reversion FRAGILE · OOS +0.06R/trade · 8 trades · hold ≤20 din",
+   "text": "neutral (+0.05): best: supertrend FRAGILE · OOS +0.11R/trade · 9 trades · hold ≤50 din",
    "target": "TMPV",
    "data": {
     "stance": 0.048,
@@ -2881,7 +2700,7 @@
    }
   },
   {
-   "seq": 73,
+   "seq": 69,
    "round": 2,
    "sender": "quant",
    "to": "chief",
@@ -2895,21 +2714,7 @@
    }
   },
   {
-   "seq": 74,
-   "round": 2,
-   "sender": "ipo",
-   "to": "chief",
-   "kind": "vote",
-   "text": "no (-0.17): score 50/100 · GMP से est. listing gain +0.0%",
-   "target": "sample-healthcare",
-   "data": {
-    "stance": -0.167,
-    "weight": 1.3,
-    "horizon": null
-   }
-  },
-  {
-   "seq": 75,
+   "seq": 70,
    "round": 2,
    "sender": "listing",
    "to": "regime",
@@ -2921,12 +2726,12 @@
    }
   },
   {
-   "seq": 76,
+   "seq": 71,
    "round": 2,
    "sender": "regime",
    "to": "listing",
    "kind": "reply",
-   "text": "RISK-ON · ^NSEI STRONG UPTREND · bias long · size normal",
+   "text": "RISK-ON · ^NSEI UPTREND · bias long · size normal",
    "target": null,
    "data": {
     "topic": "regime",
@@ -2944,7 +2749,7 @@
    }
   },
   {
-   "seq": 77,
+   "seq": 72,
    "round": 2,
    "sender": "listing",
    "to": "flows",
@@ -2956,7 +2761,7 @@
    }
   },
   {
-   "seq": 78,
+   "seq": 73,
    "round": 2,
    "sender": "flows",
    "to": "listing",
@@ -2972,49 +2777,7 @@
    }
   },
   {
-   "seq": 79,
-   "round": 2,
-   "sender": "listing",
-   "to": "sector",
-   "kind": "ask",
-   "text": "sector (sample-healthcare)?",
-   "target": "sample-healthcare",
-   "data": {
-    "topic": "sector"
-   }
-  },
-  {
-   "seq": 80,
-   "round": 2,
-   "sender": "sector",
-   "to": "listing",
-   "kind": "reply",
-   "text": "sample-healthcare → Pharma: Leading",
-   "target": "sample-healthcare",
-   "data": {
-    "topic": "sector",
-    "payload": {
-     "sector": "Pharma",
-     "quadrant": "Leading"
-    }
-   }
-  },
-  {
-   "seq": 81,
-   "round": 2,
-   "sender": "listing",
-   "to": "chief",
-   "kind": "vote",
-   "text": "no (-0.35): est. gain +0.0% · subscription nahi · sector Pharma Leading · market RISK-ON · flows: FII बेच रहे, DII पूरा absorb कर रहे",
-   "target": "sample-healthcare",
-   "data": {
-    "stance": -0.35,
-    "weight": 1.0,
-    "horizon": "listing-day"
-   }
-  },
-  {
-   "seq": 82,
+   "seq": 74,
    "round": 3,
    "sender": "chief",
    "to": "odds",
@@ -3026,12 +2789,12 @@
    }
   },
   {
-   "seq": 83,
+   "seq": 75,
    "round": 3,
    "sender": "odds",
    "to": "chief",
    "kind": "vote",
-   "text": "neutral (+0.00): MARGINAL: target-pehle 21% vs stop 48% (R:R 2.0 pe breakeven 33%) · exp +0.06R",
+   "text": "neutral (+0.00): MARGINAL: target-pehle 11% vs stop 31% (R:R 2.0 pe breakeven 33%) · exp +0.06R",
    "target": "HDFCBANK",
    "data": {
     "stance": 0.0,
@@ -3040,32 +2803,32 @@
    }
   },
   {
-   "seq": 84,
+   "seq": 76,
    "round": 3,
    "sender": "odds",
    "to": "chief",
    "kind": "reply",
-   "text": "entry 881.3 · stop 854.99 · target 933.91 · R:R 2.0 · target-pehle 21% · MARGINAL",
+   "text": "entry 868.45 · stop 828.56 · target 948.24 · R:R 2.0 · target-pehle 11% · MARGINAL",
    "target": "HDFCBANK",
    "data": {
     "topic": "plan",
     "payload": {
-     "entry": 881.3,
-     "stop": 854.99,
-     "target": 933.91,
-     "t1": 905.7,
+     "entry": 868.45,
+     "stop": 828.56,
+     "target": 948.24,
+     "t1": 876.88,
      "rr": 2.0,
-     "p_target": 0.205,
-     "p_stop": 0.484,
-     "expected_r": 0.063,
+     "p_target": 0.105,
+     "p_stop": 0.309,
+     "expected_r": 0.057,
      "verdict": "MARGINAL",
      "decision": "GO (paper)",
-     "days_to_target": 11.0
+     "days_to_target": 13.0
     }
    }
   },
   {
-   "seq": 85,
+   "seq": 77,
    "round": 3,
    "sender": "chief",
    "to": "odds",
@@ -3077,12 +2840,12 @@
    }
   },
   {
-   "seq": 86,
+   "seq": 78,
    "round": 3,
    "sender": "odds",
    "to": "chief",
    "kind": "vote",
-   "text": "no (-0.35): UNFAVOURABLE: target-pehle 32% vs stop 66% (R:R 2.0 pe breakeven 33%) · exp -0.01R",
+   "text": "no (-0.35): UNFAVOURABLE: target-pehle 21% vs stop 51% (R:R 2.0 pe breakeven 33%) · exp -0.00R",
    "target": "ICICIBANK",
    "data": {
     "stance": -0.35,
@@ -3091,32 +2854,32 @@
    }
   },
   {
-   "seq": 87,
+   "seq": 79,
    "round": 3,
    "sender": "odds",
    "to": "chief",
    "kind": "reply",
-   "text": "entry 1643.8 · stop 1620.14 · target 1691.13 · R:R 2.0 · target-pehle 32% · UNFAVOURABLE",
+   "text": "entry 1624.4 · stop 1576.52 · target 1720.16 · R:R 2.0 · target-pehle 21% · UNFAVOURABLE",
    "target": "ICICIBANK",
    "data": {
     "topic": "plan",
     "payload": {
-     "entry": 1643.8,
-     "stop": 1620.14,
-     "target": 1691.13,
+     "entry": 1624.4,
+     "stop": 1576.52,
+     "target": 1720.16,
      "t1": 1683.23,
      "rr": 2.0,
-     "p_target": 0.318,
-     "p_stop": 0.655,
-     "expected_r": -0.011,
+     "p_target": 0.211,
+     "p_stop": 0.512,
+     "expected_r": -0.004,
      "verdict": "UNFAVOURABLE",
      "decision": "WAIT",
-     "days_to_target": 6.0
+     "days_to_target": 10.0
     }
    }
   },
   {
-   "seq": 88,
+   "seq": 80,
    "round": 3,
    "sender": "chief",
    "to": "odds",
@@ -3128,12 +2891,12 @@
    }
   },
   {
-   "seq": 89,
+   "seq": 81,
    "round": 3,
    "sender": "odds",
    "to": "chief",
    "kind": "vote",
-   "text": "neutral (+0.00): MARGINAL: target-pehle 12% vs stop 34% (R:R 2.0 pe breakeven 33%) · exp +0.08R",
+   "text": "neutral (+0.00): MARGINAL: target-pehle 9% vs stop 33% (R:R 2.0 pe breakeven 33%) · exp +0.02R",
    "target": "TCS",
    "data": {
     "stance": 0.0,
@@ -3142,24 +2905,24 @@
    }
   },
   {
-   "seq": 90,
+   "seq": 82,
    "round": 3,
    "sender": "odds",
    "to": "chief",
    "kind": "reply",
-   "text": "entry 2507.4 · stop 2361.07 · target 2800.07 · R:R 2.0 · target-pehle 12% · MARGINAL",
+   "text": "entry 2513.7 · stop 2361.19 · target 2818.72 · R:R 2.0 · target-pehle 9% · MARGINAL",
    "target": "TCS",
    "data": {
     "topic": "plan",
     "payload": {
-     "entry": 2507.4,
-     "stop": 2361.07,
-     "target": 2800.07,
+     "entry": 2513.7,
+     "stop": 2361.19,
+     "target": 2818.72,
      "t1": 2593.19,
      "rr": 2.0,
-     "p_target": 0.119,
-     "p_stop": 0.34,
-     "expected_r": 0.077,
+     "p_target": 0.09,
+     "p_stop": 0.328,
+     "expected_r": 0.018,
      "verdict": "MARGINAL",
      "decision": "WAIT",
      "days_to_target": 13.0
@@ -3167,86 +2930,35 @@
    }
   },
   {
-   "seq": 91,
-   "round": 3,
-   "sender": "chief",
-   "to": "odds",
-   "kind": "ask",
-   "text": "plan (SBIN)?",
-   "target": "SBIN",
-   "data": {
-    "topic": "plan"
-   }
-  },
-  {
-   "seq": 92,
-   "round": 3,
-   "sender": "odds",
-   "to": "chief",
-   "kind": "vote",
-   "text": "neutral (+0.00): MARGINAL: target-pehle 21% vs stop 48% (R:R 2.0 pe breakeven 33%) · exp +0.08R",
-   "target": "SBIN",
-   "data": {
-    "stance": 0.0,
-    "weight": 0.9,
-    "horizon": null
-   }
-  },
-  {
-   "seq": 93,
-   "round": 3,
-   "sender": "odds",
-   "to": "chief",
-   "kind": "reply",
-   "text": "entry 1099.6 · stop 1062.3 · target 1174.21 · R:R 2.0 · target-pehle 21% · MARGINAL",
-   "target": "SBIN",
-   "data": {
-    "topic": "plan",
-    "payload": {
-     "entry": 1099.6,
-     "stop": 1062.3,
-     "target": 1174.21,
-     "t1": 1107.4,
-     "rr": 2.0,
-     "p_target": 0.211,
-     "p_stop": 0.481,
-     "expected_r": 0.08,
-     "verdict": "MARGINAL",
-     "decision": "WAIT",
-     "days_to_target": 11.0
-    }
-   }
-  },
-  {
-   "seq": 94,
+   "seq": 83,
    "round": 3,
    "sender": "skeptic",
    "to": "technical",
    "kind": "challenge",
    "text": "Resistance ke bilkul neeche — breakout confirm hone do",
-   "target": "SBIN",
+   "target": "HDFCBANK",
    "data": {
     "severe": false
    }
   },
   {
-   "seq": 95,
+   "seq": 84,
    "round": 3,
    "sender": "technical",
    "to": "skeptic",
    "kind": "reply",
    "text": "Noted, par setup ab bhi valid hai",
-   "target": "SBIN",
+   "target": "HDFCBANK",
    "data": {}
   },
   {
-   "seq": 96,
+   "seq": 85,
    "round": 3,
    "sender": "skeptic",
    "to": "chief",
    "kind": "vote",
    "text": "neutral (-0.08): Resistance ke bilkul neeche — breakout confirm hone do",
-   "target": "SBIN",
+   "target": "HDFCBANK",
    "data": {
     "stance": -0.08,
     "weight": 1.0,
@@ -3254,7 +2966,7 @@
    }
   },
   {
-   "seq": 97,
+   "seq": 86,
    "round": 3,
    "sender": "skeptic",
    "to": "*",
@@ -3264,7 +2976,7 @@
    "data": {}
   },
   {
-   "seq": 98,
+   "seq": 87,
    "round": 4,
    "sender": "risk",
    "to": "regime",
@@ -3276,12 +2988,12 @@
    }
   },
   {
-   "seq": 99,
+   "seq": 88,
    "round": 4,
    "sender": "regime",
    "to": "risk",
    "kind": "reply",
-   "text": "RISK-ON · ^NSEI STRONG UPTREND · bias long · size normal",
+   "text": "RISK-ON · ^NSEI UPTREND · bias long · size normal",
    "target": null,
    "data": {
     "topic": "regime",
@@ -3299,7 +3011,7 @@
    }
   },
   {
-   "seq": 100,
+   "seq": 89,
    "round": 4,
    "sender": "risk",
    "to": "coach",
@@ -3311,7 +3023,7 @@
    }
   },
   {
-   "seq": 101,
+   "seq": 90,
    "round": 4,
    "sender": "coach",
    "to": "risk",
@@ -3326,7 +3038,7 @@
    }
   },
   {
-   "seq": 102,
+   "seq": 91,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -3335,37 +3047,37 @@
    "target": "RELIANCE",
    "data": {
     "action": "WAIT",
-    "conviction": -0.149
+    "conviction": -0.06
    }
   },
   {
-   "seq": 103,
+   "seq": 92,
    "round": 4,
    "sender": "chief",
    "to": "*",
    "kind": "decision",
-   "text": "WATCH — HDFCBANK: Positional: 3–8 weeks · entry 881.3 / stop 854.99 / target 933.91",
+   "text": "WATCH — HDFCBANK: Swing: 3–10 trading days · entry 868.45 / stop 828.56 / target 948.24",
    "target": "HDFCBANK",
    "data": {
     "action": "WATCH",
-    "conviction": 0.267
+    "conviction": 0.201
    }
   },
   {
-   "seq": 104,
+   "seq": 93,
    "round": 4,
    "sender": "chief",
    "to": "*",
    "kind": "decision",
-   "text": "WATCH — ICICIBANK: Swing: 3–10 trading days · entry 1643.8 / stop 1620.14 / target 1691.13",
+   "text": "WATCH — ICICIBANK: Swing: 3–10 trading days · entry 1624.4 / stop 1576.52 / target 1720.16",
    "target": "ICICIBANK",
    "data": {
     "action": "WATCH",
-    "conviction": 0.18
+    "conviction": 0.162
    }
   },
   {
-   "seq": 105,
+   "seq": 94,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -3374,37 +3086,37 @@
    "target": "INFY",
    "data": {
     "action": "WAIT",
-    "conviction": -0.046
+    "conviction": -0.109
    }
   },
   {
-   "seq": 106,
+   "seq": 95,
    "round": 4,
    "sender": "chief",
    "to": "*",
    "kind": "decision",
-   "text": "WATCH — TCS: Swing: 3–10 trading days · entry 2507.4 / stop 2361.07 / target 2800.07",
+   "text": "WAIT — TCS: Swing: 3–10 trading days",
    "target": "TCS",
    "data": {
-    "action": "WATCH",
-    "conviction": 0.193
+    "action": "WAIT",
+    "conviction": 0.117
    }
   },
   {
-   "seq": 107,
+   "seq": 96,
    "round": 4,
    "sender": "chief",
    "to": "*",
    "kind": "decision",
-   "text": "WAIT — SBIN: Swing: 3–10 trading days",
+   "text": "WAIT — SBIN: Positional: 3–8 weeks",
    "target": "SBIN",
    "data": {
     "action": "WAIT",
-    "conviction": 0.081
+    "conviction": 0.013
    }
   },
   {
-   "seq": 108,
+   "seq": 97,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -3413,11 +3125,11 @@
    "target": "TMPV",
    "data": {
     "action": "WAIT",
-    "conviction": -0.116
+    "conviction": -0.175
    }
   },
   {
-   "seq": 109,
+   "seq": 98,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -3426,34 +3138,21 @@
    "target": "BHARTIARTL",
    "data": {
     "action": "WAIT",
-    "conviction": -0.016
+    "conviction": 0.04
    }
   },
   {
-   "seq": 110,
-   "round": 4,
-   "sender": "chief",
-   "to": "*",
-   "kind": "decision",
-   "text": "LISTING PLAN — Sample Healthcare Ltd: est. +0.0% · Listing day (allotment → listing, ~1 week)",
-   "target": "sample-healthcare",
-   "data": {
-    "action": "LISTING PLAN",
-    "conviction": -0.002
-   }
-  },
-  {
-   "seq": 111,
+   "seq": 99,
    "round": 4,
    "sender": "chief",
    "to": "*",
    "kind": "finding",
-   "text": "Market RISK-ON (^NSEI STRONG UPTREND) → Aggressive-ish: trend ke saath long, normal size.",
+   "text": "Market RISK-ON (^NSEI UPTREND) → Aggressive-ish: trend ke saath long, normal size.",
    "target": null,
    "data": {}
   },
   {
-   "seq": 112,
+   "seq": 100,
    "round": 4,
    "sender": "chief",
    "to": "*",
@@ -3463,12 +3162,12 @@
    "data": {}
   },
   {
-   "seq": 113,
+   "seq": 101,
    "round": 4,
    "sender": "chief",
    "to": "*",
    "kind": "finding",
-   "text": "Watchlist (trigger ka wait): HDFCBANK > 881.3, TCS > 2507.4, ICICIBANK > 1643.8.",
+   "text": "Watchlist (trigger ka wait): HDFCBANK > 868.45, ICICIBANK > 1624.4.",
    "target": null,
    "data": {}
   }
