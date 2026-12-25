@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-24T15:41+05:30",
- "today": "2026-12-24",
+ "generatedAt": "2026-12-25T15:50+05:30",
+ "today": "2026-12-25",
  "demo": false,
  "ipo_demo": true,
  "market": {
@@ -39,12 +39,12 @@
   },
   "reviews": [
    {
-    "date": "2027-01-14",
+    "date": "2027-01-15",
     "target": "HDFCBANK",
     "what": "WATCH review (Positional)"
    },
    {
-    "date": "2027-01-14",
+    "date": "2027-01-15",
     "target": "ICICIBANK",
     "what": "WATCH review (Positional)"
    }
@@ -152,7 +152,7 @@
     }
    ],
    "notes": [],
-   "review_on": "2027-01-14",
+   "review_on": "2027-01-15",
    "alert": "python -m tradebrain alert add HDFCBANK --above 859.8",
    "headline": "HDFCBANK: Positional: 3–8 weeks · entry 859.8 / stop 828.63 / target 922.14"
   },
@@ -246,7 +246,7 @@
     }
    ],
    "notes": [],
-   "review_on": "2027-01-14",
+   "review_on": "2027-01-15",
    "alert": "python -m tradebrain alert add ICICIBANK --above 1630.0",
    "headline": "ICICIBANK: Positional: 3–8 weeks · entry 1630.0 / stop 1584.53 / target 1720.95"
   },

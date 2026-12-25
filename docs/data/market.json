@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T15:41+05:30",
+ "generatedAt": "2026-12-25T15:50+05:30",
  "demo": false,
  "benchmark": {
   "symbol": "^NSEI",
@@ -423,57 +423,57 @@
  "buzz": [
   {
    "symbol": "BHARTIARTL.NS",
-   "rvol": 1.07,
+   "rvol": 1.05,
    "rvol_5": 1.29,
    "change_pct": -2.51,
    "attention": "NORMAL"
   },
   {
    "symbol": "ICICIBANK.NS",
-   "rvol": 0.69,
+   "rvol": 0.67,
    "rvol_5": 0.74,
    "change_pct": -0.13,
    "attention": "NORMAL"
   },
   {
    "symbol": "TMPV.NS",
-   "rvol": 0.67,
+   "rvol": 0.66,
    "rvol_5": 0.85,
    "change_pct": -1.28,
    "attention": "NORMAL"
   },
   {
    "symbol": "SBIN.NS",
-   "rvol": 0.61,
-   "rvol_5": 0.88,
+   "rvol": 0.6,
+   "rvol_5": 0.87,
    "change_pct": 0.02,
    "attention": "NORMAL"
   },
   {
-   "symbol": "HDFCBANK.NS",
-   "rvol": 0.58,
-   "rvol_5": 0.7,
-   "change_pct": -0.6,
-   "attention": "NORMAL"
-  },
-  {
    "symbol": "RELIANCE.NS",
-   "rvol": 0.57,
+   "rvol": 0.56,
    "rvol_5": 0.62,
    "change_pct": -0.5,
    "attention": "NORMAL"
   },
   {
-   "symbol": "TCS.NS",
+   "symbol": "HDFCBANK.NS",
    "rvol": 0.56,
+   "rvol_5": 0.7,
+   "change_pct": -0.6,
+   "attention": "NORMAL"
+  },
+  {
+   "symbol": "TCS.NS",
+   "rvol": 0.55,
    "rvol_5": 0.75,
    "change_pct": -1.0,
    "attention": "NORMAL"
   },
   {
    "symbol": "INFY.NS",
-   "rvol": 0.55,
-   "rvol_5": 0.59,
+   "rvol": 0.53,
+   "rvol_5": 0.58,
    "change_pct": -2.03,
    "attention": "NORMAL"
   }

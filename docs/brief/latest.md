@@ -1,4 +1,4 @@
-# ☀️ Pre-market brief — 2026-12-24
+# ☀️ Pre-market brief — 2026-12-25
 
 ## 🌐 Market
 
@@ -45,6 +45,6 @@
 
 ## 🧠 Lesson of the day
 
-- 2026-12-08 [ipo] GMP अकेले काफ़ी नहीं — QIB subscription कमज़ोर हो और GMP गिर रहा हो तो skip।
+- 2026-12-08 [psychology] लगातार 2 loss के बाद break — revenge trade सबसे महँगा trade है।
 
 _Not financial advice._
