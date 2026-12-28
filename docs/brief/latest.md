@@ -1,26 +1,23 @@
-# ☀️ Pre-market brief — 2026-12-25
+# ☀️ Pre-market brief — 2026-12-28
 
 ## 🌐 Market
 
-- ^NSEI 25,280.40 · UPTREND · trending
-- 1W -1.5% · 1M -2.1% · from 52W high -3.3%
-- Breadth: 37.5% > EMA50 · A/D 1/7 → Weak / narrow market
+- ^NSEI 25,390.65 · UPTREND · trending
+- 1W -1.3% · 1M -1.9% · from 52W high -2.9%
+- Breadth: 50.0% > EMA50 · A/D 6/2 → Healthy but selective
 - Sectors ↑ Pharma, Auto, Infra, Energy · ↓ IT, FMCG
-- REGIME: MIXED / CHOPPY · bias selective · size normal
-- • Index ऊपर पर breadth कमज़ोर — few heavyweights चला रहे हैं (divergence)
+- REGIME: RISK-ON · bias long · size normal
 
 ## 📐 Index levels
 
-- NIFTY: S1 25,190 · P 25,343 · R1 25,433 · CPR 25,312–25,375 (narrow)
-- BANKNIFTY: S1 62,684 · P 62,960 · R1 63,253 · CPR 62,951–62,968 (narrow)
+- NIFTY: S1 25,239 · P 25,315 · R1 25,466 · CPR 25,277–25,353 (normal)
+- BANKNIFTY: S1 62,752 · P 63,078 · R1 63,718 · CPR 62,921–63,235 (normal)
 
 ## 🎯 Top setups (daily)
 
-- INFY.NS: SHORT (score -3) — breakdown_20, near_resistance
-- BHARTIARTL.NS: SHORT (score -3) — breakdown_20
-- RELIANCE.NS: SHORT (score -2) — downtrend, near_support
-- HDFCBANK.NS: LONG (score 2) — uptrend, inside_bar, near_support
-- TCS.NS: SHORT (score -2) — ema_bear_cross, near_resistance
+- ICICIBANK.NS: LONG (score 2) — uptrend
+- TCS.NS: SHORT (score -2) — ema_bear_cross, near_support
+- TMPV.NS: SHORT (score -2) — downtrend, nr7_squeeze, near_support
 
 ## 🔊 Buzz (unusual volume)
 
@@ -38,9 +35,10 @@
 
 ## 🤖 Agents council (Chief Advisor)
 
-- Market MIXED / CHOPPY (^NSEI UPTREND) → Selective: sirf best setups, aadha-normal size.
+- Market RISK-ON (^NSEI UPTREND) → Aggressive-ish: trend ke saath long, normal size.
 - IPO: abhi koi strong APPLY nahi.
-- Paisa: stocks ~0% · IPO ~0% · cash ~100% (cash kam se kam 40%).
+- Watchlist (trigger ka wait): ICICIBANK > 1646.0, HDFCBANK > 857.55.
+- Paisa: stocks ~0% · IPO ~0% · cash ~100% (cash kam se kam 20%).
 - News/fundamentals 8 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.
 
 ## 🧠 Lesson of the day
