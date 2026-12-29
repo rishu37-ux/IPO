@@ -1,27 +1,29 @@
-# ☀️ Pre-market brief — 2026-12-28
+# ☀️ Pre-market brief — 2026-12-29
 
 ## 🌐 Market
 
-- ^NSEI 25,390.65 · UPTREND · trending
-- 1W -1.3% · 1M -1.9% · from 52W high -2.9%
-- Breadth: 50.0% > EMA50 · A/D 6/2 → Healthy but selective
-- Sectors ↑ Pharma, Auto, Infra, Energy · ↓ IT, FMCG
-- REGIME: RISK-ON · bias long · size normal
+- ^NSEI 25,274.85 · UPTREND · range-bound
+- 1W -1.1% · 1M -1.3% · from 52W high -3.3%
+- Breadth: 37.5% > EMA50 · A/D 1/7 → Weak / narrow market
+- Sectors ↑ Pharma, Auto, Infra, Energy · ↓ IT, FMCG, Realty, PSU Bank
+- REGIME: MIXED / CHOPPY · bias selective · size normal
+- • Index ऊपर पर breadth कमज़ोर — few heavyweights चला रहे हैं (divergence)
 
 ## 📐 Index levels
 
-- NIFTY: S1 25,239 · P 25,315 · R1 25,466 · CPR 25,277–25,353 (normal)
-- BANKNIFTY: S1 62,752 · P 63,078 · R1 63,718 · CPR 62,921–63,235 (normal)
+- NIFTY: S1 25,135 · P 25,282 · R1 25,422 · CPR 25,278–25,285 (narrow)
+- BANKNIFTY: S1 62,420 · P 62,971 · R1 63,401 · CPR 62,911–63,032 (narrow)
 
 ## 🎯 Top setups (daily)
 
+- RELIANCE.NS: SHORT (score -2) — downtrend, near_resistance
 - ICICIBANK.NS: LONG (score 2) — uptrend
-- TCS.NS: SHORT (score -2) — ema_bear_cross, near_support
-- TMPV.NS: SHORT (score -2) — downtrend, nr7_squeeze, near_support
+- INFY.NS: SHORT (score -2) — downtrend, nr7_squeeze, near_resistance
+- TMPV.NS: SHORT (score -2) — downtrend, near_support
 
 ## 🔊 Buzz (unusual volume)
 
-- कोई unusual volume नहीं
+- HDFCBANK.NS: RVOL 1.93× · -0.79% · HIGH
 
 ## 💰 FII / DII
 
@@ -35,10 +37,11 @@
 
 ## 🤖 Agents council (Chief Advisor)
 
-- Market RISK-ON (^NSEI UPTREND) → Aggressive-ish: trend ke saath long, normal size.
+- Market MIXED / CHOPPY (^NSEI UPTREND) → Selective: sirf best setups, aadha-normal size.
 - IPO: abhi koi strong APPLY nahi.
-- Watchlist (trigger ka wait): ICICIBANK > 1646.0, HDFCBANK > 857.55.
-- Paisa: stocks ~0% · IPO ~0% · cash ~100% (cash kam se kam 20%).
+- Watchlist (trigger ka wait): ICICIBANK > 1642.1.
+- Door raho: INFY.
+- Paisa: stocks ~0% · IPO ~0% · cash ~100% (cash kam se kam 40%).
 - News/fundamentals 8 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.
 
 ## 🧠 Lesson of the day
