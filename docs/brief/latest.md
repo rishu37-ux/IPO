@@ -1,29 +1,30 @@
-# ☀️ Pre-market brief — 2026-12-29
+# ☀️ Pre-market brief — 2026-12-30
 
 ## 🌐 Market
 
-- ^NSEI 25,274.85 · UPTREND · range-bound
-- 1W -1.1% · 1M -1.3% · from 52W high -3.3%
-- Breadth: 37.5% > EMA50 · A/D 1/7 → Weak / narrow market
-- Sectors ↑ Pharma, Auto, Infra, Energy · ↓ IT, FMCG, Realty, PSU Bank
+- ^NSEI 25,078.65 · UPTREND · range-bound
+- 1W -1.5% · 1M -4.1% · from 52W high -4.1%
+- Breadth: 25.0% > EMA50 · A/D 2/6 → Broad weakness (risk-off)
+- Sectors ↑ Pharma, Auto, Infra, Energy · ↓ IT, FMCG
 - REGIME: MIXED / CHOPPY · bias selective · size normal
 - • Index ऊपर पर breadth कमज़ोर — few heavyweights चला रहे हैं (divergence)
 
 ## 📐 Index levels
 
-- NIFTY: S1 25,135 · P 25,282 · R1 25,422 · CPR 25,278–25,285 (narrow)
-- BANKNIFTY: S1 62,420 · P 62,971 · R1 63,401 · CPR 62,911–63,032 (narrow)
+- NIFTY: S1 24,905 · P 25,201 · R1 25,374 · CPR 25,140–25,262 (normal)
+- BANKNIFTY: S1 62,245 · P 62,806 · R1 63,214 · CPR 62,730–62,882 (narrow)
 
 ## 🎯 Top setups (daily)
 
+- TCS.NS: SHORT (score -5) — breakdown_20, supertrend_sell, near_support
+- HDFCBANK.NS: SHORT (score -3) — breakdown_20
 - RELIANCE.NS: SHORT (score -2) — downtrend, near_resistance
-- ICICIBANK.NS: LONG (score 2) — uptrend
-- INFY.NS: SHORT (score -2) — downtrend, nr7_squeeze, near_resistance
+- INFY.NS: SHORT (score -2) — downtrend, near_support
 - TMPV.NS: SHORT (score -2) — downtrend, near_support
 
 ## 🔊 Buzz (unusual volume)
 
-- HDFCBANK.NS: RVOL 1.93× · -0.79% · HIGH
+- कोई unusual volume नहीं
 
 ## 💰 FII / DII
 
@@ -39,13 +40,12 @@
 
 - Market MIXED / CHOPPY (^NSEI UPTREND) → Selective: sirf best setups, aadha-normal size.
 - IPO: abhi koi strong APPLY nahi.
-- Watchlist (trigger ka wait): ICICIBANK > 1642.1.
 - Door raho: INFY.
 - Paisa: stocks ~0% · IPO ~0% · cash ~100% (cash kam se kam 40%).
 - News/fundamentals 8 targets pe check nahi hue — /trader-agents se research karwa ke dobara chalao.
 
 ## 🧠 Lesson of the day
 
-- 2026-12-08 [psychology] लगातार 2 loss के बाद break — revenge trade सबसे महँगा trade है।
+- 2026-12-08 [risk] Stop-loss हमेशा structure (swing low/high) के पीछे, लेकिन 0.5–3 ATR के अंदर — बहुत tight stop noise में hit होता है।
 
 _Not financial advice._
